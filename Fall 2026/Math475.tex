@@ -720,64 +720,14 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \end{remark}
 
 \section{Fourier Series}
-\subsection{Orthogonality}
-\begin{lemma}[Exponentials integrate to zero over a period]
-    For an integer $k$,
-    \[\int_{-\pi}^\pi e^{ik\theta}\,d\theta = \begin{cases}2\pi, & k=0,\\0, & k\neq0.\end{cases}\]
-\end{lemma}
-\begin{proposition}[Orthogonality relations]
-    Let $l>0$. For positive integers $n\neq m$,
-    \[\int_0^l\sin\left(\frac{n\pi x}{l}\right)\sin\left(\frac{m\pi x}{l}\right)dx=0,\]
-    and for every positive integer $n$,
-    \[\int_0^l\sin^2\left(\frac{n\pi x}{l}\right)dx = \frac{l}{2}.\]
-    The same holds for cosines on $(0,l)$, except $\int_0^l 1^2\,dx = l$. On $(-l,l)$, all sines and cosines are mutually orthogonal, with squared norms $l$, and $2l$ for the constant.
-\end{proposition}
-
-\subsection{Coefficients}
-\begin{proposition}[Coefficients of sine series]
-    If $\phi(x) = \sum_{m=1}^\infty b_m\sin\left(\frac{m\pi x}{l}\right)$ for $x\in(0,l)$, and the series can be integrated term by term, then its coefficients are
-    \begin{equation}
-        \label{eq:sine-coeff}
-        b_n = \frac{2}{l}\int_0^l\phi(x)\sin\left(\frac{n\pi x}{l}\right)dx.
-    \end{equation}
-\end{proposition}
-\begin{proposition}[Coefficients of cosine series]
-    If $\phi(x) = \frac{1}{2}a_0+\sum_{m=1}^\infty a_m\cos\left(\frac{m\pi x}{l}\right)$ for $x\in(0,l)$, under the same assumption,
-    \begin{equation}
-        \label{eq:cosine-coeff}
-        a_n = \frac{2}{l}\int_0^l \phi(x)\cos\left(\frac{n\pi x}{l}\right)dx,\quad n\geq0.
-    \end{equation}
-\end{proposition}
-\begin{proposition}[Coefficients of full series]
-    For the full series on $(-l,l)$, under the same assumption,
-    \begin{equation}
-        \label{eq:full-coeff}
-        a_n = \frac{1}{l}\int_{-l}^l \phi(x)\cos\left(\frac{n\pi x}{l}\right)dx,\quad b_n = \frac{1}{l}\int_{-l}^l \phi(x)\sin\left(\frac{n\pi x}{l}\right)dx.
-    \end{equation}
-\end{proposition}
-
-\subsection{Fourier Series}
-\begin{definition}[Fourier sine series]
-    Let $\phi$ be integrable on $(0,l)$ and define $b_n$ by \eqref{eq:sine-coeff}. The Fourier sine series of $\phi$ on $(0,l)$ is
-    \begin{equation}
-        \sum_{n=1}^\infty b_n\sin\left(\frac{n\pi x}{l}\right).
-    \end{equation}
-\end{definition}
-\begin{definition}[Fourier cosine series]
-    With $a_n$ given by \eqref{eq:cosine-coeff}, the Fourier cosine series of $\phi$ on $(0,l)$ is
-    \begin{equation}
-        \frac{1}{2}a_0 + \sum_{n=1}^\infty a_n\cos\left(\frac{n\pi x}{l}\right).
-    \end{equation}
-\end{definition}
-\begin{definition}[Full Fourier series]
-    With $a_n,b_n$ given by \eqref{eq:full-coeff}, the full Fourier series of $\phi$ on $(-l,l)$ is
-    \begin{equation}
-        \frac{1}{2}a_0 + \sum_{n=1}^\infty \left[a_n\cos\left(\frac{n\pi x}{l}\right) + b_n\sin\left(\frac{n\pi x}{l}\right)\right].
-    \end{equation}
+\subsection{Eigenfunctions}
+\begin{definition}[Inner product]
+    For real functions on $(a,b)$,
+    \[(f,g) := \int_a^b f(x)g(x)\,dx,\quad \|f\| := (f,f)^{1/2}.\]
+    $f$ and $g$ are orthogonal if $(f,g)=0$.
 \end{definition}
 
-\subsection{Boundary Conditions}
-\subsubsection{Types of Boundary Conditions}
+\subsubsection{Boundary Conditions}
 \begin{definition}[Eigenvalue and eigenfunction]
     Let $A=-\dfrac{d^2}{dx^2}$ on $[a,b]$. A number $\lambda$ is an eigenvalue of $A$ with the given boundary condition, and $X$ is an associated eigenfunction, if $X$ is not identically zero, $X$ satisfies the boundary condition, and $AX=\lambda X$, that is,
     \begin{equation}
@@ -788,8 +738,8 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \begin{remark}
     The boundary conditions select the eigenvalues.
 \end{remark}
-\begin{definition}[Degenarate eigenvalues]
-    An eigenvalue with two or more linearly independent eigenfunctions are called degenerate.
+\begin{definition}[Degenerate eigenvalues]
+    An eigenvalue with two or more linearly independent eigenfunctions is called degenerate.
 \end{definition}
 \begin{definition}[Standard boundary conditions]
     \label{def:standard-bc}
@@ -797,35 +747,10 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \begin{itemize}
         \item Dirichlet, $X(a)=0=X(b)$;
         \item Neumann, $X'(a)=0=X'(b)$;
-        \item Periodic, $X(a)=X(b)$ and $X'(a)=X'(b)$.
+        \item Periodic, $X(a)=X(b)$ and $X'(a)=X'(b)$;
+        \item Mixed, $X(a)=0=X'(b)$.
     \end{itemize}
 \end{definition}
-
-\subsubsection{Symmetry}
-\begin{theorem}[Green's second identity]
-    Green's second identity in one dimension
-    \begin{equation}
-        \int_a^b(-X_1''X_2+X_1X_2'')dx = [X_1X_2'-X_1'X_2]_{x=a}^{x=b}.
-    \end{equation}
-\end{theorem}
-\begin{definition}[Symmetric bouncary conditions]
-    A boundary condition on $[a,b]$ is symmetric if, whenever   $X_1$ and $X_2$ both satisfy it,
-    \[X_1(b)X_2'(b)-X_1'(b)X_2(b) = X_1(a)X_2'(a)-X_1'(a)X_2(a).\]
-\end{definition}
-\begin{remark}
-    Dirichlet is symmetric, since every term in contains a factor $X_1$ or $X_2$ evaluated at $a$ or $b$, and these are 0. Both sides vanish.
-\end{remark}
-\begin{remark}
-    Symmetry is not a property of the second derivative alone. It depends on the boundary condition.
-\end{remark}
-\begin{theorem}[Orthogonality of eigenfunctions]
-    Let the boundary condition be symmetric. If $X_1,X_2$ are eigenfunctions with eigenvalues $\lambda_1 \neq \lambda_2$, then $(X_1,X_2) = 0$.
-\end{theorem}
-\begin{proposition}
-    For a symmetric boundary condition with real coefficients, such as the three above, every eigenvalue of Equation.\eqref{eq:eigen} is real.
-\end{proposition}
-
-\subsubsection{Four Standard Boundary Conditions}
 \begin{table}[H]
     \centering
     \small
@@ -868,18 +793,64 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \label{tab:boundary-conditions}
 \end{table}
 
-\subsection{General Fourier Series}
-\begin{definition}[General Fourier series]
-    With $A_n$ given by
+\subsubsection{Symmetry}
+\begin{theorem}[Green's second identity]
+    Green's second identity in one dimension
     \begin{equation}
-        \label{eq:general-coeff}
-        A_n = \frac{(\phi,X_n)}{||X_n||^2} = \frac{\int_a^b\phi(x)X_n(x)dx}{\int_a^b X_n(x)^2 dx},
+        \int_a^b(-X_1''X_2+X_1X_2'')dx = [X_1X_2'-X_1'X_2]_{x=a}^{x=b}.
     \end{equation}
-    the series $\sum_{n=1}^\infty A_nX_n(x)$ is the general Fourier series of $\phi$ for the given boundary condition.
+\end{theorem}
+\begin{definition}[Symmetric boundary conditions]
+    A boundary condition on $[a,b]$ is symmetric if, whenever $X_1$ and $X_2$ both satisfy it,
+    \[X_1(b)X_2'(b)-X_1'(b)X_2(b) = X_1(a)X_2'(a)-X_1'(a)X_2(a).\]
 \end{definition}
 \begin{remark}
-    The general Fourier series is called a classical Fourier series for Dirichlet, Neumann, and periodic conditions.
+    All four standard conditions are symmetric. For Dirichlet, every term contains a factor $X_1$ or $X_2$ evaluated at $a$ or $b$, and these are 0, so both sides vanish. Neumann and mixed work the same way, and for periodic the two sides are equal term by term.
 \end{remark}
+\begin{remark}
+    Symmetry is not a property of the second derivative alone. It depends on the boundary condition.
+\end{remark}
+\begin{theorem}[Orthogonality of eigenfunctions]
+    Let the boundary condition be symmetric. If $X_1,X_2$ are eigenfunctions with eigenvalues $\lambda_1 \neq \lambda_2$, then $(X_1,X_2) = 0$.
+\end{theorem}
+\begin{lemma}[Exponentials integrate to zero over a period]
+    For an integer $k$,
+    \[\int_{-\pi}^\pi e^{ik\theta}\,d\theta = \begin{cases}2\pi, & k=0,\\0, & k\neq0.\end{cases}\]
+\end{lemma}
+\begin{remark}
+    For periodic conditions each $\lambda_n$ with $n\geq1$ is degenerate, with eigenfunctions $\cos\frac{n\pi x}{l}$ and $\sin\frac{n\pi x}{l}$. The theorem does not apply to this pair, but they are still orthogonal on $(-l,l)$ since their product is odd.
+\end{remark}
+\begin{proposition}
+    For a symmetric boundary condition with real coefficients, such as the four above, every eigenvalue of Equation~\eqref{eq:eigen} is real.
+\end{proposition}
+
+\subsection{Fourier Series}
+\begin{proposition}[Coefficients]
+    Let $\{X_n\}$ be the eigenfunctions of a symmetric boundary condition on $[a,b]$. If $\phi(x) = \sum_n A_nX_n(x)$ on $(a,b)$ and the series can be integrated term by term, then
+    \begin{equation}
+        \label{eq:general-coeff}
+        A_n = \frac{(\phi,X_n)}{\|X_n\|^2} = \frac{\int_a^b\phi(x)X_n(x)\,dx}{\int_a^b X_n(x)^2\, dx}.
+    \end{equation}
+\end{proposition}
+\begin{definition}[General Fourier series]
+    With $A_n$ given by \eqref{eq:general-coeff}, the series $\sum_n A_nX_n(x)$, summed over all eigenfunctions, is the general Fourier series of $\phi$ for the given boundary condition.
+\end{definition}
+\begin{definition}[Classical Fourier series]
+    For Dirichlet, Neumann, and periodic conditions, the general Fourier series is called classical:
+    \begin{enumerate}
+        \item Dirichlet gives the Fourier sine series of $\phi$ on $(0,l)$,
+        \[\sum_{n=1}^\infty b_n\sin\left(\frac{n\pi x}{l}\right),\quad b_n = \frac{2}{l}\int_0^l\phi(x)\sin\left(\frac{n\pi x}{l}\right)dx.\]
+        \item Neumann gives the Fourier cosine series of $\phi$ on $(0,l)$,
+        \[\frac{1}{2}a_0 + \sum_{n=1}^\infty a_n\cos\left(\frac{n\pi x}{l}\right),\quad a_n = \frac{2}{l}\int_0^l \phi(x)\cos\left(\frac{n\pi x}{l}\right)dx,\ n\geq0.\]
+        \item Periodic gives the full Fourier series of $\phi$ on $(-l,l)$,
+        \[\frac{1}{2}a_0 + \sum_{n=1}^\infty \left[a_n\cos\left(\frac{n\pi x}{l}\right) + b_n\sin\left(\frac{n\pi x}{l}\right)\right],\]
+        \[a_n = \frac{1}{l}\int_{-l}^l \phi(x)\cos\left(\frac{n\pi x}{l}\right)dx,\quad b_n = \frac{1}{l}\int_{-l}^l \phi(x)\sin\left(\frac{n\pi x}{l}\right)dx.\]
+    \end{enumerate}
+    The $\frac12a_0$ makes the $a_n$ formula hold for $n=0$ too, since the constant has squared norm $l$ on $(0,l)$ and $2l$ on $(-l,l)$.
+\end{definition}
+\begin{definition}[Extensions]
+    For $\phi$ on $(0,l)$, the odd (even) extension to $(-l,l)$ sets $\phi(-x) := -\phi(x)$ ($\phi(-x) := \phi(x)$). The periodic extension repeats a function on $(-l,l)$ with period $2l$, and the odd (even) periodic extension is the periodic extension of the odd (even) extension.
+\end{definition}
 
 \subsection{Convergence}
 \begin{definition}[Piecewise continuous]
@@ -887,98 +858,86 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \[\phi(x+) := \lim_{h\to0^+}\phi(x+h),\quad \phi(x-):=\lim_{h\to0^+}\phi(x-h),\]
     exist and are finite, and if $\phi(a+)$ and $\phi(b-)$ exist and are finite.
 \end{definition}
-\begin{definition}[Extensions]
-    For $\phi$ on $(0,l)$, the odd (even) extension to $(-l,l)$ sets $\phi(-x) := -\phi(x)$ ($\phi(-x) := \phi(x)$). The periodic extension repeats a function on $(-l,l)$ with period $2l$, and the odd (even) periodic extension is the periodic extension of the odd (even) extension.
+\begin{definition}[Partial sum]
+    The $N$th partial sum of the general Fourier series is $S_N := \sum_{n=1}^N A_nX_n$. For the full series on $(-\pi,\pi)$,
+    \[S_N(x) = \frac{1}{2}a_0 + \sum_{n=1}^N\left[a_n\cos(nx)+b_n\sin(nx)\right].\]
 \end{definition}
 
 \subsubsection{Pointwise}
-\begin{theorem}[Pointwise convergence]
-    Suppose $\phi$ and $\phi'$ are piecewise continuous on the sampled interval. Let $\phi_{\text{ext}}$ be
+\begin{definition}[Pointwise convergence]
+    $f_N\to f$ pointwise on $(a,b)$ if $f_N(x)\to f(x)$ for every $x\in(a,b)$.
+\end{definition}
+\begin{theorem}[Pointwise convergence theorem]
+    Suppose $\phi$ and $\phi'$ are piecewise continuous on $(0,l)$ for the sine and cosine series, or on $(-l,l)$ for the full series. Let $\phi_{\text{ext}}$ be
     \begin{enumerate}
-        \item the odd periodic extension of $\phi$, for the sine series on $(0,l)$,
-        \item the even periodic extension of $\phi$, for the cosine series on $(0,l)$,
-        \item the periodic extension of $\phi$, for the full series on $(-l,l)$.
+        \item the odd periodic extension of $\phi$, for the sine series,
+        \item the even periodic extension of $\phi$, for the cosine series,
+        \item the periodic extension of $\phi$, for the full series.
     \end{enumerate}
     Then for every $x\in\R$ the series converges to
     \[\frac{1}{2}[\phi_{\text{ext}}(x+)+\phi_{\text{ext}}(x-)].\]
     In particular, where $\phi_{\text{ext}}$ is continuous, the series converges to $\phi_{\text{ext}}(x)$.
 \end{theorem}
-\begin{definition}[Pointwise convergence]
-    $f_N\to f$ pointwise on $(a,b)$ if $f_N(x)\to f(x)$ for every $x\in(a,b)$.
-\end{definition}
-\begin{theorem}[Pointwise convergence of the full Fourier series]
-    Suppose $\phi$ and $\phi'$ are piecewise continuous on $(-\pi,\pi)$, and that $\phi((-\pi)+),\phi'((-\pi)+),\phi((\pi)-),\phi'((\pi)-)$ exist and are finite. Extend $\phi$ periodically to $\R$. Then for every $x\in\R$,
-    \[S_N(x)\to\frac{\phi(x+)+\phi(x-)}{2}.\]
-    In particular $S_N(x)\to\phi(x)$ at every $x$ where the periodic extension is continuous.
-\end{theorem}
-
-\subsubsection{Uniform}
-\begin{definition}[Uniform convergence]
-    $f_N\to f$ uniformly on $[a,b]$ if $\sup_{x\in[a,b]}|f_N(x)-f(x)|\to0$.
-\end{definition}
-\begin{theorem}[Uniform convergence]
-    If $\phi$ is continuous and piecewise $C^1$ on $[-\pi,\pi]$ with $\phi(-\pi)=\phi(\pi)$, its full Fourier series converges absolutely and uniformly to the periodic extension of $\phi$ on $\R$.
-\end{theorem}
-\subsubsection*{Gibbs Phenomenon}
-\begin{definition}[Gibbs phenomenon]
-    Near a jump the partial sums overshoot. For the square wave $\pm 1$, the first maximum of $S_N$ to the right of 0 has height tending to $\approx 1.18$. The overshoot is about $9\%$ of the jump. It does not shrink as $N$ grows, it only moves toward the jump. This is the visible form of the failure of uniform convergence.
-\end{definition}
-
-\subsubsection{$L^2$}
-\begin{definition}[$L^2$ space]
-    $L^2((a,b))$ is the set of functions $f$ on $(a,b)$ with
-    \begin{equation}
-        \int_a^b|f(x)|^2 < \infty.
-    \end{equation}
-\end{definition}
-\begin{definition}[$L^2$ convergence]
-    $f_N\to f$ in $L^2$, or in the mean-square sense, if $\int_a^b|f_N(x)-f(x)|^2dx\to0$, that is $||f_N-f||\to 0$.    
-\end{definition}
-\begin{theorem}[Cauchy-Schwarz]
-    For $f,g \in L^2((a,b))$,
-    \begin{equation}
-        \left|\int_a^b f(x)g(x)\,dx\right| \leq ||f||\,||g||.
-    \end{equation}
-\end{theorem}
-
-\subsection{Approximations}
-\begin{theorem}[Least-squares approximation]
-    The closest approximation to $\phi$ in the $L^2$ norm is
-    \[S_N := \sum_{n=1}^N A_n X_n,\]
-    where $A_n$ is given by Equation.\eqref{eq:general-coeff}. The smallest squared error is
-    \[||\phi-S_N||^2 = ||\phi||^2 - \sum_{n=1}^N A_n^2||X_n||^2.\]
-\end{theorem}
-\begin{theorem}[Bessel's inequality]
-    Let $\phi\in L^2((a,b))$ and let $\{X_n\}$ be an orthogonal family on $(a,b)$. Then
-    \begin{equation}
-        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx \leq \int_a^b \phi(x)^2\,dx.
-    \end{equation}    
-\end{theorem}
-\begin{lemma}[Riemann-Lebesgue]
-    If $\phi\in L^2((a,b))$, its classical Fourier coefficients tend to $0$ as $n\to \infty$.
-\end{lemma}
-
-\subsection{Completeness}
-\begin{proposition}[Parseval's Identity]
-    The general Fourier series of $\phi\in L^2((a,b))$ converges to $\phi$ in the $L^2$ norm if and only if the Parseval identity holds:
-    \begin{equation}
-        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx = \int_a^b \phi(x)^2\,dx.
-    \end{equation}
-\end{proposition}
-
-\subsection{Dirichlet Kernel}
-\begin{definition}[Dirichlet Kernel]
+\begin{definition}[Dirichlet kernel]
     For $N=1,2,...$, the Dirichlet kernel is the $2\pi$-periodic function
     \begin{equation}
         K_N(x) := 1+2\sum_{n=1}^N \cos(nx) = \frac{\sin\left(\left(N+\frac12\right)x\right)}{\sin(x/2)}.
     \end{equation}
 \end{definition}
-For pointwise convergence, taking the partial sum of the Fourier series of $\phi$ on $(-\pi,\pi)$,
-\[S_N(x) = \frac{1}{2}a_0 + \sum_{n=1}^N\left[a_n\cos(nx)+b_n\sin(nx)\right].\]
 \begin{remark}
-    The partial sum is a convolution
+    The partial sum of the full series on $(-\pi,\pi)$ is a convolution
     \[S_N(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}K_N(x-y)\phi(y)\,dy.\]
 \end{remark}
+
+\subsubsection{Uniform}
+\begin{definition}[Uniform convergence]
+    $f_N\to f$ uniformly on $[a,b]$ if $\sup_{x\in[a,b]}|f_N(x)-f(x)|\to0$.
+\end{definition}
+\begin{theorem}[Uniform convergence theorem]
+    If $\phi$ is continuous and piecewise $C^1$ on $[-l,l]$ with $\phi(-l)=\phi(l)$, its full Fourier series converges absolutely and uniformly to the periodic extension of $\phi$ on $\R$.
+\end{theorem}
+\begin{remark}[Gibbs phenomenon]
+    Near a jump the partial sums overshoot. For the square wave $\pm 1$, the first maximum of $S_N$ to the right of 0 has height tending to $\approx 1.18$. The overshoot is about $9\%$ of the jump. It does not shrink as $N$ grows, it only moves toward the jump. This is the visible form of the failure of uniform convergence.
+\end{remark}
+
+\subsubsection{$L^2$}
+\begin{definition}[$L^2$ space]
+    $L^2((a,b))$ is the set of functions $f$ on $(a,b)$ with
+    \begin{equation}
+        \int_a^b|f(x)|^2\,dx < \infty.
+    \end{equation}
+\end{definition}
+\begin{definition}[$L^2$ convergence]
+    $f_N\to f$ in $L^2$, or in the mean-square sense, if $\int_a^b|f_N(x)-f(x)|^2dx\to0$, that is $\|f_N-f\|\to 0$.
+\end{definition}
+\begin{theorem}[Cauchy-Schwarz]
+    For $f,g \in L^2((a,b))$,
+    \begin{equation}
+        \left|\int_a^b f(x)g(x)\,dx\right| \leq \|f\|\,\|g\|.
+    \end{equation}
+\end{theorem}
+\begin{theorem}[Least-squares approximation]
+    Fix $N$. Among all sums $\sum_{n=1}^N c_nX_n$, the closest to $\phi$ in the $L^2$ norm is $S_N$, that is $c_n=A_n$ given by Equation~\eqref{eq:general-coeff}. The smallest squared error is
+    \[\|\phi-S_N\|^2 = \|\phi\|^2 - \sum_{n=1}^N A_n^2\|X_n\|^2.\]
+\end{theorem}
+\begin{theorem}[Bessel's inequality]
+    Let $\phi\in L^2((a,b))$ and let $\{X_n\}$ be an orthogonal family on $(a,b)$. Then
+    \begin{equation}
+        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx \leq \int_a^b \phi(x)^2\,dx.
+    \end{equation}
+\end{theorem}
+\begin{lemma}[Riemann-Lebesgue]
+    If $\phi\in L^2((a,b))$, its classical Fourier coefficients tend to $0$ as $n\to \infty$.
+\end{lemma}
+\begin{proposition}[Parseval's identity]
+    The general Fourier series of $\phi\in L^2((a,b))$ converges to $\phi$ in the $L^2$ norm if and only if the Parseval identity holds:
+    \begin{equation}
+        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx = \int_a^b \phi(x)^2\,dx.
+    \end{equation}
+\end{proposition}
+\begin{theorem}[$L^2$ convergence theorem]
+    If $\phi\in L^2((a,b))$, its classical Fourier series converges to $\phi$ in $L^2$. Equivalently, Parseval's identity holds for every $\phi\in L^2((a,b))$, and the classical eigenfunctions are called complete.
+\end{theorem}
 
 
 \section{Diffusion}
