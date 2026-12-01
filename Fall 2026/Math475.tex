@@ -227,6 +227,21 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
     \[Proj_gf := \frac{(f,g)}{||g||^2}g.\]
 \end{definition}
 
+\subsubsection{Symmetric Matrices}
+\begin{definition}[Symmetric matrix]
+    An $N\times N$ matrix $A=(a_{ij})$ is symmetric if $a_{ij}=a_{ji}, \forall i,j$. Equivalently,
+    \[Ax\cdot y= x\cdot Ay,\quad \forall x,y\in\R^N.\]
+\end{definition}
+\begin{definition}[Eigenvector]
+    A nonzero vector $v$ is an eigenvector of $A$ with eigenvalue $\lambda$ if $Av=\lambda v$.
+\end{definition}
+\begin{theorem}[Spectral theorem]
+    Let $A$ be a symmetric $N\times N$ matrix. Then all eigenvalues of $A$ are real, and there is an orthogonal basis of $\R^N$ consisting of eigenvectors of $A$.
+\end{theorem}
+\begin{proposition}[Orthogonality of eigenvectors]
+    If $A$ is symmetric, $Av_1=\lambda_1v_1$, $Av_2=\lambda_2v_2$ and $\lambda_1\neq\lambda_2$, then $v_1\cdot v_2 = 0$.
+\end{proposition}
+
 \subsection{Analysis}
 \begin{definition}[Maximum and minimum]
     $\underset{x\in A}{\max} f(x)$ is the largest value $f$ takes on $A$, and $\underset{x\in A}{\min} f(x)$ the smallest. The subscript says which inputs $x$ we look over.
@@ -761,6 +776,111 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \end{equation}
 \end{definition}
 
+\subsection{Boundary Conditions}
+\subsubsection{Types of Boundary Conditions}
+\begin{definition}[Eigenvalue and eigenfunction]
+    Let $A=-\dfrac{d^2}{dx^2}$ on $[a,b]$. A number $\lambda$ is an eigenvalue of $A$ with the given boundary condition, and $X$ is an associated eigenfunction, if $X$ is not identically zero, $X$ satisfies the boundary condition, and $AX=\lambda X$, that is,
+    \begin{equation}
+        \label{eq:eigen}
+        X''+\lambda X = 0.
+    \end{equation}
+\end{definition}
+\begin{remark}
+    The boundary conditions select the eigenvalues.
+\end{remark}
+\begin{definition}[Degenarate eigenvalues]
+    An eigenvalue with two or more linearly independent eigenfunctions are called degenerate.
+\end{definition}
+\begin{definition}[Standard boundary conditions]
+    \label{def:standard-bc}
+    The standard boundary conditions on $[a,b]$ are:
+    \begin{itemize}
+        \item Dirichlet, $X(a)=0=X(b)$;
+        \item Neumann, $X'(a)=0=X'(b)$;
+        \item Periodic, $X(a)=X(b)$ and $X'(a)=X'(b)$.
+    \end{itemize}
+\end{definition}
+
+\subsubsection{Symmetry}
+\begin{theorem}[Green's second identity]
+    Green's second identity in one dimension
+    \begin{equation}
+        \int_a^b(-X_1''X_2+X_1X_2'')dx = [X_1X_2'-X_1'X_2]_{x=a}^{x=b}.
+    \end{equation}
+\end{theorem}
+\begin{definition}[Symmetric bouncary conditions]
+    A boundary condition on $[a,b]$ is symmetric if, whenever   $X_1$ and $X_2$ both satisfy it,
+    \[X_1(b)X_2'(b)-X_1'(b)X_2(b) = X_1(a)X_2'(a)-X_1'(a)X_2(a).\]
+\end{definition}
+\begin{remark}
+    Dirichlet is symmetric, since every term in contains a factor $X_1$ or $X_2$ evaluated at $a$ or $b$, and these are 0. Both sides vanish.
+\end{remark}
+\begin{remark}
+    Symmetry is not a property of the second derivative alone. It depends on the boundary condition.
+\end{remark}
+\begin{theorem}[Orthogonality of eigenfunctions]
+    Let the boundary condition be symmetric. If $X_1,X_2$ are eigenfunctions with eigenvalues $\lambda_1 \neq \lambda_2$, then $(X_1,X_2) = 0$.
+\end{theorem}
+\begin{proposition}
+    For a symmetric boundary condition with real coefficients, such as the three above, every eigenvalue of Equation.\eqref{eq:eigen} is real.
+\end{proposition}
+
+\subsubsection{Four Standard Boundary Conditions}
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \textbf{Condition} & \textbf{Interval} & \textbf{Eigenvalues} & \textbf{Eigenfunctions} & $\|X_n\|^2$ & \textbf{Series} \\
+        \hline
+        \begin{tabular}{@{}c@{}}Dirichlet \\ $X(0)=0=X(l)$\end{tabular}
+            & $[0,l]$
+            & \begin{tabular}{@{}c@{}}$\frac{n^2\pi^2}{l^2}$ \\ $n\geq1$\end{tabular}
+            & $\sin\frac{n\pi x}{l}$
+            & $\frac{l}{2}$
+            & \begin{tabular}{@{}c@{}}Fourier \\ sine\end{tabular} \\
+        \hline
+        \begin{tabular}{@{}c@{}}Neumann \\ $X'(0)=0=X'(l)$\end{tabular}
+            & $[0,l]$
+            & \begin{tabular}{@{}c@{}}$\frac{n^2\pi^2}{l^2}$ \\ $n\geq0$\end{tabular}
+            & $\cos\frac{n\pi x}{l}$
+            & \begin{tabular}{@{}c@{}}$l$ for $n=0$ \\ $\frac{l}{2}$ for $n\geq1$\end{tabular}
+            & \begin{tabular}{@{}c@{}}Fourier \\ cosine\end{tabular} \\
+        \hline
+        \begin{tabular}{@{}c@{}}Periodic \\ $X(-l)=X(l)$ \\ $X'(-l)=X'(l)$\end{tabular}
+            & $[-l,l]$
+            & \begin{tabular}{@{}c@{}}$\frac{n^2\pi^2}{l^2}$ \\ $n\geq0$\end{tabular}
+            & \begin{tabular}{@{}c@{}}$1$, and \\ $\cos\frac{n\pi x}{l},\ \sin\frac{n\pi x}{l}$ \\ for $n\geq1$\end{tabular}
+            & \begin{tabular}{@{}c@{}}$2l$, and \\ $l$\end{tabular}
+            & \begin{tabular}{@{}c@{}}Full \\ Fourier\end{tabular} \\
+        \hline
+        \begin{tabular}{@{}c@{}}Mixed \\ $X(0)=0=X'(l)$\end{tabular}
+            & $[0,l]$
+            & \begin{tabular}{@{}c@{}}$\frac{(n+\frac12)^2\pi^2}{l^2}$ \\ $n\geq0$\end{tabular}
+            & $\sin\frac{(n+\frac12)\pi x}{l}$
+            & $\frac{l}{2}$
+            & New \\
+        \hline
+    \end{tabular}
+    \caption{Eigenvalues and eigenfunctions for the standard boundary conditions.}
+    \label{tab:boundary-conditions}
+\end{table}
+
+\subsection{General Fourier Series}
+\begin{definition}[General Fourier series]
+    With $A_n$ given by
+    \begin{equation}
+        \label{eq:general-coeff}
+        A_n = \frac{(\phi,X_n)}{||X_n||^2} = \frac{\int_a^b\phi(x)X_n(x)dx}{\int_a^b X_n(x)^2 dx},
+    \end{equation}
+    the series $\sum_{n=1}^\infty A_nX_n(x)$ is the general Fourier series of $\phi$ for the given boundary condition.
+\end{definition}
+\begin{remark}
+    The general Fourier series is called a classical Fourier series for Dirichlet, Neumann, and periodic conditions.
+\end{remark}
+
 \subsection{Convergence}
 \begin{definition}[Piecewise continuous]
     A function $\phi$ on $(a,b)$ is piecewise continuous if it is continuous except at finitely many points, at each of which the one-sided limits
@@ -770,6 +890,8 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \begin{definition}[Extensions]
     For $\phi$ on $(0,l)$, the odd (even) extension to $(-l,l)$ sets $\phi(-x) := -\phi(x)$ ($\phi(-x) := \phi(x)$). The periodic extension repeats a function on $(-l,l)$ with period $2l$, and the odd (even) periodic extension is the periodic extension of the odd (even) extension.
 \end{definition}
+
+\subsubsection{Pointwise}
 \begin{theorem}[Pointwise convergence]
     Suppose $\phi$ and $\phi'$ are piecewise continuous on the sampled interval. Let $\phi_{\text{ext}}$ be
     \begin{enumerate}
@@ -781,6 +903,83 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \[\frac{1}{2}[\phi_{\text{ext}}(x+)+\phi_{\text{ext}}(x-)].\]
     In particular, where $\phi_{\text{ext}}$ is continuous, the series converges to $\phi_{\text{ext}}(x)$.
 \end{theorem}
+\begin{definition}[Pointwise convergence]
+    $f_N\to f$ pointwise on $(a,b)$ if $f_N(x)\to f(x)$ for every $x\in(a,b)$.
+\end{definition}
+\begin{theorem}[Pointwise convergence of the full Fourier series]
+    Suppose $\phi$ and $\phi'$ are piecewise continuous on $(-\pi,\pi)$, and that $\phi((-\pi)+),\phi'((-\pi)+),\phi((\pi)-),\phi'((\pi)-)$ exist and are finite. Extend $\phi$ periodically to $\R$. Then for every $x\in\R$,
+    \[S_N(x)\to\frac{\phi(x+)+\phi(x-)}{2}.\]
+    In particular $S_N(x)\to\phi(x)$ at every $x$ where the periodic extension is continuous.
+\end{theorem}
+
+\subsubsection{Uniform}
+\begin{definition}[Uniform convergence]
+    $f_N\to f$ uniformly on $[a,b]$ if $\sup_{x\in[a,b]}|f_N(x)-f(x)|\to0$.
+\end{definition}
+\begin{theorem}[Uniform convergence]
+    If $\phi$ is continuous and piecewise $C^1$ on $[-\pi,\pi]$ with $\phi(-\pi)=\phi(\pi)$, its full Fourier series converges absolutely and uniformly to the periodic extension of $\phi$ on $\R$.
+\end{theorem}
+\subsubsection*{Gibbs Phenomenon}
+\begin{definition}[Gibbs phenomenon]
+    Near a jump the partial sums overshoot. For the square wave $\pm 1$, the first maximum of $S_N$ to the right of 0 has height tending to $\approx 1.18$. The overshoot is about $9\%$ of the jump. It does not shrink as $N$ grows, it only moves toward the jump. This is the visible form of the failure of uniform convergence.
+\end{definition}
+
+\subsubsection{$L^2$}
+\begin{definition}[$L^2$ space]
+    $L^2((a,b))$ is the set of functions $f$ on $(a,b)$ with
+    \begin{equation}
+        \int_a^b|f(x)|^2 < \infty.
+    \end{equation}
+\end{definition}
+\begin{definition}[$L^2$ convergence]
+    $f_N\to f$ in $L^2$, or in the mean-square sense, if $\int_a^b|f_N(x)-f(x)|^2dx\to0$, that is $||f_N-f||\to 0$.    
+\end{definition}
+\begin{theorem}[Cauchy-Schwarz]
+    For $f,g \in L^2((a,b))$,
+    \begin{equation}
+        \left|\int_a^b f(x)g(x)\,dx\right| \leq ||f||\,||g||.
+    \end{equation}
+\end{theorem}
+
+\subsection{Approximations}
+\begin{theorem}[Least-squares approximation]
+    The closest approximation to $\phi$ in the $L^2$ norm is
+    \[S_N := \sum_{n=1}^N A_n X_n,\]
+    where $A_n$ is given by Equation.\eqref{eq:general-coeff}. The smallest squared error is
+    \[||\phi-S_N||^2 = ||\phi||^2 - \sum_{n=1}^N A_n^2||X_n||^2.\]
+\end{theorem}
+\begin{theorem}[Bessel's inequality]
+    Let $\phi\in L^2((a,b))$ and let $\{X_n\}$ be an orthogonal family on $(a,b)$. Then
+    \begin{equation}
+        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx \leq \int_a^b \phi(x)^2\,dx.
+    \end{equation}    
+\end{theorem}
+\begin{lemma}[Riemann-Lebesgue]
+    If $\phi\in L^2((a,b))$, its classical Fourier coefficients tend to $0$ as $n\to \infty$.
+\end{lemma}
+
+\subsection{Completeness}
+\begin{proposition}[Parseval's Identity]
+    The general Fourier series of $\phi\in L^2((a,b))$ converges to $\phi$ in the $L^2$ norm if and only if the Parseval identity holds:
+    \begin{equation}
+        \sum_{n=1}^\infty A_n^2\int_a^b X_n(x)^2\,dx = \int_a^b \phi(x)^2\,dx.
+    \end{equation}
+\end{proposition}
+
+\subsection{Dirichlet Kernel}
+\begin{definition}[Dirichlet Kernel]
+    For $N=1,2,...$, the Dirichlet kernel is the $2\pi$-periodic function
+    \begin{equation}
+        K_N(x) := 1+2\sum_{n=1}^N \cos(nx) = \frac{\sin\left(\left(N+\frac12\right)x\right)}{\sin(x/2)}.
+    \end{equation}
+\end{definition}
+For pointwise convergence, taking the partial sum of the Fourier series of $\phi$ on $(-\pi,\pi)$,
+\[S_N(x) = \frac{1}{2}a_0 + \sum_{n=1}^N\left[a_n\cos(nx)+b_n\sin(nx)\right].\]
+\begin{remark}
+    The partial sum is a convolution
+    \[S_N(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi}K_N(x-y)\phi(y)\,dy.\]
+\end{remark}
+
 
 \section{Diffusion}
 
