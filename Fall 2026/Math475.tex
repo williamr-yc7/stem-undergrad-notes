@@ -941,7 +941,46 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 
 
 \section{Diffusion}
-
+\begin{definition}[Diffusion equation]
+    The diffusion (or heat) equation is
+    \begin{equation}\label{eq:diffusion}
+        u_t = \alpha u_{xx}, \qquad \alpha > 0,
+    \end{equation}
+    where $u(x,t)$ is the temperature and $\alpha$ is the thermal diffusivity. In $N$ dimensions it is $u_t = \alpha\Delta u$, with $\Delta u = \nabla\cdot\nabla u = \sum_{i=1}^{N} u_{x_ix_i}$.
+\end{definition}
+\begin{proposition}[Dirichlet problem on an interval]
+    For a bar on $0\le x\le l$ with its ends held at temperature $0$,
+    \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u(0,t) = u(l,t) = 0, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
+    the solution is
+    \begin{equation}\label{eq:dirichlet-sol}
+        u(x,t) = \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{l}\right) e^{-\alpha (n\pi/l)^2 t},
+    \end{equation}
+    where
+    \begin{equation}\label{eq:dirichlet-coef}
+        b_n = \frac{2}{l}\int_0^l g(x)\sin\!\left(\frac{n\pi x}{l}\right)dx.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Look for $u = X(x)T(t)$ (separation of variables). Substituting into \eqref{eq:diffusion},
+    \[\frac{T'}{\alpha T} = \frac{X''}{X} = -\lambda,\]
+    since the left side depends only on $t$ and the right side only on $x$. This gives
+    \[T' + \alpha\lambda T = 0, \qquad X'' + \lambda X = 0.\]
+    With $X = A\cos(\sqrt{\lambda}\,x) + B\sin(\sqrt{\lambda}\,x)$, the conditions $X(0)=X(l)=0$ force $A=0$ and $\sqrt{\lambda}\,l = n\pi$, so
+    \[\lambda_n = \left(\frac{n\pi}{l}\right)^2, \qquad X_n = \sin\!\left(\frac{n\pi x}{l}\right), \qquad T_n = e^{-\alpha\lambda_n t}.\]
+    Superposing the $X_nT_n$ and imposing $u(x,0) = \sum b_n X_n = g$ makes the $b_n$ the Fourier sine coefficients of $g$.
+\end{proof}
+\begin{proposition}[Neumann problem on an interval]
+    For a bar on $0\le x\le l$ with its ends insulated,
+    \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u_x(0,t) = u_x(l,t) = 0, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
+    the solution is
+    \begin{equation}\label{eq:neumann-sol}
+        u(x,t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos\!\left(\frac{n\pi x}{l}\right) e^{-\alpha (n\pi/l)^2 t},
+    \end{equation}
+    where
+    \begin{equation}\label{eq:neumann-coef}
+        a_n = \frac{2}{l}\int_0^l g(x)\cos\!\left(\frac{n\pi x}{l}\right)dx.
+    \end{equation}
+\end{proposition}
 
 \section{Laplace}
 \begin{definition}[Laplace's Equation]
