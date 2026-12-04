@@ -948,6 +948,31 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \end{equation}
     where $u(x,t)$ is the temperature and $\alpha$ is the thermal diffusivity. In $N$ dimensions it is $u_t = \alpha\Delta u$, with $\Delta u = \nabla\cdot\nabla u = \sum_{i=1}^{N} u_{x_ix_i}$.
 \end{definition}
+\begin{proof}[Proof: derivation of the heat equation]
+    Let $F(x,t)$ be the flux: the rate at which heat crosses the point x from left to right. For every interval $[a,b]$, heat changes only by flow through the end points:
+    \[\frac{d}{dt}\int_a^b u(x,t)dx = F(a,t) - F(b,t) = -\int_a^b F_x(x,t)dx.\]
+    Thus $u_t = -F_x$. Fourier's law says that heat flows from hot to cold, with a flux proportional to the temperature gradient: $F = -\alpha u_x$. Substituting gives the diffusion equation.\eqref{eq:diffusion}.
+\end{proof}
+
+\subsection{Boundary Conditions}
+\begin{definition}[Dirichlet boundary condition]
+    $u(0,t) = T_0$. The end touches a reservoir so large that its temperature never changes. Any heat that arrives is absorbed without changing it. The homogeneous case is $T_0 = 0$.
+\end{definition}
+\begin{definition}[Neumann boundary condition]
+    $u_x(0,t) = 0$. The end is insulated, so no heat can flow in or out. The homogeneous case is $u_x(0,t) = 0$.
+\end{definition}
+\begin{definition}[Robin boundary condition]
+    $u_x(0,t) + \beta u(0,t) = 0$. The end is in contact with a reservoir of finite size, so heat can flow in or out, and the temperature of the end changes as heat flows. The homogeneous case is $u_x(0,t) + \beta u(0,t) = 0$.    
+\end{definition}
+\begin{remark}
+    If $T_0 >u(0,t)$, heat enters the bar, $F(0,t) > 0$, so $u_x(0,t) < 0$, the temperature decreases as $x$ increases. If $T_0 < u(0,t)$, heat leaves the bar, $F(0,t) < 0$, so $u_x(0,t) > 0$, the temperature increases as $x$ increases. The Robin condition interpolates between Dirichlet and Neumann.
+\end{remark}
+\begin{definition}[Steady state]
+    A steady state is a solution of the diffusion equation that does not change with time. It satisfies $u_t = 0$, so it is a solution of Laplace's equation $\Delta u = 0$.
+\end{definition}
+
+\subsection{Separation of Variables}
+\subsubsection{Dirichlet}
 \begin{proposition}[Dirichlet problem on an interval]
     For a bar on $0\le x\le l$ with its ends held at temperature $0$,
     \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u(0,t) = u(l,t) = 0, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
@@ -961,14 +986,29 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \end{equation}
 \end{proposition}
 \begin{proof}
-    Look for $u = X(x)T(t)$ (separation of variables). Substituting into \eqref{eq:diffusion},
-    \[\frac{T'}{\alpha T} = \frac{X''}{X} = -\lambda,\]
-    since the left side depends only on $t$ and the right side only on $x$. This gives
-    \[T' + \alpha\lambda T = 0, \qquad X'' + \lambda X = 0.\]
-    With $X = A\cos(\sqrt{\lambda}\,x) + B\sin(\sqrt{\lambda}\,x)$, the conditions $X(0)=X(l)=0$ force $A=0$ and $\sqrt{\lambda}\,l = n\pi$, so
+    Look for $u = X(x)T(t)$ (separation of variables). Substituting into \eqref{eq:diffusion}, $\frac{T'}{\alpha T} = \frac{X''}{X} = -\lambda$, since the left side depends only on $t$ and the right side only on $x$. This gives $T' + \alpha\lambda T = 0$ and $X'' + \lambda X = 0$. With $X = A\cos(\sqrt{\lambda}\,x) + B\sin(\sqrt{\lambda}\,x)$, the conditions $X(0)=X(l)=0$ force $A=0$ and $\sqrt{\lambda}\,l = n\pi$, so
     \[\lambda_n = \left(\frac{n\pi}{l}\right)^2, \qquad X_n = \sin\!\left(\frac{n\pi x}{l}\right), \qquad T_n = e^{-\alpha\lambda_n t}.\]
     Superposing the $X_nT_n$ and imposing $u(x,0) = \sum b_n X_n = g$ makes the $b_n$ the Fourier sine coefficients of $g$.
 \end{proof}
+
+\subsubsection{Inhomogeneous Dirichlet}
+\begin{proposition}[Inhomogeneous dirichlet problem on an interval]
+    For a bar on $0\le x\le l$ with its ends held at temperature $T_0$ and $T_l$,
+    \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u(0,t) = T_0,\ u(l,t) = T_l, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
+    the solution is
+    \begin{equation}
+        u(x,t) = \frac{T_l-T_0}{l}x + T_0 + \sum_{n=1}^{\infty} b_n \sin\!\left(\frac{n\pi x}{l}\right) e^{-\alpha (n\pi/l)^2 t},
+    \end{equation}
+    where
+    \begin{equation}
+        b_n = \frac{2}{l}\int_0^l \left[g(x)-\frac{T_l-T_0}{l}x - T_0\right]\sin\!\left(\frac{n\pi x}{l}\right)dx.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Let $w := u-v$, where $v$ is the steady state solution of the inhomogeneous Dirichlet problem, $v(x) = \frac{T_l-T_0}{l}x + T_0$. Then $w$ satisfies the homogeneous Dirichlet problem with initial condition $w(x,0) = g(x)-v(x)$, so the solution is given by Equation~\eqref{eq:dirichlet-sol} with $g$ replaced by $g-v$.
+\end{proof}
+
+\subsubsection{Neumann}
 \begin{proposition}[Neumann problem on an interval]
     For a bar on $0\le x\le l$ with its ends insulated,
     \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u_x(0,t) = u_x(l,t) = 0, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
@@ -981,6 +1021,17 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
         a_n = \frac{2}{l}\int_0^l g(x)\cos\!\left(\frac{n\pi x}{l}\right)dx.
     \end{equation}
 \end{proposition}
+\begin{proof}
+    Look for $u = X(x)T(t)$ (separation of variables). Substituting into \eqref{eq:diffusion}, $\frac{T'}{\alpha T} = \frac{X''}{X} = -\lambda$, since the left side depends only on $t$ and the right side only on $x$. This gives $T' + \alpha\lambda T = 0$ and $X'' + \lambda X = 0$. With $X = A\cos(\sqrt{\lambda}\,x) + B\sin(\sqrt{\lambda}\,x)$, the conditions $X'(0)=X'(l)=0$ force $B=0$ and $\sqrt{\lambda}\,l = n\pi$, so
+    \[\lambda_n = \left(\frac{n\pi}{l}\right)^2, \qquad X_n = \cos\!\left(\frac{n\pi x}{l}\right), \qquad T_n = e^{-\alpha\lambda_n t}.\]
+    Superposing the $X_nT_n$ and imposing $u(x,0) = \sum a_n X_n = g$ makes the $a_n$ the Fourier cosine coefficients of $g$.
+\end{proof}
+
+
+
+
+
+
 
 \section{Laplace}
 \begin{definition}[Laplace's Equation]
