@@ -246,6 +246,10 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \begin{definition}[Maximum and minimum]
     $\underset{x\in A}{\max} f(x)$ is the largest value $f$ takes on $A$, and $\underset{x\in A}{\min} f(x)$ the smallest. The subscript says which inputs $x$ we look over.
 \end{definition}
+\begin{remark}
+    \label{rem:max-min}
+    Note that $\max(-f) = -\min(f)$ and $\min(-f) = -\max(f)$.
+\end{remark}
 \begin{definition}[Supremum and infimum]
     $\underset{x\in A}{\sup} f(x)$ is the smallest number that is $\geq$ every value of $f$ on $A$, and $\underset{x\in A}{\inf} f(x)$ the largest number that is $\leq$ every value.
 \end{definition}
@@ -1026,9 +1030,66 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \[\lambda_n = \left(\frac{n\pi}{l}\right)^2, \qquad X_n = \cos\!\left(\frac{n\pi x}{l}\right), \qquad T_n = e^{-\alpha\lambda_n t}.\]
     Superposing the $X_nT_n$ and imposing $u(x,0) = \sum a_n X_n = g$ makes the $a_n$ the Fourier cosine coefficients of $g$.
 \end{proof}
+%new
+\subsection{Maximum Principle}
+\begin{remark}
+    A solution of the diffusion equation cannot create a new maximum. The largest value over a space-time rectangle is attained at the initial time or at the ends of the bar.
+\end{remark}
+\begin{theorem}[Maximum principle]
+    \label{thm:max}
+    Let $u$ be continuous on $\Omega_T := [0,l] \times [0,T]$ and smooth on $(0,l) \times (0,T]$, and suppose $u_t = \alpha u_{xx}$ there, with $\alpha >0$. Then
+    \begin{equation}
+        \max_{\Omega_T} u = \max_{\mathcal{S}} u,
+    \end{equation}
+    where $\mathcal{S} := \{(x,0): 0\leq x \leq l\} \cup \{(0,t): 0\leq t \leq T\} \cup \{(l,t) : 0 \leq t \leq T\}$.
+\end{theorem}
+In words: look over the whole history of the bar up to time $T$. The hottest temperature occurs at the start, or at one of the ends. It never appears for the first time at an interior point at a later time.
+\begin{proof}
+    Both maxima from Theorem~\ref{thm:max} exist because $u\in C^0$ on a closed bounded set. Since $\mathcal{S}\subset \Omega_T$, $\max_{\mathcal{S}} u \leq \max_{\Omega_T} u$. To prove the reverse inequality, fix $\epsilon >0$ and let $v(x,t) := u(x,t) + \epsilon x^2$. Then $v_t = u_t$, $v_{xx} = u_{xx} + 2\epsilon$. Thus
+    \begin{equation}
+        \label{eq:contradiction}
+        v_t - \alpha v_{xx} = (u_t - \alpha u_{xx})-2\alpha\epsilon = -2\alpha\epsilon < 0.
+    \end{equation}
+    Suppose $v$ attains its maximum at $(x_0,t_0) \in \Omega_T$ with $0<x_0<l$.
+    \begin{itemize}
+        \item If $0<t_0<T$ (interior), then $v_t(x_0,t_0) = 0$ and $v_{xx}(x_0,t_0) \le 0$, thus $v_t - \alpha v_{xx} = 0 - \alpha v_{xx} \geq 0$. This is a contradiction to the \eqref{eq:contradiction}.
+        \item If $t_0 = T$ (top edge), then $v_{xx}(x_0,t_0) \leq 0$, and looking backward in time, $v(x_0,T) \ge v(x_0,T-h)$, for $h>0$, gives $v_t(x_0,T) = \lim_{h\to 0^+}\frac{v(x_0,T)-v(x_0,T-h)}{h} \geq 0$. Thus $v_t - \alpha v_{xx} \geq 0-\alpha v_{xx} \geq 0$, again a contradiction.
+    \end{itemize}
+    So $v$ attains its maximum on $\mathcal{S}$, and
+    \[\max_{\Omega_T} u(x,t) \leq \max_{\Omega_T} v(x,t) = \max_{\mathcal{S}} v(x,t) \leq \max_{\mathcal{S}} u(x,t) + \epsilon l^2.\]
+    Letting $\epsilon \to 0$ gives the desired result.
+\end{proof}
+\begin{remark}
+    The maximum can also be attained on the top edge $t=T$ (e.g.\ if $u$ is constant). The theorem only says it is never larger there than on $\mathcal{S}$.
+\end{remark}
+\begin{theorem}[Minimum principle]
+    \label{thm:min}
+    Suppose the same conditions as in Theorem~\ref{thm:max}. Then
+    \begin{equation}
+        \min_{\Omega_T} u = \min_{\mathcal{S}} u.
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    Note that $-u$ satisfies the same conditions as $u$, so the maximum principle applies to $-u$. Then
+    \[\max_{\Omega_T}(-u) = \max_{\mathcal{S}}(-u) \implies -\min_{\Omega_T} u = -\min_{\mathcal{S}} u \implies \min_{\Omega_T} u = \min_{\mathcal{S}} u.\]
+\end{proof}
+\begin{example}
+    On $\Omega_T = [0,\pi] \times [0,T]$ take $u(x,t) = e^{-\alpha t}\sin x$. This solution solves the PDE, its ends are held at $0$, since $u(0,t) = u(\pi,t) = 0$, and its data is $g=\sin x$. The maximum $1$ occurs at $(\pi/2,0)$, and the minimum $0$ on the sides $x=0$ and $x=\pi$.
+\end{example}
+\begin{corollary}[Zero boundary data]
+    Let $u(0,t) = u(l,t) = 0$. On $\mathcal{S}$, $u$ equals $g$ on the bottom and $0$ on the sides. So the largest value of $u$ on $\mathcal{S}$ is the larger of $\max g$ and $0$, and the smallest is the smaller of $\min g$ and $0$:
+    \[\max_{\mathcal{S}} u = \max\{0, \max g\}, \quad \min_{\mathcal{S}} u = \min\{0, \min g\}.\]
+    Using Theorems~\ref{thm:max} and~\ref{thm:min},
+    \[\min\{0,\min g\} \leq u(x,t) \leq \max\{0,\max g\},\quad (x,t) \in \Omega_T.\]
+    If $g\geq 0$, then $\min\{0,\min g\} = 0$ and $\max\{0,\max g\} = \max g$, so $0 \leq u(x,t) \leq \max g$ for all $(x,t) \in \Omega_T$.
+\end{corollary}
+\begin{remark}
+    With the ends held at $0$, the peak temperature $M(t) := \max_{0\leq x \leq l} u(x,t)$ is nonincreasing. For $0 \leq t_1 \leq t_2 \leq T$, applying Theorem~\ref{thm:max} on $[0,l]\times[t_1,t_2]$,
+    \[M(t_2) \leq \max_{[0,l]\times[t_1,t_2]} u = \max\{M(t_1),0\} = M(t_1),\]
+    since $M(t_1) \geq u(0,t_1) = 0$.
+\end{remark}
 
-
-
+\subsubsection{Uniqueness \& Stability}
 
 
 

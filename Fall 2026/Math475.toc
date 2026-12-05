@@ -56,14 +56,16 @@
 \contentsline {subsubsection}{\numberline {7.2.1}Dirichlet}{22}{subsubsection.7.2.1}%
 \contentsline {subsubsection}{\numberline {7.2.2}Inhomogeneous Dirichlet}{22}{subsubsection.7.2.2}%
 \contentsline {subsubsection}{\numberline {7.2.3}Neumann}{23}{subsubsection.7.2.3}%
-\contentsline {section}{\numberline {8}Laplace}{23}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Harmonic Functions}{23}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Boundary Value Problems}{23}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}The Mean Value Property}{23}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}The Maximum Principle}{23}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Uniqueness \& Stability}{23}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Rotational Invariance}{24}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}Polar Coordinates in the Plane}{24}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}Laplacian of a Radial Function}{24}{subsection.8.8}%
-\contentsline {section}{\numberline {A}Solutions}{25}{appendix.A}%
-\contentsline {section}{\numberline {B}Useful Links}{25}{appendix.B}%
+\contentsline {subsection}{\numberline {7.3}Maximum Principle}{23}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}Uniqueness \& Stability}{25}{subsubsection.7.3.1}%
+\contentsline {section}{\numberline {8}Laplace}{25}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Harmonic Functions}{25}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Boundary Value Problems}{25}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}The Mean Value Property}{25}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}The Maximum Principle}{25}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Uniqueness \& Stability}{25}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Rotational Invariance}{25}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Polar Coordinates in the Plane}{26}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Laplacian of a Radial Function}{26}{subsection.8.8}%
+\contentsline {section}{\numberline {A}Solutions}{27}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful Links}{27}{appendix.B}%
