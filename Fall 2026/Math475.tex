@@ -1093,11 +1093,7 @@ In words: look over the whole history of the bar up to time $T$. The hottest tem
 Consider the following Dirichlet problem
 \begin{equation}
     \label{eq:dirichlet-unique}
-    \begin{cases}
-        u_t=\alpha u_{xx}, & 0<x<l,\ 0<t\leq T,\\
-        u(0,t) = h_0(t),\ u(l,t) = h_1(t), & 0\leq t\leq T,\\
-        u(x,0) = g(x), & 0\leq x\leq l.
-    \end{cases}
+    \begin{cases}u_t=\alpha u_{xx}, & 0<x<l,\ 0<t\leq T,\\u(0,t) = h_0(t),\ u(l,t) = h_1(t), & 0\leq t\leq T,\\u(x,0) = g(x), & 0\leq x\leq l.\end{cases}
 \end{equation}
 \begin{corollary}[Uniqueness \& stability]
     Let $u_1$ solve \eqref{eq:dirichlet-unique} with data $g_1, h_{0,1},h_{1,1}$, and $u_2$ with data $g_2, h_{0,2},h_{1,2}$. Let $\delta$ be the largest difference in the data:
@@ -1203,11 +1199,11 @@ On the whole line there are no ends and no eigenfunctions, so separation of vari
 
 
 \section{Laplace}
-\begin{definition}[Laplace's Equation]
+\begin{definition}[Laplace's equation]
     Laplace's equation is defined to be
     \begin{equation}
         \label{eq:laplace}
-        \Delta u =0
+        \Delta u = \operatorname{div}\nabla u = u_{x_1x_1} + \dots + u_{x_Nx_N} = 0.
     \end{equation}
 \end{definition}
 
@@ -1216,21 +1212,102 @@ On the whole line there are no ends and no eigenfunctions, so separation of vari
     A function $u\in C^2(\Omega)$ is harmonic in $\Omega$ if $\Delta u=0$ at every point of $\Omega$.
 \end{definition}
 \begin{proposition}[Equilibrium]
-    In equilibrium the amount of heat in each subregion $V \subset \Omega$ does not change, so the net flux out of $V$ is zero
-    \[0=\int_{\partial V}\vec{F}\cdot\vec{n}dS = -\alpha\int_V\Delta u d\vec{x} \quad \forall V.\]
+    In equilibrium the amount of heat in each subregion $V \subset \Omega$ does not change, so the net flux out of $V$ is zero.
+    \[0=\oiint_{\partial V}\vec{F}\cdot\vec{n}dS = -\alpha\iiint_V\Delta u d\vec{x} \quad \forall V.\]
 \end{proposition}
 \begin{remark}
     The flux need not be zero. Heat can flow through a region, but the net flux out of any subregion is zero.
 \end{remark}
+
 \subsection{Boundary Value Problems}
+\begin{remark}
+    Laplace's equation has no time variable and no initial condition. The data is given on the whole boundary
+\end{remark}
+\begin{definition}[Dirichlet problem]
+    The Dirichlet problem for Laplace's equation prescribes the values of $u$ on the boundary.
+    \begin{equation}
+        \begin{cases}\Delta u = 0, & \vec{x} \in \Omega,\\u = g, & \vec{x} \in \partial\Omega.\end{cases}
+    \end{equation}
+\end{definition}
+\begin{definition}[Neumann problem]
+    The Neumann problem for Laplace's equation prescribes the outward normal derivative.
+    \begin{equation}
+        \begin{cases}\Delta u = 0, & \vec{x} \in \Omega,\\\frac{\partial u}{\partial n} = g, & \vec{x} \in \partial\Omega.\end{cases} \quad \oiint_{\partial\Omega}gdS = 0.
+    \end{equation}
+\end{definition}
+\begin{remark}
+    The condition on $g$ is necessary for the Neumann problem to have a solution. If $u$ is a solution, then by the divergence theorem,
+    \[\oiint_{\partial\Omega}g dS = \oiint_{\partial\Omega}\frac{\partial u}{\partial n} dS = \iiint_{\Omega}\nabla\cdot\nabla u d\vec{x} = \iiint_{\Omega} \Delta u \, d\vec{x} = 0.\]
+\end{remark}
+In other words, a plate cannot be in equilibrium if more heat flows in through its edge than flows out. The total heat flux must be zero, otherwise the Neumann problem wouldn't have a solution.
+\begin{definition}[Poisson's equation]
+    Poisson's equation describes the steady state of diffusion with a source term defined as
+    \begin{equation}
+        \label{eq:poisson}
+        \Delta u = f \quad \text{in } \Omega,
+    \end{equation}
+    with Dirichlet or Neumann data on $\partial\Omega$.
+\end{definition}
 
 \subsection{The Mean Value Property}
+\begin{theorem}[Mean value property]
+    Let $u\in C^2$ be a harmonic function on a domain $\Omega\subset\R^3$. Let $\vec{x}_0\in\Omega$ and $r>0$ with $\overline{B(\vec{x}_0,r)}\subset\Omega$. Then
+    \begin{equation}
+        \label{eq:mean-value-property}
+        u(\vec{x}_0) = \frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)}u(\vec{x})dS_{\vec{x}}.
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    Fix $\vec{x}_0$, and let $R>0$ with $\overline{B(\vec{x}_0,R)}\subset\Omega$. For $0<r\leq R$ define the spherical mean
+    \[m(r) := \frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)}u(\vec{x})dS_{\vec{x}}.\]
+    Let $\vec{x} = \vec{x}_0 + r\vec{y}$, with $\vec{y}$ on the unit sphere $\partial B(0,1)$, then $dS_{\vec{x}}=r^2dS_{\vec{y}}$, and
+    \[m(r) = \frac{1}{4\pi r^2}\oiint_{\partial B(0,1)}u(\vec{x}_0+r\vec{y})r^2dS_{\vec{y}} = \frac{1}{4\pi}\oiint_{\partial B(0,1)}u(\vec{x}_0+r\vec{y})dS_{\vec{y}}.\]
+    Using chain rule $\frac{d}{dr}u(\vec{x}_0+r\vec{y}) = \nabla u(\vec{x}_0+r\vec{y})\cdot\vec{y}$,
+    \[m'(r) = \frac{1}{4\pi}\oiint_{\partial B(0,1)}\nabla u(\vec{x}_0+r\vec{y})\cdot\vec{y}dS_{\vec{y}}.\]
+    Now undo the substitution $\vec{y}=\frac{\vec{x}-\vec{x}_0}{r}$ and $dS_{\vec{y}} = r^{-2}dS_{\vec{x}}$. Since $\frac{\vec{x}-\vec{x}_0}{r}$ is the outward unit normal, by the divergence theorem,
+    \[m'(r) = \frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)} \nabla u(\vec{x})\cdot\frac{\vec{x}-\vec{x}_0}{r}\,dS_{\vec{x}} = \frac{1}{4\pi r^2}\iiint_{B(\vec{x}_0,r)}\Delta u(\vec{x})\,d\vec{x} = 0.\]
+    Thus $m(r)$ is constant for $0<r\leq R$. Letting $r\to0^+$ and by the averaging lemma $m(r)=u(\vec{x}_0)$.
+\end{proof}
+\begin{remark}
+    The same property holds in two dimensions with $4\pi r^2$ replaced by the length $2\pi r$ of the circle.
+\end{remark}
+\begin{lemma}[Averaging lemma]
+    If $f$ is continuous at $\vec{x}_0$, then
+    \[\frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)}f(\vec{x})dS_{\vec{x}}\to f(\vec{x}_0),\quad r\to0^+.\]
+\end{lemma}
 
 \subsection{The Maximum Principle}
+\begin{theorem}[Maximum principle]
+    Let $\Omega \subset \R^3$ be a bounded domain, and let $u\in C^2(\Omega)\cap C(\bar{\Omega})$, where $\bar{\Omega} = \Omega\cup\partial\Omega$ is the closure of $\Omega$, be harmonic in $\Omega$. Then
+    \begin{equation}
+        \max_{\bar{\Omega}}u = \max_{\partial\Omega}u,\quad \min_{\bar{\Omega}}u = \min_{\partial\Omega}u.
+    \end{equation}
+\end{theorem}
+In other words, the hottest point of a plate in equilibrium is on its edge, and so is the coldest point.
+\begin{remark}
+    If $u$ attains its maximum at a point of $\Omega$, then $u$ is constant in $\Omega$.
+\end{remark}
 
 \subsection{Uniqueness \& Stability}
+\begin{corollary}
+    Let $\Omega$ be a bounded domain, and let $g_1,g_2$ be continuous on $\partial\Omega$. Let $u_1,u_2 \in C^2(\Omega)\cap C(\bar{\Omega})$ solve the Dirichlet problem with data $g_1$ and $g_2$. Then
+    \begin{equation}
+        \max_{\bar{\Omega}}|u_1-u_2| \leq \max_{\partial\Omega}|g_1 - g_2|.
+    \end{equation}
+    In particular, if $g_1=g_2$, then $u_1=u_2$: the Dirichlet problem has at most one solution.
+\end{corollary}
+\begin{proof}
+    Let $w:=u_1-u_2$ and $\delta := \max_{\partial\Omega}|g_1-g_2|$. The Laplacian is linear, so $\Delta w = \Delta u_1 - \Delta u_2 = 0$. On $\partial\Omega$, $w=u_1-u_2=g_1-g_2$. So $-\delta \leq w \leq \delta$ on $\partial\Omega$. Now using the min and max principles, $\forall\vec{x}\in\bar{\Omega}$,
+    \[-\delta\leq\min_{\partial\Omega}w = \min_{\bar{\Omega}}w \leq w(\vec{x})\leq \max_{\bar{\Omega}}w = \max_{\partial\Omega}w \leq \delta.\]
+    So $|w(\vec{x})|\leq \delta$ proving stability. Now for uniqueness, if $g_1=g_2$, then $\delta = 0$, thus $w\equiv 0$.
+\end{proof}
+\begin{proposition}[Uniqueness for Poisson's equation]
+    If $u_1$ and $u_2$ both solve $\Delta u = f$ in $\Omega$ with $u=g$ on $\partial\Omega$, then $w := u_1-u_2$ solves $\Delta w = f-f = 0$ in $\Omega$ with $w = g-g = 0$ on $\partial\Omega$. By the corollary, $w\equiv 0$. So the Dirichlet problem for Poisson's equation also has at most one solution.
+\end{proposition}
+\begin{remark}
+    On an unbounded domain, both the maximum principle and uniqueness can fail.
+\end{remark}
 
-\dots
 \subsection{Rotational Invariance}
 \begin{definition}[Rotational Invariance]
     A PDE is rotationally invariant if rotating any of its solutions still gives a solution.
