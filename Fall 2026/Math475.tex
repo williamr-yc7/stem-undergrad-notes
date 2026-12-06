@@ -952,7 +952,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     \end{equation}
     where $u(x,t)$ is the temperature and $\alpha$ is the thermal diffusivity. In $N$ dimensions it is $u_t = \alpha\Delta u$, with $\Delta u = \nabla\cdot\nabla u = \sum_{i=1}^{N} u_{x_ix_i}$.
 \end{definition}
-\begin{proof}[Proof: derivation of the heat equation]
+\begin{proof}
     Let $F(x,t)$ be the flux: the rate at which heat crosses the point x from left to right. For every interval $[a,b]$, heat changes only by flow through the end points:
     \[\frac{d}{dt}\int_a^b u(x,t)dx = F(a,t) - F(b,t) = -\int_a^b F_x(x,t)dx.\]
     Thus $u_t = -F_x$. Fourier's law says that heat flows from hot to cold, with a flux proportional to the temperature gradient: $F = -\alpha u_x$. Substituting gives the diffusion equation.\eqref{eq:diffusion}.
@@ -1109,11 +1109,11 @@ Consider the following Dirichlet problem
     In particular, if the data are the same, $\delta = 0$, and $u_1 \equiv u_2$.
 \end{corollary}
 \begin{proof}
-    Let $w := u_1-u_2$. The equation is linear so $w$ is continuous on $\Omega_T$ and is thus a solution. On each part of $\mathcal{S}$, $w$ is a difference of the data, so $|w| \leq \delta$ there. By Theorem~\ref{thm:max},
+    Let $w := u_1-u_2$. The equation is linear, so $w$ is a solution, and $w$ is continuous on $\Omega_T$. On each part of $\mathcal{S}$, $w$ is a difference of the data, so $|w| \leq \delta$ there. By Theorem~\ref{thm:max},
     \[w(x,t) \leq \max_{\mathcal{S}} w \leq \delta, \forall (x,t) \in \Omega_T.\]
     By Theorem~\ref{thm:min},
     \[w(x,t) \geq \min_{\mathcal{S}} w \geq -\delta, \forall (x,t) \in \Omega_T.\]
-    Combining gives $|w(x,t)| = |u_1(x,t) - u_2(x,t)| \leq \delta$ for all $(x,t) \in \Omega_T$. Now if the data agree, and the difference is zero, then $\delta = 0$, thus $w\equiv 0$.
+    Combining gives $|w(x,t)| = |u_1(x,t) - u_2(x,t)| \leq \delta$ for all $(x,t) \in \Omega_T$. Now if the data agree, then $\delta = 0$, thus $w\equiv 0$.
 \end{proof}
 
 \subsubsection{Comparison}
@@ -1121,11 +1121,85 @@ Consider the following Dirichlet problem
     If $u$ and $v$ solve the diffusion equation in $\Omega_T$ and $u\leq v$ on $\mathcal{S}$, then $u\leq v$ in $\Omega_T$.
 \end{corollary}
 \begin{proof}
-    Let $w := u-v$. $w$ is a solution since the equation is linear and is continuous on $\Omega_T$. Since $u\leq v$ on $\mathcal{S}$, then $\min_{\mathcal{S}} w \geq 0$. By Theorem~\ref{thm:min}, $w(x,t) \geq \min_{\Omega_T} = \min_{\mathcal{S}} w \geq 0$ for all $(x,t) \in \Omega_T$, so $u-v = w \geq 0$ in $\Omega_T$, or $u\leq v$ in $\Omega_T$.
+    Let $w := v-u$. The equation is linear, so $w$ is a solution, and $w$ is continuous on $\Omega_T$. Since $u\leq v$ on $\mathcal{S}$, $\min_{\mathcal{S}} w \geq 0$. By Theorem~\ref{thm:min}, $w(x,t) \geq \min_{\Omega_T} w = \min_{\mathcal{S}} w \geq 0$ for all $(x,t) \in \Omega_T$, so $u\leq v$ in $\Omega_T$.
 \end{proof}
 
+\subsection{Energy Method}
+For Neumann boundary conditions, the maximum principle still holds, but the data does not give the values of $u$ on $\mathcal{S}$.
+\begin{definition}[Energy]
+    Let $u$ be a smooth solution on $[0,l] \times (0,T]$, then
+    \begin{equation}
+        E(t) := ||u(\cdot,t)||^2 = \int_0^l u(x,t)^2 dx.
+    \end{equation}
+\end{definition}
+\begin{proposition}[Energy identity]
+    If $u$ satisfies homogeneous Dirichlet or homogeneous Neumann boundary conditions, then
+    \begin{equation}\label{eq:energy}
+        E'(t) = -2\alpha\int_0^l u_x(x,t)^2\,dx \leq 0,
+    \end{equation}
+    so $E$ is nonincreasing.
+\end{proposition}
+\begin{proof}
+    Differentiating under the integral and using $u_t = \alpha u_{xx}$,
+    \[E'(t) = 2\int_0^l u\,u_t\,dx = 2\alpha\int_0^l u\,u_{xx}\,dx = 2\alpha\big[u\,u_x\big]_0^l - 2\alpha\int_0^l u_x^2\,dx,\]
+    by integration by parts. The boundary term vanishes, since $u = 0$ at the ends (Dirichlet) or $u_x = 0$ at the ends (Neumann), then $E'(t) = -2\alpha\int_0^l u_x^2\,dx \leq 0$.
+\end{proof}
+\begin{corollary}[Uniqueness \& $L^2$-stability]
+    Let $u_1,u_2$ solve the diffusion equation on $(0,l)$ with the same Dirichlet oundary data, or with the same Neumann boundary data, and with initial data $g_1,g_2$. Then
+    \[||u_1(\cdot,t) - u_2(\cdot,t)||^2 \leq ||g_1 - g_2||^2, \quad \forall t > 0.\]
+    In particular there is at most one solution with geiven data.
+\end{corollary}
+\begin{proof}
+    Let $w := u_1 - u_2$. The equation is linear, so $w$ is a solution, and since the boundary data of $u_1$ and $u_2$ agree, $w$ satisfies homogeneous boundary conditions with initial data $g_1 - g_2$. By \eqref{eq:energy}, $E(t) = \|w(\cdot,t)\|^2$ is nonincreasing, so $\|w(\cdot,t)\|^2 \leq \|w(\cdot,0)\|^2 = \|g_1-g_2\|^2$. If $g_1 = g_2$, then $\int_0^l w^2\,dx = 0$ with $w$ continuous, so $w \equiv 0$.
+\end{proof}
 
-
+\subsection{Similarity Solutions}
+On the whole line there are no ends and no eigenfunctions, so separation of variables does not apply. Instead, we use a symmetry of the equation to reduce the PDE to an ODE.
+\begin{proposition}[Dilation invariance]
+    If $u$ solves \eqref{eq:diffusion} on $\mathbb{R}\times(0,\infty)$, then so does
+    \begin{equation}
+        \label{eq:dilation}
+        u_\lambda(x,t) := u(\lambda x, \lambda^2 t), \qquad \lambda > 0.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    By the chain rule, $\partial_t u_\lambda = \lambda^2 u_t(\lambda x,\lambda^2 t)$ and $\partial_{xx} u_\lambda = \lambda^2 u_{xx}(\lambda x,\lambda^2 t)$. Both sides of the equation pick up the same factor $\lambda^2$.
+\end{proof}
+\begin{remark}
+    The combination $x/\sqrt{t}$ is unchanged by \eqref{eq:dilation}, since $\lambda x/\sqrt{\lambda^2 t} = x/\sqrt{t}$. So a solution unchanged by every dilation can depend on $x$ and $t$ only through $x/\sqrt{t}$: heat spreads a distance of order $\sqrt{\alpha t}$.
+\end{remark}
+\begin{proposition}[Heat kernel]
+    The function $\Phi(x,t)$ on $\mathbb{R}\times(0,\infty)$ with \begin{enumerate}[label=\roman*)]
+        \item $\Phi_t = \alpha\Phi_{xx}$,
+        \item $\int_{\mathbb{R}}\Phi(x,t)\,dx = 1\,\forall t>0$, \item $\Phi(\cdot,t)\to\delta_0$ as $t\to 0^+$
+    \end{enumerate}, is
+    \begin{equation}
+        \label{eq:heat-kernel}
+        \Phi(x,t) = \frac{1}{\sqrt{4\pi\alpha t}}\,e^{-x^2/(4\alpha t)}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    The dilation $\Phi^\lambda(x,t) := \lambda\,\Phi(\lambda x,\lambda^2 t)$ solves the equation by \eqref{eq:dilation}, and the factor $\lambda$ keeps the total heat: $\int \lambda\Phi(\lambda x,\lambda^2 t)\,dx = \int \Phi(y,\lambda^2 t)\,dy = 1$. Since $\lambda\delta_0(\lambda x) = \delta_0$, $\Phi^\lambda$ satisfies (i) to (iii), so we look for $\Phi = \Phi^\lambda$. Taking $\lambda = 1/\sqrt{t}$ gives $\Phi(x,t) = t^{-1/2}\Phi(x/\sqrt{t},1)$, so set
+    \[\Phi(x,t) = \frac{1}{\sqrt{t}}V(\xi), \qquad \xi := \frac{x}{\sqrt{t}}.\]
+    Since $\partial_t\xi = -\xi/(2t)$ and $\partial_x\xi = t^{-1/2}$,
+    \[\Phi_t = -\tfrac12 t^{-3/2}\big(V + \xi V'\big), \qquad \Phi_{xx} = t^{-3/2}V''.\]
+    The powers of $t$ cancel, and $\Phi_t = \alpha\Phi_{xx}$ becomes $\alpha V'' + \frac12(\xi V)' = 0$, so $\alpha V' + \frac12\xi V = C$. The problem is symmetric under $x\mapsto -x$, so $V$ is even, the left side is odd, and $C=0$. Then $V' = -\frac{\xi}{2\alpha}V$, so $V = C e^{-\xi^2/(4\alpha)}$. By (ii), $1 = \int V\,d\xi = C\sqrt{4\pi\alpha}$, which gives \eqref{eq:heat-kernel}.
+\end{proof}
+\begin{proposition}[Step solution]
+    The solution with $u(x,0) = 1$ for $x>0$ and $u(x,0) = 0$ for $x<0$ is
+    \begin{equation}\label{eq:step}
+        Q(x,t) = \frac12 + \frac12\operatorname{erf}\!\left(\frac{x}{\sqrt{4\alpha t}}\right), \qquad \operatorname{erf}(s) := \frac{2}{\sqrt{\pi}}\int_0^s e^{-p^2}\,dp,
+    \end{equation}
+    and $Q_x = \Phi$.
+\end{proposition}
+\begin{proof}
+    The step is unchanged by $x\mapsto\lambda x$, so by \eqref{eq:dilation} we look for $Q = v(\xi)$, $\xi = x/\sqrt{t}$, with no prefactor. Then $Q_t = -\frac{\xi}{2t}v'$ and $Q_{xx} = \frac1t v''$, so
+    \[\alpha v'' + \tfrac12\xi v' = 0 \implies v' = C e^{-\xi^2/(4\alpha)} \implies v(\xi) = C_1\int_0^{\xi/\sqrt{4\alpha}} e^{-p^2}\,dp + C_2.\]
+    As $t\to 0^+$, $\xi\to\pm\infty$ for $x \gtrless 0$, so $v(\infty) = 1$ and $v(-\infty) = 0$. This gives $C_2 = \frac12$ and $C_1 = 1/\sqrt{\pi}$, which is \eqref{eq:step}. The equation has constant coefficients, so $Q_x$ is also a solution, and differentiating \eqref{eq:step} gives $Q_x = \Phi$.
+\end{proof}
+\begin{remark}
+    The two ansatzes differ by the factor $\lambda$. Without it (Strauss, Choksi 7.5), the invariant data is scale-free, a step, and the solution is $Q$. With it, total heat is conserved, the invariant data is $\delta_0$, the ODE becomes an exact derivative, and the solution is $\Phi$ directly. Choksi uses $s = x^2/t$ instead of $\xi$, which gives the ODE $4sv'' + (2+s)v' = 0$ for the same $Q$.
+\end{remark}
 
 
 \section{Laplace}
@@ -1138,7 +1212,16 @@ Consider the following Dirichlet problem
 \end{definition}
 
 \subsection{Harmonic Functions}
-
+\begin{definition}[Harmonic function]
+    A function $u\in C^2(\Omega)$ is harmonic in $\Omega$ if $\Delta u=0$ at every point of $\Omega$.
+\end{definition}
+\begin{proposition}[Equilibrium]
+    In equilibrium the amount of heat in each subregion $V \subset \Omega$ does not change, so the net flux out of $V$ is zero
+    \[0=\int_{\partial V}\vec{F}\cdot\vec{n}dS = -\alpha\int_V\Delta u d\vec{x} \quad \forall V.\]
+\end{proposition}
+\begin{remark}
+    The flux need not be zero. Heat can flow through a region, but the net flux out of any subregion is zero.
+\end{remark}
 \subsection{Boundary Value Problems}
 
 \subsection{The Mean Value Property}
