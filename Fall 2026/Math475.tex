@@ -1450,7 +1450,7 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
 \begin{definition}[Initial value problem]
     A general initial value problem for the wave equation is given with an initial position and an initial velocity
     \begin{equation}
-        \label{eq:}
+        \label{eq:ivp-wave}
         \begin{cases}u_{tt}=c^2u_{xx}, & x\in\R,t>0,\\u(x,0)=\phi(x), & x\in\R,\\u_t(x,0) = \psi(x), & x\in\R.\end{cases}
     \end{equation}
 \end{definition}
@@ -1468,9 +1468,48 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
 
 \subsection{Alembert's Formula}
 \begin{theorem}[d'Alembert's formula]
-    If $u\in C^2 $ 
+    If $u\in C^2$ is a solution to \eqref{eq:ivp-wave}, then
+    \begin{equation}
+        \label{eq:dalemberts}
+        u(x,t) = \frac{1}{2}[\phi(x+ct)+\phi(x-ct)]+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)ds.
+    \end{equation} 
 \end{theorem}
+\begin{proof}
+    Set $t=0$ in $u$ and in $u_t=cf'(x+ct)-cg'(x-ct)$, then
+    \[f(s)+g(s) = \phi(s),\, cf'(s)-cg'(s) = \psi(s),\,\forall s\in\R.\]
+    Differentiating the first equation ($f'+g'=\phi'$), then
+    \[f'(s) = \frac{1}{2}\left(\phi'(s)+\frac{\psi(s)}{c}\right),\,g'(s)=\frac{1}{2}\left(\phi'(s)-\frac{\psi(s)}{c}\right).\]
+    Integrating,
+    \[f(s) = \frac{1}{2}\phi(s) + \frac{1}{2c}\int_0^s\psi+C_1,\,g(s) = \frac{1}{2}\phi(s)-\frac{1}{2c}\int_0^s\psi+C_2.\]
+    Then, substituing,
+    \begin{align*}
+        u(x,t) &=f(x+ct)+g(x-ct)\\&=\frac{1}{2}[\phi(x+ct)+\phi(x-ct)]+\frac{1}{2c}\left(\int_0^{x+ct}\psi-\int_0^{x-ct}\psi\right)+C_1+C_2.
+    \end{align*}
+    Since $f+g=\phi$ then $C_1+C_2=0$, therefore
+    \[u(x,t) = \frac{1}{2}[\phi(x+ct)+\phi(x-ct)]+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)ds.\]
+\end{proof}
+\begin{remark}
+    If $\psi\equiv0$ (a pluck), d'Alembert's formula gives $u = \frac12[\phi(x+ct)+\phi(x-ct)]$: the initial shape splits into two copies of half the height, one moving left and one moving right at speed $c$.
+\end{remark}
 
+\subsection{Finite Speed of Propagation}
+\begin{definition}[Domain of dependence]
+    The domain of dependence of $(x_1,t_1)$ is the triangle $\{(x,t): 0\leq t\leq t_1,\ |x-x_1|\leq c(t_1-t)\}$, where the value $u(x_1,t_1)$ depends only on the data in $[x_1-ct_1,\,x_1+ct_1]$ and not outside of it.
+\end{definition}
+\begin{definition}[Domain of influence]
+    The domain of influence of $x_0$ is the set of points $(x,t)$ that data at $x_0$ can affect:
+    \[\{(x,t): t\geq 0,\ |x-x_0|\leq ct\}.\]
+    A disturbance at $x_0$ travels at speed $c$ in both directions, so at time $t$ it has reached $[x_0-ct,\,x_0+ct]$, and points further away do not feel it yet.
+\end{definition}
+\begin{proposition}[Finite speed of propagation]
+    Suppose $\phi$ and $\psi$ vanish outside $[-R,R]$. Then for every $t>0$, $u(x,t) = 0$ for $|x|>R+ct$.
+\end{proposition}
+\begin{proof}
+    Take $x>R+ct$, then $x-ct>R$, so both points ($x\pm ct$) and the whole interval $[x-ct,x+ct]$ lie to the right of $R$. There $\phi$ and $\psi$ vanish, so both terms of \eqref{eq:dalemberts} are 0. The case $x<-R-ct$ is the same on the left.
+\end{proof}
+\begin{remark}
+    For diffusion, the heat kernel \eqref{eq:heat-kernel} is positive everywhere for $t>0$, so heat is felt everywhere instantly: diffusion has infinite speed.
+\end{remark}
 
 \newpage
 \appendix
