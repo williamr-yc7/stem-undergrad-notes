@@ -1308,6 +1308,56 @@ In other words, the hottest point of a plate in equilibrium is on its edge, and 
     On an unbounded domain, both the maximum principle and uniqueness can fail.
 \end{remark}
 
+\subsection{Dirichlet's Principle}
+\begin{proposition}[Green's first identity]
+    Let $\Omega$ be a bounded domain with a piecewise smooth boundary, let $u\in C^2(\Omega)\cap C^1(\overline{\Omega})$ and let $v\in C^1(\overline{\Omega})$. Then
+    \begin{equation}
+        \iiint_\Omega v\Delta u \,d\vec{x} = \oiint_{\partial\Omega}v\frac{\partial u}{\partial n}\,dS - \iiint_\Omega \nabla u \cdot \nabla v \,d\vec{x}.
+    \end{equation}
+\end{proposition}
+\begin{remark}
+    We usually use this identity when $v=0$ on $\partial\Omega$, so the boundary term vanishes.
+\end{remark}
+\begin{definition}[Admissible functions]
+    The set of admissible functions on a bounded domain $\Omega$ with boundary data $g$ on $\partial\Omega$ is
+    \begin{equation}
+        \mathcal{A}_g := \{w\in C^2(\Omega)\cap C^1(\overline{\Omega}) : w = g\ \text{on }\partial\Omega\}.
+    \end{equation}
+\end{definition}
+\begin{definition}[Dirichlet energy]
+    The Dirichlet energy of $w$ is
+    \begin{equation}
+        E(w) := \frac{1}{2}\iiint_\Omega |\nabla w|^2 \,d\vec{x}.
+    \end{equation}
+    Basically $E(w)$ measures the total size of the flux.
+\end{definition}
+\begin{lemma}[Integral to pointwise]
+    \label{lem:integral-pointwise}
+    Let $f$ be continuous on $\Omega$. If $\iiint_\Omega f v\,d\vec{x} = 0$ for every $v$ with $v=0$ on $\partial\Omega$, then $f\equiv 0$ in $\Omega$.
+\end{lemma}
+\begin{theorem}[Dirichlet's principle]
+    Let $u\in\mathcal{A}_g$. Then the two conditions are equivalent:
+    \begin{enumerate}
+        \item $u$ minimizes $E$ over $\mathcal{A}_g$, that is,
+        \[E(u)\leq E(w) \quad \forall w\in\mathcal{A}_g,\]
+        \item $u$ solves the Dirichlet problem
+        \begin{equation}
+            \label{eq:dirichlet-laplace}
+            \begin{cases}\Delta u = 0 & \text{in }\Omega,\\u=g & \text{on }\partial\Omega.\end{cases}
+        \end{equation}
+    \end{enumerate}
+\end{theorem}
+\begin{proof}[Proof: Harmonic functions are minimizers]
+    Suppose $u\in\mathcal{A}_g$ solves \eqref{eq:dirichlet-laplace}, and let $w\in\mathcal{A}_g$ be any competitor. Let $v:=w-u$, $v\in C^2(\Omega)\cap C^1(\overline{\Omega})$. On $\partial\Omega$, $v=g-g=0$. The energy of $w$ becomes
+    \[E(w) = E(u+v) = \frac{1}{2}\iiint_\Omega |\nabla u + \nabla v|^2 \,d\vec{x} = E(u) + \iiint_\Omega \nabla u \cdot \nabla v \,d\vec{x} + E(v).\]
+    Using Green's identity with $v=0$ on $\partial\Omega$, $\iiint_\Omega \nabla u \cdot \nabla v \,d\vec{x} = -\iiint_\Omega v\Delta u \,d\vec{x} = 0$. Then $E(w) = E(u) + E(v)$ and since $E(v) \geq 0$, we get $E(w) \geq E(u)$.
+\end{proof}
+\begin{proof}[Proof: Minimizers are harmonic]
+    Suppose $u$ minimizes $E$ over $\mathcal{A}_g$. Fix any $v\in C^2(\Omega)\cap C^1(\overline{\Omega})$ with $v=0$ on $\partial\Omega$. Then $u+\epsilon v\in\mathcal{A}_g$ for every $\epsilon\in\R$, and expanding as above,
+    \[f(\epsilon) := E(u+\epsilon v) = E(u) + \epsilon\iiint_\Omega \nabla u\cdot\nabla v\,d\vec{x} + \epsilon^2E(v).\]
+    Since $u$ is a minimizer, $f$ has a minimum at $\epsilon=0$, so $f'(0) = \iiint_\Omega \nabla u\cdot\nabla v\,d\vec{x} = 0$. Using Green's identity with $v=0$ on $\partial\Omega$, $\iiint_\Omega v\Delta u\,d\vec{x} = 0$ for every such $v$. By Lemma~\ref{lem:integral-pointwise}, $\Delta u = 0$ in $\Omega$, and $u = g$ on $\partial\Omega$ since $u\in\mathcal{A}_g$.
+\end{proof}
+
 \subsection{Rotational Invariance}
 \begin{definition}[Rotational Invariance]
     A PDE is rotationally invariant if rotating any of its solutions still gives a solution.

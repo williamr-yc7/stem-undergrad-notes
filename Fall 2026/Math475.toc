@@ -67,8 +67,9 @@
 \contentsline {subsection}{\numberline {8.3}The Mean Value Property}{29}{subsection.8.3}%
 \contentsline {subsection}{\numberline {8.4}The Maximum Principle}{29}{subsection.8.4}%
 \contentsline {subsection}{\numberline {8.5}Uniqueness \& Stability}{30}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Rotational Invariance}{30}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}Polar Coordinates in the Plane}{31}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}Laplacian of a Radial Function}{31}{subsection.8.8}%
-\contentsline {section}{\numberline {A}Solutions}{32}{appendix.A}%
-\contentsline {section}{\numberline {B}Useful Links}{32}{appendix.B}%
+\contentsline {subsection}{\numberline {8.6}Dirichlet's Principle}{30}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Rotational Invariance}{31}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Polar Coordinates in the Plane}{32}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Laplacian of a Radial Function}{32}{subsection.8.9}%
+\contentsline {section}{\numberline {A}Solutions}{33}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful Links}{33}{appendix.B}%
