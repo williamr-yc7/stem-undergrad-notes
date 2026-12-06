@@ -73,5 +73,6 @@
 \contentsline {subsection}{\numberline {8.9}Radial Laplacian}{32}{subsection.8.9}%
 \contentsline {subsection}{\numberline {8.10}Fundamental Solution}{33}{subsection.8.10}%
 \contentsline {section}{\numberline {9}Wave}{33}{section.9}%
-\contentsline {section}{\numberline {A}Solutions}{34}{appendix.A}%
-\contentsline {section}{\numberline {B}Useful Links}{34}{appendix.B}%
+\contentsline {subsection}{\numberline {9.1}Alembert's Formula}{34}{subsection.9.1}%
+\contentsline {section}{\numberline {A}Solutions}{35}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful Links}{35}{appendix.B}%

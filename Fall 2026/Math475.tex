@@ -1439,6 +1439,38 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
 
 
 \section{Wave}
+\begin{definition}[Wave equation]
+    The wave equation is
+    \begin{equation}
+        \label{eq:wave}
+        u_{tt}=c^2u_{xx}\quad c>0.
+    \end{equation}
+    Here $u(x,t)$ is the vertical displacement of a string at position $x$ and time $t$. The constant $c$ is a speed.
+\end{definition}
+\begin{definition}[Initial value problem]
+    A general initial value problem for the wave equation is given with an initial position and an initial velocity
+    \begin{equation}
+        \label{eq:}
+        \begin{cases}u_{tt}=c^2u_{xx}, & x\in\R,t>0,\\u(x,0)=\phi(x), & x\in\R,\\u_t(x,0) = \psi(x), & x\in\R.\end{cases}
+    \end{equation}
+\end{definition}
+\begin{proposition}[General solution]
+    Let $u\in C^2$ be a solution of \eqref{eq:wave} for $x\in\R, t>0$. Then there are $C^2$ functions $f$ and $g$ of one variable with
+    \begin{equation}
+        u(x,t) = f(x+ct)+g(x-ct).
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Let $\zeta := x+ct$ and $\eta := x-ct$, and write $u(x,t) = w(\zeta,\eta)$. By the chain rule,
+    \[u_{xx} = w_{\zeta\zeta}+2w_{\zeta\eta}+w_{\eta\eta}, \qquad u_{tt} = c^2(w_{\zeta\zeta}-2w_{\zeta\eta}+w_{\eta\eta}).\]
+    So $u_{tt}-c^2u_{xx} = -4c^2w_{\zeta\eta} = 0$. Then $w_\zeta$ depends only on $\zeta$, and integrating in $\zeta$ and then in $\eta$ gives $w = f(\zeta)+g(\eta)$, that is, $u = f(x+ct)+g(x-ct)$.
+\end{proof}
+
+\subsection{Alembert's Formula}
+\begin{theorem}[d'Alembert's formula]
+    If $u\in C^2 $ 
+\end{theorem}
+
 
 \newpage
 \appendix
