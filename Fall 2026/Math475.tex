@@ -1090,6 +1090,40 @@ In words: look over the whole history of the bar up to time $T$. The hottest tem
 \end{remark}
 
 \subsubsection{Uniqueness \& Stability}
+Consider the following Dirichlet problem
+\begin{equation}
+    \label{eq:dirichlet-unique}
+    \begin{cases}
+        u_t=\alpha u_{xx}, & 0<x<l,\ 0<t\leq T,\\
+        u(0,t) = h_0(t),\ u(l,t) = h_1(t), & 0\leq t\leq T,\\
+        u(x,0) = g(x), & 0\leq x\leq l.
+    \end{cases}
+\end{equation}
+\begin{corollary}[Uniqueness \& stability]
+    Let $u_1$ solve \eqref{eq:dirichlet-unique} with data $g_1, h_{0,1},h_{1,1}$, and $u_2$ with data $g_2, h_{0,2},h_{1,2}$. Let $\delta$ be the largest difference in the data:
+    \[\delta := \max\{\max_{0\leq x \leq l}|g_1-g_2|, \max_{0\leq t \leq T}|h_{0,1}-h_{0,2}|, \max_{0\leq t \leq T}|h_{1,1}-h_{1,2}|\}.\]
+    Then
+    \begin{equation}
+        |u_1(x,t) - u_2(x,t)| \leq \delta, \forall (x,t) \in \Omega_T.
+    \end{equation}
+    In particular, if the data are the same, $\delta = 0$, and $u_1 \equiv u_2$.
+\end{corollary}
+\begin{proof}
+    Let $w := u_1-u_2$. The equation is linear so $w$ is continuous on $\Omega_T$ and is thus a solution. On each part of $\mathcal{S}$, $w$ is a difference of the data, so $|w| \leq \delta$ there. By Theorem~\ref{thm:max},
+    \[w(x,t) \leq \max_{\mathcal{S}} w \leq \delta, \forall (x,t) \in \Omega_T.\]
+    By Theorem~\ref{thm:min},
+    \[w(x,t) \geq \min_{\mathcal{S}} w \geq -\delta, \forall (x,t) \in \Omega_T.\]
+    Combining gives $|w(x,t)| = |u_1(x,t) - u_2(x,t)| \leq \delta$ for all $(x,t) \in \Omega_T$. Now if the data agree, and the difference is zero, then $\delta = 0$, thus $w\equiv 0$.
+\end{proof}
+
+\subsubsection{Comparison}
+\begin{corollary}[Comparison]
+    If $u$ and $v$ solve the diffusion equation in $\Omega_T$ and $u\leq v$ on $\mathcal{S}$, then $u\leq v$ in $\Omega_T$.
+\end{corollary}
+\begin{proof}
+    Let $w := u-v$. $w$ is a solution since the equation is linear and is continuous on $\Omega_T$. Since $u\leq v$ on $\mathcal{S}$, then $\min_{\mathcal{S}} w \geq 0$. By Theorem~\ref{thm:min}, $w(x,t) \geq \min_{\Omega_T} = \min_{\mathcal{S}} w \geq 0$ for all $(x,t) \in \Omega_T$, so $u-v = w \geq 0$ in $\Omega_T$, or $u\leq v$ in $\Omega_T$.
+\end{proof}
+
 
 
 
