@@ -1359,29 +1359,23 @@ In other words, the hottest point of a plate in equilibrium is on its edge, and 
 \end{proof}
 
 \subsection{Rotational Invariance}
-\begin{definition}[Rotational Invariance]
+\begin{definition}[Rotational invariance]
     A PDE is rotationally invariant if rotating any of its solutions still gives a solution.
 \end{definition}
-\begin{proposition}[Rotational Invariance]
-    Let $U \in C^2(\R^n)$, $x \in \R^n$, and $R\in\R^{n\times n}$ be an orthogonal matrix ($R^TR = I$). If $u(x) := U(Rx)$ (the rotated version of $U$), then
-    \begin{equation}
-        \Delta u(x) = (\Delta U)(Rx).
-    \end{equation}
-    If $u(x) := U(x+a)$ with $a\in\R^n$ (the translated version of $U$), then
-    \begin{equation}
-        \Delta u(x) = (\Delta U)(x+a).
-    \end{equation}
+\begin{proposition}[Rotational invariance of the Laplacian]
+    Let $U \in C^2(\R^3)$ and $u(\vec{x}) := U(R\vec{x})$, where $R$ is a $3\times3$ orthogonal matrix ($R^TR = I$). Then
+    \[\Delta u(\vec{x}) = (\Delta U)(R\vec{x}).\]
 \end{proposition}
 \begin{remark}
-    A rotated or translated harmonic function stays harmonic.
+    The same proposition holds for translations $u(\vec{x}) = U(\vec{x}+\vec{a})$.
 \end{remark}
 \begin{example}
-    Let $\Omega$ be the region between two spheres centered at the origin, with $u = A$ on the inner sphere and $u = B$ on the outer one ($A, B$ constants). Rotating $u$ keeps it harmonic and does not change its boundary values, since a rotation maps each sphere to itself. So $u(Rx)$ solves the same problem, and $u$ depends only on the radius $r$.
+    Let $\Omega$ be the region between two spheres centered at the origin, with $u = A$ on the inner sphere and $u = B$ on the outer one ($A, B$ constants). Rotating $u$ keeps it harmonic and does not change its boundary values, since a rotation maps each sphere to itself. So $u(R\vec{x})$ solves the same problem. By uniqueness, $u(R\vec{x}) = u(\vec{x})$ for every rotation $R$, so $u$ depends only on $|\vec{x}|$.
 \end{example}
 
-\subsection{Polar Coordinates in the Plane}
-\begin{proposition}
-    Let $u \in C^2(\Omega)$ with $\Omega \subseteq \R^2 \setminus \{0\}$, and $U$ be $u$ written in polar coordinates, then write $x=r\cos\theta$, $y=r\sin\theta$, and $u(x,y) = U(r,\theta)$, then
+\subsection{Polar Laplacian}
+\begin{proposition}[Laplacian of a function in polar coordinates]
+    Write $x=r\cos\theta$, $y=r\sin\theta$, and $u(x,y) = U(r,\theta)$, then
     \begin{equation}
         \Delta u = U_{rr}+\frac{1}{r}U_r + \frac{1}{r^2}U_{\theta\theta}.
     \end{equation}
@@ -1395,8 +1389,56 @@ In other words, the hottest point of a plate in equilibrium is on its edge, and 
     \end{equation*}
 \end{example}
 
-\subsection{Laplacian of a Radial Function}
+\subsection{Radial Laplacian}
+\begin{proposition}[Laplacian of a radial function]
+    Let $u(\vec{x}) = v(r)$, with $r=|\vec{x}|$, $\vec{x}\in\R^N\setminus\{0\}$. Then
+    \begin{equation}
+        \Delta u = v''(r) + \frac{N-1}{r}v'(r).
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Since $r = (x_1^2+\dots+x_N^2)^{1/2}$, then
+    \[\frac{\partial r}{\partial x_i} = \frac{1}{2}(x_1^2+\dots+x_N^2)^{-1/2}\cdot 2x_i = \frac{x_i}{r}.\]
+    By chain rule, $u_{x_i} = v'(r)\frac{x_i}{r}$, differentiating again, with the product rule:
+    \[u_{x_ix_i} = \frac{\partial}{\partial x_i}(v'(r))\cdot\frac{x_i}{r} + v'(r)\cdot\frac{\partial}{\partial x_i}\left(\frac{x_i}{r}\right) = v''(r)\left(\frac{x_i^2}{r^2}\right)+v'(r)\left(\frac{1}{r}-\frac{x_i^2}{r^3}\right).\]
+    Summing over $i$:
+    \[\Delta u = v''(r) \frac{r^2}{r^2} + v'(r) \left(\frac{N}{r}-\frac{r^2}{r^3}\right) = v''(r) + \frac{N-1}{r}v'(r).\]
+\end{proof}
 
+\begin{proposition}[Radial harmonic functions]
+    Radial harmonic functions on $\R^N\setminus\{0\}$ are
+    \begin{equation}
+        v(r) = \begin{cases}C_1\log r+C_2, & N=2,\\-\frac{C_1}{r}+C_2, & N=3.\end{cases}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Start with $v'' + \frac{N-1}{r}v' = 0$ and multiply by $r^{N-1}$:
+    \[r^{N-1}v''+(N-1)r^{N-2}v' = (r^{N-1}v')' = 0 \implies r^{N-1}v' = C_1 \implies v'=C_1r^{1-N}.\]
+    For $N=2$, $v' = \frac{C_1}{r}$, so $v = C_1\log r + C_2$. For $N=3$, $v' = \frac{C_1}{r^2}$, so $v = -\frac{C_1}{r} + C_2$.
+\end{proof}
+
+\subsection{Fundamental Solution}
+\begin{definition}[Fundamental solution]
+    The fundamental solution of $\Delta$ is
+    \[\Phi(\vec{x}) := \begin{cases}\frac{1}{2\pi}\log|\vec{x}|, & N=2,\\-\frac{1}{4\pi|\vec{x}|}, & N=3.\end{cases}\]
+    Its value at $\vec{x}=\vec{0}$ can be any number.
+\end{definition}
+To define the Laplacian of a distribution, we move $\Delta$ onto the test function.
+\begin{proposition}[Green's second identity]
+    For $u,v\in C^2(\Omega)\cap C^1(\overline{\Omega})$,
+    \[\iiint_\Omega(u\Delta v - v\Delta u)\,d\vec{x} = \oiint_{\partial\Omega}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right) dS.\]
+\end{proposition}
+\begin{definition}[Laplacian of a distribution]
+    $\ip{\Delta F}{\phi} := \ip{F}{\Delta\phi}$ for every test function $\phi$. For a locally integrable $f$ and a distribution $G$, ``$\Delta f= G$ in the sense of distributions'' means
+    \[\int_{\R^N}f\Delta\phi\,d\vec{x} = \ip{G}{\phi}\quad\forall\phi\in C_c^{\infty}(\R^N).\]
+\end{definition}
+\begin{theorem}
+    In dimensions $N=2$ and $N=3$, $\Delta\Phi = \delta_0$ in the sense of distributions. That is,
+    \[\int_{\R^N}\Phi(\vec{x})\Delta\phi(\vec{x})\,d\vec{x}=\phi(\vec{0})\quad\forall\phi\in C_c^{\infty}(\R^N).\]
+\end{theorem}
+
+
+\section{Wave}
 
 \newpage
 \appendix

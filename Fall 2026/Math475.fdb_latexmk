@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796593189.18159 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Math475.tex" "Math475.pdf" "Math475" 1796593196.13403 0
+["pdflatex"] 1796596423.60064 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Math475.tex" "Math475.pdf" "Math475" 1796596430.95395 0
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1790466715 82666 6ae954049cbd801ff08c004e318ae5a8 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1767801684 11548 9ea6db1ff0b947846d8751dabcdcf90a ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/public/esint/dpi600/esint10.pk" 1790466735 10544 df5cbf0dc8496785d2050852a0278f76 ""
@@ -247,11 +247,11 @@
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty" 1761901070 1618 30b01152766afcef2ed8f904cfdd3cc6 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Math475.aux" 1796593194 13329 dd8cb99aa84438c207d2bc84dfa8f513 "pdflatex"
-  "Math475.out" 1796593194 11056 ccc68524c8b5682f4de523702d520f39 "pdflatex"
-  "Math475.tex" 1796593186 78568 e3594dba21eba4d3cfd629693ed6cfe9 ""
-  "Math475.toc" 1796593194 6453 38ca3a094abff65f010541a512fa9ddb "pdflatex"
-  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Math475.tex" 1796593186 78568 e3594dba21eba4d3cfd629693ed6cfe9 ""
+  "Math475.aux" 1796596429 13415 400be67e97b3a62d69b7f4e308006f6f "pdflatex"
+  "Math475.out" 1796596429 10977 aafae417396a01010065c8da76097b5a "pdflatex"
+  "Math475.tex" 1796596420 81082 3aae51de37fa7a9493c5bdeedadc1eb4 ""
+  "Math475.toc" 1796596429 6498 a78abdbd40f4aff1d298214e4e9fe591 "pdflatex"
+  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Math475.tex" 1796596420 81082 3aae51de37fa7a9493c5bdeedadc1eb4 ""
   (generated)
   "Math475.aux"
   "Math475.log"

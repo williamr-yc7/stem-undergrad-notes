@@ -69,7 +69,9 @@
 \contentsline {subsection}{\numberline {8.5}Uniqueness \& Stability}{30}{subsection.8.5}%
 \contentsline {subsection}{\numberline {8.6}Dirichlet's Principle}{30}{subsection.8.6}%
 \contentsline {subsection}{\numberline {8.7}Rotational Invariance}{31}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}Polar Coordinates in the Plane}{32}{subsection.8.8}%
-\contentsline {subsection}{\numberline {8.9}Laplacian of a Radial Function}{32}{subsection.8.9}%
-\contentsline {section}{\numberline {A}Solutions}{33}{appendix.A}%
-\contentsline {section}{\numberline {B}Useful Links}{33}{appendix.B}%
+\contentsline {subsection}{\numberline {8.8}Polar Laplacian}{32}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Radial Laplacian}{32}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Fundamental Solution}{33}{subsection.8.10}%
+\contentsline {section}{\numberline {9}Wave}{33}{section.9}%
+\contentsline {section}{\numberline {A}Solutions}{34}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful Links}{34}{appendix.B}%
