@@ -63,7 +63,7 @@
 \setcounter{page}{1}
 
 
-\section{Introduction}
+\section{Course Information}
 Textbook used is Rustum Choksi, \emph{Partial Differential Equations, A First Course}, American Mathematical Society. Course grading is divided as follows:
 \begin{itemize}
     \item 10\% 5-6 assignments.
@@ -79,10 +79,10 @@ Textbook used is Rustum Choksi, \emph{Partial Differential Equations, A First Co
 Vector calculus is treated more rigorously and in more detail in my \href{https://github.com/williamr-yc7/stem-undergrad-notes/blob/011a574fff71c42c7f6da991d86a32781389d554/Fall%202025/Math248.pdf}{Math 248 notes}.
 
 \subsubsection{Scalar \& Vector Fields}
-\begin{definition}[Scalar Field]
+\begin{definition}[Scalar field]
     A scalar field assigns a number to each point of space.
 \end{definition}
-\begin{definition}[Vector Field]
+\begin{definition}[Vector field]
     A vector field assigns a vector (magnitude and direction) to each point of space.
 \end{definition}
 
@@ -96,14 +96,14 @@ Vector calculus is treated more rigorously and in more detail in my \href{https:
 \end{definition}
 The gradient is the vector that converts a small step $\vec{h}$ into the resulting small change in $f$, by a dot product
 \[f(\vec{x}+\vec{h}) = f(\vec{x}) + \vec{\nabla} f(\vec{x})\cdot \vec{h} + o(\|\vec{h}\|).\]
-\begin{definition}[Directional Derivative]
+\begin{definition}[Directional derivative]
     The directional derivative of $f$ along a unit vector $\hat{v}$ is
     \begin{equation}
         \label{eq:directional-derivative}
         D_{\hat{v}}f(\vec{x}) = \lim_{t\to0}\frac{f(\vec{x}+t\hat{v})-f(\vec{x})}{t}.
     \end{equation}
 \end{definition}
-\begin{proposition}[Directional Derivative via the Gradient]
+\begin{proposition}[Directional derivative via the gradient]
     \begin{equation}
         \label{eq:directional-gradient}
         D_{\hat{v}}f(\vec{x}) = \vec{\nabla} f(\vec{x})\cdot \hat{v} = \|\vec{\nabla} f(\vec{x})\|\cos\theta,
@@ -112,7 +112,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \end{proposition}
 
 \subsubsection{Level Sets}
-\begin{definition}[Level Set]
+\begin{definition}[Level set]
     The level set of $f$ at height $c$ is
     \begin{equation}
         \label{eq:level-set}
@@ -122,12 +122,12 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \begin{definition}[Equipotential]
     Level sets of the potential are called equipotentials.
 \end{definition}
-\begin{proposition}[Gradient Is Normal to Level Sets]
+\begin{proposition}[Gradient is normal to level sets]
     The gradient is perpendicular to the level set.
 \end{proposition}
 
 \subsubsection{Critical Points}
-\begin{definition}[Critical Point]
+\begin{definition}[Critical point]
     A critical point is a point where $\vec{\nabla} f(\vec{x}) = \vec{0}$: no direction of increase, the linear approximation is flat.
 \end{definition}
 \begin{remark}
@@ -140,7 +140,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
         H_{ij} = \partial_i\partial_j f.
     \end{equation}
 \end{definition}
-\begin{proposition}[Second Derivative Test]
+\begin{proposition}[Second derivative test]
     Near a critical point $\vec{x}$, the behavior is governed by the signs of the eigenvalues of $H$:
     \begin{itemize}
         \item all eigenvalues $>0$: local minimum (a bowl);
@@ -151,7 +151,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \end{proposition}
 
 \subsubsection{Line Integrals, Work \& Conservative Fields}
-\begin{definition}[Line Integral]
+\begin{definition}[Line integral]
     The line integral of a vector field $\vec{F}$ along a curve $C$ parametrized by $\vec{\gamma}(t)$, $a\le t\le b$, is
     \begin{equation}
         \label{eq:line-integral}
@@ -165,7 +165,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
         W = \int_C \vec{F}\cdot d\vec{l}.
     \end{equation}
 \end{definition}
-\begin{definition}[Conservative Field]
+\begin{definition}[Conservative field]
     A vector field is conservative if its line integral between two points depends only on the endpoints, not on the path. Equivalently, $\oint_C \vec{F}\cdot d\vec{l} = 0$ for every closed curve $C$.
 \end{definition}
 
@@ -177,7 +177,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
         \vec{\nabla}\cdot\vec{F} = \partial_1 F_1 + \partial_2 F_2 + \partial_3 F_3.
     \end{equation}
 \end{definition}
-\begin{theorem}[Divergence Theorem]
+\begin{theorem}[Divergence theorem]
     For a volume $V$ bounded by a closed surface $S$ with outward normal,
     \begin{equation}
         \label{eq:divergence-theorem}
@@ -194,7 +194,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
     \end{equation}
     where $\operatorname{tr} H$ is the trace of the Hessian.
 \end{definition}
-\begin{definition}[Harmonic Function]
+\begin{definition}[Harmonic function]
     A function $f\in C^2(\Omega)$ on an open set $\Omega$ is harmonic in $\Omega$ if
     \begin{equation}
         \label{eq:harmonic}
@@ -261,7 +261,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \end{remark}
 
 \subsection{Special Functions}
-\begin{definition}[Dirac Delta]
+\begin{definition}[Dirac delta]
     \label{def:dirac-delta}
     The Dirac delta $\delta_a$ at a point $a$ is the object with
     \begin{equation}
@@ -270,7 +270,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
     \end{equation}
     The case $a=0$ is written $\delta_0$.
 \end{definition}
-\begin{definition}[Heaviside Function]
+\begin{definition}[Heaviside function]
     The Heaviside function, named after Oliver Heaviside (1850--1925), is the step function that jumps from $0$ to $1$ at $x=a$:\footnote{The case $a=0$ is written $H(x)$.}
     \begin{equation}
         \label{eq:heaviside}
@@ -282,7 +282,7 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 \section{Introduction}
 \marginpar{August 31 - September 2, 2026}
 \subsection{Partial Differential Equations}
-\begin{definition}[Partial Differential Equation]
+\begin{definition}[Partial differential equation]
     A partial differential equation (PDE) is a differential equation relating an unknown function $u$ of several variables, its partial derivatives, and the independent variables.
     \[F(\text{independent variables}, u, \text{partial derivatives of }u) = 0.\]
 \end{definition}
@@ -292,10 +292,10 @@ The gradient is the vector that converts a small step $\vec{h}$ into the resulti
 
 \subsubsection{Notation}
 \begin{remark}
-    For the rest of this notes, we will use these terms for a general function $u(x,y,t)$
-    \[\nabla u = (u_x,u_y,u_z) = \left(\frac{\partial u}{\partial x}, \frac{\partial u}{\partial y}, \frac{\partial u}{\partial t}\right),\]
+    For the rest of these notes, we will use these terms for a general function $u(x,y,z)$
+    \[\nabla u = (u_x,u_y,u_z) = \left(\frac{\partial u}{\partial x}, \frac{\partial u}{\partial y}, \frac{\partial u}{\partial z}\right),\]
     and
-    \[\Delta u = u_{xx}+u_{yy}+u_{tt} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial t^2}.\]
+    \[\Delta u = u_{xx}+u_{yy}+u_{zz} = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}.\]
 \end{remark}
 
 \subsection{Classification}
@@ -359,19 +359,19 @@ Recall from the \href{https://github.com/williamr-yc7/stem-undergrad-notes/blob/
 \end{example}
 
 \subsection{Auxiliary Conditions}
-\begin{definition}[Auxiliary Conditions]
+\begin{definition}[Auxiliary conditions]
     Extra conditions imposed on a PDE to pick out a single solution from the general solution.
 \end{definition}
 Two types of auxiliary conditions will be studied in this course.
-\begin{definition}[Initial Value Problems]
+\begin{definition}[Initial value problems]
     A PDE together with conditions on $u$ at a starting time $t = t_0$, such as $u(x,t_0) = \phi(x)$. A PDE of order $n$ in $t$ needs $n$ initial conditions, on $u, u_t, \dots, \partial_t^{\,n-1}u$.
 \end{definition}
-\begin{definition}[Boundary Value Problems]
+\begin{definition}[Boundary value problems]
     A PDE on a domain $D$ together with conditions on $u$ or its derivatives on the boundary $\partial D$.
 \end{definition}
 
 \subsection{Well-Posedness}
-\begin{definition}[Well-Posedness]
+\begin{definition}[Well-posedness]
     A PDE with auxiliary conditions is well-posed when:
     \begin{itemize}
         \item \textbf{Existence:} a solution exists for the given data.
@@ -384,12 +384,12 @@ Two types of auxiliary conditions will be studied in this course.
 \section{First-Order PDEs}
 \marginpar{September 9 - 16, 2026}
 \subsection{Transport Equation}
-\begin{definition}[Solution Operator (ODE)]
+\begin{definition}[Solution operator (ODE)]
     For times $t_0,t_1$, the solution operator is the map
     \[S_{t_0\to t_1}(x_0):=x(t_1),\]
     where $x(\cdot)$ solves the ODE with $x(t_0)=x_0$.
 \end{definition}
-\begin{proposition}[Properties of the Solution Operator]
+\begin{proposition}[Properties of the solution operator]
     For $x'(s) = v(x(s),s)$ with $v$ smooth, uniqueness of trajectories gives
     \[S_{t\to t} = \text{id}, \qquad S_{t_1\to t_2}\circ S_{t_0\to t_1} = S_{t_0\to t_2}, \qquad S_{t_1\to t_0} = \left(S_{t_0\to t_1}\right)^{-1}.\]
 \end{proposition}
@@ -398,14 +398,14 @@ Two types of auxiliary conditions will be studied in this course.
     If $v = -x$, then $S_{0\to t}(x_0) = x_0 e^{-t}$ and $S_{t\to 0}(x) = x e^{t}$.
 \end{example}
 For PDEs, we let each particle carry a value $u$ that stays constant as it moves along its trajectory $x'(t) = v(x,t)$.
-\begin{definition}[Linear Transport Equation]
+\begin{definition}[Linear transport equation]
     The linear transport equation is defined to be
     \begin{equation}
         \label{eq:transport}
         u_t+v(x,t)u_x=0,\quad u(x,0)=g(x).
     \end{equation}
 \end{definition}
-\begin{definition}[Transport Label]
+\begin{definition}[Transport label]
     To find which particle is at position $x$ at time $t$, we run the ODE backwards: it is the particle that started at $x_0 = S_{t\to0}(x)$, hence
     \[u(x,t) = g\big(S_{t\to 0}(x)\big).\]
 \end{definition}
@@ -420,9 +420,9 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
 
 \subsection{Characteristic}
 \begin{definition}[Characteristic]
-    A characteristic of a PDE is a curve in the domain along which the PDE degenerates into an ODE.\footnote{Knowing $u$ at one point of the curve, makes the PDE determine the value of u along the entire curve.}
+    A characteristic of a PDE is a curve in the domain along which the PDE degenerates into an ODE.\footnote{Knowing $u$ at one point of the curve, makes the PDE determine the value of $u$ along the entire curve.}
 \end{definition}
-\begin{proposition}[Method of Characteristics]
+\begin{proposition}[Method of characteristics]
     Given a first-order PDE with data on a curve $\Gamma$:
     \begin{enumerate}
         \item Find the characteristics.
@@ -433,7 +433,7 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
 \end{proposition}
 
 \subsubsection{General Solution}
-\begin{example}[Constant Coefficients]
+\begin{example}[Constant coefficients]
     \label{ex:constant-coeff}
     Consider the PDE with $a,b \in\R$
     \[au_x+bu_y=\langle a,b\rangle\cdot\nabla u = 0.\]
@@ -441,7 +441,7 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
     \[u(x,y) = f(bx-ay),\]
     where $f$ is just an arbitrary function.
 \end{example}
-\begin{example}[Variable Coefficients]
+\begin{example}[Variable coefficients]
     Consider the following PDE
     \[u_x+yu_y=\langle 1,y\rangle\cdot\nabla u=0.\]
     So $u$ is constant along curves whose tangent is $\langle 1,y\rangle$ at every point, i.e.\ curves with slope
@@ -464,14 +464,14 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
 \end{example}
 
 \subsubsection{Linear Equations}
-\begin{definition}[Linear First-Order PDE]
+\begin{definition}[Linear first-order PDE]
     The general linear first-order PDE in two variables, with data $g$ on a curve $\Gamma$, is
     \begin{equation}
         \label{eq:linear-first-order}
         a(x,y)u_x+b(x,y)u_y = c_1(x,y)u + c_2(x,y),\quad u = g \text{ on } \Gamma.
     \end{equation}
 \end{definition}
-\begin{proposition}[Characteristic Equations]
+\begin{proposition}[Characteristic equations]
     \label{prop:characteristic-eqs}
     To solve \eqref{eq:linear-first-order}, define the characteristic curves $(x(s),y(s))$ by
     \[x'(s) = a(x(s),y(s)),\quad y'(s) = b(x(s),y(s)).\]
@@ -483,7 +483,7 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
     \[\begin{cases}x'(s)=a(x(s),y(s))\\y'(s)=b(x(s),y(s))\\z'(s)=c_1(x(s),y(s))z(s)+c_2(x(s),y(s))\end{cases}\]
     with $(x(0),y(0))\in\Gamma$ and $z(0)=g(x(0),y(0))$. Solving these and eliminating $s$ and the starting point gives $u(x,y)$.
 \end{proposition}
-\begin{example}[Rotational Characteristics]
+\begin{example}[Rotational characteristics]
     Consider the following PDE
     \[-yu_x+xu_y=u,\quad u(x,0)=g(x),\quad x>0.\]
     The characteristic equations are
@@ -507,19 +507,19 @@ For PDEs, we let each particle carry a value $u$ that stays constant as it moves
 
 \section{Distributions}
 Classical solutions must be differentiable, but some natural solutions are not.
-\begin{example}[Non-Differentiable Solution]
+\begin{example}[Non-differentiable solution]
     For the transport equation $u_t+cu_x=0$ with a jump in the initial data,
     \[g(x)=\begin{cases}1, & x<0\\0, & x>0\end{cases},\]
     the solution $u(x,t)=g(x-ct)$ is a step moving at speed $c$. It is clearly the right answer, but $u_t$ and $u_x$ do not exist along the line $x=ct$, so $u$ does not satisfy the PDE in the classical sense.
 \end{example}
 To count such $u$ as solutions, we need distributions: instead of asking for the value of an object at a point, we ask what it does when integrated against a smooth, localized test function $\phi$.
 
-\subsection{Classes of functions}
-\begin{definition}[Integrable Function]
+\subsection{Classes of Functions}
+\begin{definition}[Integrable function]
     A function $f$ defined on $\R$ is integrable if
     \[\intinf|f(x)|dx < \infty.\]
 \end{definition}
-\begin{definition}[Locally Integrable Function]
+\begin{definition}[Locally integrable function]
     A function $f$ defined on $\R$ is locally integrable if $\forall a<b$,
     \[\int_{a}^{b}|f(x)|dx < \infty.\]    
 \end{definition}
@@ -531,10 +531,10 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \begin{definition}[Support]
     The support of a continuous function $\phi$ is the closure of the set where $\phi \neq 0$.
 \end{definition}
-\begin{definition}[Compact Support]
+\begin{definition}[Compact support]
     A continuous function on $\R$ has compact support if it is zero outside some closed bounded interval $[-a,a]$.
 \end{definition}
-\begin{definition}[Test Functions]
+\begin{definition}[Test functions]
     Test functions are the elements of $C_c^{\infty}(\R)$, which is the set of functions $\phi: \R \to \R$ that are infinitely differentiable and have compact support.
 \end{definition}
 \begin{example}
@@ -544,7 +544,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
         \phi_a(x) := \begin{cases}e^{-\frac{1}{a^2-x^2}}, & |x|<a\\0, & |x|\geq a\end{cases}.
     \end{equation}
 \end{example}
-\begin{definition}[Convergence of Test Functions]
+\begin{definition}[Convergence of test functions]
     $\phi_n \to \phi$ in $C^{\infty}_c(\R)$ if
     \begin{enumerate}[label=(\roman*)]
         \item there is one $a>0$ such that every $\phi_n$ and $\phi$ vanish for $|x|\geq a$, and
@@ -572,7 +572,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     Distributions are linear:
     \[\ip{F}{a\phi+b\psi} = a\ip{F}{\phi} + b\ip{F}{\psi}, \quad \forall a,b \in\R, \phi,\psi \in C^{\infty}_c(\R).\]
 \end{remark}
-\begin{definition}[Continuity of a Functional]
+\begin{definition}[Continuity of a functional]
     A functional $F$ is continuous if $\phi_n\to\phi$ in $C^{\infty}_c(\R)$ implies $\ip{F}{\phi_n} \to \ip{F}{\phi}$.
 \end{definition}
 
@@ -591,7 +591,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \end{proof}
 
 \subsection{Delta Function}
-\begin{definition}[Delta Function]
+\begin{definition}[Delta function]
     As a distribution, $\delta_0$ is defined by
     \[\ip{\delta_0}{\phi} := \phi(0),\quad \phi\in C_c^{\infty}(\R).\]
 \end{definition}
@@ -600,7 +600,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \end{remark}
 
 \subsection{Derivatives of a Distribution}
-\begin{definition}[Derivatives of a Distribution]
+\begin{definition}[Derivatives of a distribution]
     Let $F$ be a distribution. Its derivative $F'$ is the distribution
     \begin{equation}
         \label{eq:distribution-derivative}
@@ -953,9 +953,9 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     where $u(x,t)$ is the temperature and $\alpha$ is the thermal diffusivity. In $N$ dimensions it is $u_t = \alpha\Delta u$, with $\Delta u = \nabla\cdot\nabla u = \sum_{i=1}^{N} u_{x_ix_i}$.
 \end{definition}
 \begin{proof}
-    Let $F(x,t)$ be the flux: the rate at which heat crosses the point x from left to right. For every interval $[a,b]$, heat changes only by flow through the end points:
+    Let $F(x,t)$ be the flux: the rate at which heat crosses the point $x$ from left to right. For every interval $[a,b]$, heat changes only by flow through the end points:
     \[\frac{d}{dt}\int_a^b u(x,t)dx = F(a,t) - F(b,t) = -\int_a^b F_x(x,t)dx.\]
-    Thus $u_t = -F_x$. Fourier's law says that heat flows from hot to cold, with a flux proportional to the temperature gradient: $F = -\alpha u_x$. Substituting gives the diffusion equation.\eqref{eq:diffusion}.
+    Thus $u_t = -F_x$. Fourier's law says that heat flows from hot to cold, with a flux proportional to the temperature gradient: $F = -\alpha u_x$. Substituting gives the diffusion equation \eqref{eq:diffusion}.
 \end{proof}
 
 \subsection{Boundary Conditions}
@@ -963,13 +963,13 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
     $u(0,t) = T_0$. The end touches a reservoir so large that its temperature never changes. Any heat that arrives is absorbed without changing it. The homogeneous case is $T_0 = 0$.
 \end{definition}
 \begin{definition}[Neumann boundary condition]
-    $u_x(0,t) = 0$. The end is insulated, so no heat can flow in or out. The homogeneous case is $u_x(0,t) = 0$.
+    $u_x(0,t) = 0$. The end is insulated, so no heat can flow in or out.
 \end{definition}
 \begin{definition}[Robin boundary condition]
-    $u_x(0,t) + \beta u(0,t) = 0$. The end is in contact with a reservoir of finite size, so heat can flow in or out, and the temperature of the end changes as heat flows. The homogeneous case is $u_x(0,t) + \beta u(0,t) = 0$.    
+    $u_x(0,t) = k\,(u(0,t)-T_e)$, $k>0$. The end is in contact with a medium at temperature $T_e$, and heat passes through the contact at a rate proportional to the temperature difference (Newton's law of cooling). The homogeneous case is $T_e = 0$.
 \end{definition}
 \begin{remark}
-    If $T_0 >u(0,t)$, heat enters the bar, $F(0,t) > 0$, so $u_x(0,t) < 0$, the temperature decreases as $x$ increases. If $T_0 < u(0,t)$, heat leaves the bar, $F(0,t) < 0$, so $u_x(0,t) > 0$, the temperature increases as $x$ increases. The Robin condition interpolates between Dirichlet and Neumann.
+    If $T_e >u(0,t)$, heat enters the bar, $F(0,t) > 0$, so $u_x(0,t) < 0$, the temperature decreases as $x$ increases. If $T_e < u(0,t)$, heat leaves the bar, $F(0,t) < 0$, so $u_x(0,t) > 0$, the temperature increases as $x$ increases. The Robin condition interpolates between Dirichlet and Neumann.
 \end{remark}
 \begin{definition}[Steady state]
     A steady state is a solution of the diffusion equation that does not change with time. It satisfies $u_t = 0$, so it is a solution of Laplace's equation $\Delta u = 0$.
@@ -996,7 +996,7 @@ To count such $u$ as solutions, we need distributions: instead of asking for the
 \end{proof}
 
 \subsubsection{Inhomogeneous Dirichlet}
-\begin{proposition}[Inhomogeneous dirichlet problem on an interval]
+\begin{proposition}[Inhomogeneous Dirichlet problem on an interval]
     For a bar on $0\le x\le l$ with its ends held at temperature $T_0$ and $T_l$,
     \[\begin{cases} u_t = \alpha u_{xx}, & 0<x<l,\ t>0,\\ u(0,t) = T_0,\ u(l,t) = T_l, & t>0,\\ u(x,0) = g(x), & 0<x<l, \end{cases}\]
     the solution is
@@ -1052,7 +1052,7 @@ In words: look over the whole history of the bar up to time $T$. The hottest tem
     \end{equation}
     Suppose $v$ attains its maximum at $(x_0,t_0) \in \Omega_T$ with $0<x_0<l$.
     \begin{itemize}
-        \item If $0<t_0<T$ (interior), then $v_t(x_0,t_0) = 0$ and $v_{xx}(x_0,t_0) \le 0$, thus $v_t - \alpha v_{xx} = 0 - \alpha v_{xx} \geq 0$. This is a contradiction to the \eqref{eq:contradiction}.
+        \item If $0<t_0<T$ (interior), then $v_t(x_0,t_0) = 0$ and $v_{xx}(x_0,t_0) \le 0$, thus $v_t - \alpha v_{xx} = 0 - \alpha v_{xx} \geq 0$. This contradicts \eqref{eq:contradiction}.
         \item If $t_0 = T$ (top edge), then $v_{xx}(x_0,t_0) \leq 0$, and looking backward in time, $v(x_0,T) \ge v(x_0,T-h)$, for $h>0$, gives $v_t(x_0,T) = \lim_{h\to 0^+}\frac{v(x_0,T)-v(x_0,T-h)}{h} \geq 0$. Thus $v_t - \alpha v_{xx} \geq 0-\alpha v_{xx} \geq 0$, again a contradiction.
     \end{itemize}
     So $v$ attains its maximum on $\mathcal{S}$, and
@@ -1121,11 +1121,11 @@ Consider the following Dirichlet problem
 \end{proof}
 
 \subsection{Energy Method}
-For Neumann boundary conditions, the maximum principle still holds, but the data does not give the values of $u$ on $\mathcal{S}$.
+For Neumann boundary conditions, the maximum principle still holds, but the data do not give the values of $u$ on $\mathcal{S}$.
 \begin{definition}[Energy]
     Let $u$ be a smooth solution on $[0,l] \times (0,T]$, then
     \begin{equation}
-        E(t) := ||u(\cdot,t)||^2 = \int_0^l u(x,t)^2 dx.
+        E(t) := \|u(\cdot,t)\|^2 = \int_0^l u(x,t)^2 dx.
     \end{equation}
 \end{definition}
 \begin{proposition}[Energy identity]
@@ -1141,9 +1141,9 @@ For Neumann boundary conditions, the maximum principle still holds, but the data
     by integration by parts. The boundary term vanishes, since $u = 0$ at the ends (Dirichlet) or $u_x = 0$ at the ends (Neumann), then $E'(t) = -2\alpha\int_0^l u_x^2\,dx \leq 0$.
 \end{proof}
 \begin{corollary}[Uniqueness \& $L^2$-stability]
-    Let $u_1,u_2$ solve the diffusion equation on $(0,l)$ with the same Dirichlet oundary data, or with the same Neumann boundary data, and with initial data $g_1,g_2$. Then
-    \[||u_1(\cdot,t) - u_2(\cdot,t)||^2 \leq ||g_1 - g_2||^2, \quad \forall t > 0.\]
-    In particular there is at most one solution with geiven data.
+    Let $u_1,u_2$ solve the diffusion equation on $(0,l)$ with the same Dirichlet boundary data, or with the same Neumann boundary data, and with initial data $g_1,g_2$. Then
+    \[\|u_1(\cdot,t) - u_2(\cdot,t)\|^2 \leq \|g_1 - g_2\|^2, \quad \forall t > 0.\]
+    In particular there is at most one solution with given data.
 \end{corollary}
 \begin{proof}
     Let $w := u_1 - u_2$. The equation is linear, so $w$ is a solution, and since the boundary data of $u_1$ and $u_2$ agree, $w$ satisfies homogeneous boundary conditions with initial data $g_1 - g_2$. By \eqref{eq:energy}, $E(t) = \|w(\cdot,t)\|^2$ is nonincreasing, so $\|w(\cdot,t)\|^2 \leq \|w(\cdot,0)\|^2 = \|g_1-g_2\|^2$. If $g_1 = g_2$, then $\int_0^l w^2\,dx = 0$ with $w$ continuous, so $w \equiv 0$.
@@ -1221,7 +1221,7 @@ On the whole line there are no ends and no eigenfunctions, so separation of vari
 
 \subsection{Boundary Value Problems}
 \begin{remark}
-    Laplace's equation has no time variable and no initial condition. The data is given on the whole boundary
+    Laplace's equation has no time variable and no initial condition. The data is given on the whole boundary.
 \end{remark}
 \begin{definition}[Dirichlet problem]
     The Dirichlet problem for Laplace's equation prescribes the values of $u$ on the boundary.
@@ -1250,6 +1250,10 @@ In other words, a plate cannot be in equilibrium if more heat flows in through i
 \end{definition}
 
 \subsection{The Mean Value Property}
+\begin{lemma}[Averaging lemma]
+    If $f$ is continuous at $\vec{x}_0$, then
+    \[\frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)}f(\vec{x})dS_{\vec{x}}\to f(\vec{x}_0),\quad r\to0^+.\]
+\end{lemma}
 \begin{theorem}[Mean value property]
     Let $u\in C^2$ be a harmonic function on a domain $\Omega\subset\R^3$. Let $\vec{x}_0\in\Omega$ and $r>0$ with $\overline{B(\vec{x}_0,r)}\subset\Omega$. Then
     \begin{equation}
@@ -1266,15 +1270,11 @@ In other words, a plate cannot be in equilibrium if more heat flows in through i
     \[m'(r) = \frac{1}{4\pi}\oiint_{\partial B(0,1)}\nabla u(\vec{x}_0+r\vec{y})\cdot\vec{y}dS_{\vec{y}}.\]
     Now undo the substitution $\vec{y}=\frac{\vec{x}-\vec{x}_0}{r}$ and $dS_{\vec{y}} = r^{-2}dS_{\vec{x}}$. Since $\frac{\vec{x}-\vec{x}_0}{r}$ is the outward unit normal, by the divergence theorem,
     \[m'(r) = \frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)} \nabla u(\vec{x})\cdot\frac{\vec{x}-\vec{x}_0}{r}\,dS_{\vec{x}} = \frac{1}{4\pi r^2}\iiint_{B(\vec{x}_0,r)}\Delta u(\vec{x})\,d\vec{x} = 0.\]
-    Thus $m(r)$ is constant for $0<r\leq R$. Letting $r\to0^+$ and by the averaging lemma $m(r)=u(\vec{x}_0)$.
+    Thus $m(r)$ is constant for $0<r\leq R$. Letting $r\to0^+$, the averaging lemma gives $m(r)=u(\vec{x}_0)$.
 \end{proof}
 \begin{remark}
     The same property holds in two dimensions with $4\pi r^2$ replaced by the length $2\pi r$ of the circle.
 \end{remark}
-\begin{lemma}[Averaging lemma]
-    If $f$ is continuous at $\vec{x}_0$, then
-    \[\frac{1}{4\pi r^2}\oiint_{\partial B(\vec{x}_0,r)}f(\vec{x})dS_{\vec{x}}\to f(\vec{x}_0),\quad r\to0^+.\]
-\end{lemma}
 
 \subsection{The Maximum Principle}
 \begin{theorem}[Maximum principle]
@@ -1289,7 +1289,7 @@ In other words, the hottest point of a plate in equilibrium is on its edge, and 
 \end{remark}
 
 \subsection{Uniqueness \& Stability}
-\begin{corollary}
+\begin{corollary}[Uniqueness \& stability]
     Let $\Omega$ be a bounded domain, and let $g_1,g_2$ be continuous on $\partial\Omega$. Let $u_1,u_2 \in C^2(\Omega)\cap C(\bar{\Omega})$ solve the Dirichlet problem with data $g_1$ and $g_2$. Then
     \begin{equation}
         \max_{\bar{\Omega}}|u_1-u_2| \leq \max_{\partial\Omega}|g_1 - g_2|.
@@ -1466,7 +1466,7 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
     So $u_{tt}-c^2u_{xx} = -4c^2w_{\zeta\eta} = 0$. Then $w_\zeta$ depends only on $\zeta$, and integrating in $\zeta$ and then in $\eta$ gives $w = f(\zeta)+g(\eta)$, that is, $u = f(x+ct)+g(x-ct)$.
 \end{proof}
 
-\subsection{Alembert's Formula}
+\subsection{d'Alembert's Formula}
 \begin{theorem}[d'Alembert's formula]
     If $u\in C^2$ is a solution to \eqref{eq:ivp-wave}, then
     \begin{equation}
@@ -1508,7 +1508,7 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
 \end{example}
 
 \subsection{Conservation of Energy}
-Taking the density to be $\rho = 1$, such that the tension is $T = c^2$. Then the kinetic energy of the string is becomes
+Take the density to be $\rho = 1$, so that the tension is $T = c^2$. Then the kinetic energy of the string is
 \[\frac{1}{2}\int u_t^2 dx.\]
 The potential energy of the string is
 \[\frac{c^2}{2}\int u_x^2 dx,\]
@@ -1522,7 +1522,7 @@ from the stretching of the string.
     \[E(0) = \frac{1}{2}\intinf(\psi^2+c^2(\phi')^2)dx.\]
 \end{theorem}
 \begin{proof}
-    Fix $t$ and let $L:=R+ct+1$. By proposition~\ref{prop:finite-speed}, at every time $s<t+\frac{1}{c}$ the function $u(\cdot,s)$ vanishes for $|x|\geq L$, and so do $u_t$ and $u_x$. So $E(t) = \frac{1}{2}\int_{-L}^{L}(u_t^2+c^2u_x^2)dx$, and integral over a fixed bounded interval, and $u_t=u_x=0$ at $x=\pm L$. Now differentiating
+    Fix $t$ and let $L:=R+ct+1$. By Proposition~\ref{prop:finite-speed}, at every time $s<t+\frac{1}{c}$ the function $u(\cdot,s)$ vanishes for $|x|\geq L$, and so do $u_t$ and $u_x$. So $E(t) = \frac{1}{2}\int_{-L}^{L}(u_t^2+c^2u_x^2)dx$, an integral over a fixed bounded interval, and $u_t=u_x=0$ at $x=\pm L$. Now differentiating
     \[E'(t) = \int_{-L}^L(u_tu_{tt}+c^2u_xu_{xt})dx \underset{u_{tt}=c^2u_{xx}}{=} c^2\int_{-L}^L\partial_x(u_tu_x)dx = c^2\left[u_tu_x\right]_{x=-L}^{x=L} = 0.\]
     So $E$ is constant.
 \end{proof}
@@ -1556,7 +1556,7 @@ from the stretching of the string.
     Superposing, $u(x,0) = \sum c_nX_n = \phi$ makes the $c_n$ the sine coefficients of $\phi$, and $u_t(x,0) = \sum \frac{n\pi c}{l}d_nX_n = \psi$ makes the $\frac{n\pi c}{l}d_n$ the sine coefficients of $\psi$.
 \end{proof}
 
-\subsubsection{Normal modes \& Frequencies}
+\subsubsection{Normal Modes \& Frequencies}
 \begin{definition}[Normal mode]
     A normal mode is a single separated solution with $\psi\equiv0$,
     \[u_n(x,t) = \sin\!\left(\frac{n\pi x}{l}\right)\cos\!\left(\frac{n\pi ct}{l}\right) = \frac{1}{2}\sin\left(\frac{n\pi(x+ct)}{l}\right) + \frac{1}{2}\sin\left(\frac{n\pi(x-ct)}{l}\right).\]

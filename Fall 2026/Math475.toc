@@ -1,4 +1,4 @@
-\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {1}Course Information}{1}{section.1}%
 \contentsline {section}{\numberline {2}Background}{1}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Vector Calculus}{1}{subsection.2.1}%
 \contentsline {subsubsection}{\numberline {2.1.1}Scalar \& Vector Fields}{1}{subsubsection.2.1.1}%
@@ -30,7 +30,7 @@
 \contentsline {subsubsection}{\numberline {4.2.2}Initial Value Problem}{9}{subsubsection.4.2.2}%
 \contentsline {subsubsection}{\numberline {4.2.3}Linear Equations}{9}{subsubsection.4.2.3}%
 \contentsline {section}{\numberline {5}Distributions}{10}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Classes of functions}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.1}Classes of Functions}{11}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Test Functions}{11}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Definition of a Distribution}{11}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}Functions as Distributions}{12}{subsection.5.4}%
@@ -73,12 +73,12 @@
 \contentsline {subsection}{\numberline {8.9}Radial Laplacian}{32}{subsection.8.9}%
 \contentsline {subsection}{\numberline {8.10}Fundamental Solution}{33}{subsection.8.10}%
 \contentsline {section}{\numberline {9}Wave}{33}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Alembert's Formula}{34}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.1}d'Alembert's Formula}{34}{subsection.9.1}%
 \contentsline {subsection}{\numberline {9.2}Finite Speed of Propagation}{34}{subsection.9.2}%
 \contentsline {subsection}{\numberline {9.3}Conservation of Energy}{35}{subsection.9.3}%
 \contentsline {subsection}{\numberline {9.4}Finite String}{35}{subsection.9.4}%
 \contentsline {subsubsection}{\numberline {9.4.1}Separated Solutions}{36}{subsubsection.9.4.1}%
-\contentsline {subsubsection}{\numberline {9.4.2}Normal modes \& Frequencies}{36}{subsubsection.9.4.2}%
+\contentsline {subsubsection}{\numberline {9.4.2}Normal Modes \& Frequencies}{36}{subsubsection.9.4.2}%
 \contentsline {subsubsection}{\numberline {9.4.3}Energy \& Uniqueness}{36}{subsubsection.9.4.3}%
 \contentsline {section}{\numberline {A}Solutions}{38}{appendix.A}%
 \contentsline {section}{\numberline {B}Useful Links}{38}{appendix.B}%
