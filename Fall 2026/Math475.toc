@@ -74,6 +74,11 @@
 \contentsline {subsection}{\numberline {8.10}Fundamental Solution}{33}{subsection.8.10}%
 \contentsline {section}{\numberline {9}Wave}{33}{section.9}%
 \contentsline {subsection}{\numberline {9.1}Alembert's Formula}{34}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Finite Speed of Propagation}{35}{subsection.9.2}%
-\contentsline {section}{\numberline {A}Solutions}{36}{appendix.A}%
-\contentsline {section}{\numberline {B}Useful Links}{36}{appendix.B}%
+\contentsline {subsection}{\numberline {9.2}Finite Speed of Propagation}{34}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Conservation of Energy}{35}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Finite String}{35}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}Separated Solutions}{36}{subsubsection.9.4.1}%
+\contentsline {subsubsection}{\numberline {9.4.2}Normal modes \& Frequencies}{36}{subsubsection.9.4.2}%
+\contentsline {subsubsection}{\numberline {9.4.3}Energy \& Uniqueness}{36}{subsubsection.9.4.3}%
+\contentsline {section}{\numberline {A}Solutions}{38}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful Links}{38}{appendix.B}%

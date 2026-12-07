@@ -1443,9 +1443,9 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
     The wave equation is
     \begin{equation}
         \label{eq:wave}
-        u_{tt}=c^2u_{xx}\quad c>0.
+        u_{tt}=c^2u_{xx}, \qquad c>0.
     \end{equation}
-    Here $u(x,t)$ is the vertical displacement of a string at position $x$ and time $t$. The constant $c$ is a speed.
+    Here $u(x,t)$ is the vertical displacement of a string at position $x$ and time $t$. The constant $c$ is a speed, with $c^2 = T/\rho$, where $T$ is the tension and $\rho$ the density of the string.
 \end{definition}
 \begin{definition}[Initial value problem]
     A general initial value problem for the wave equation is given with an initial position and an initial velocity
@@ -1475,18 +1475,9 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
     \end{equation} 
 \end{theorem}
 \begin{proof}
-    Set $t=0$ in $u$ and in $u_t=cf'(x+ct)-cg'(x-ct)$, then
-    \[f(s)+g(s) = \phi(s),\, cf'(s)-cg'(s) = \psi(s),\,\forall s\in\R.\]
-    Differentiating the first equation ($f'+g'=\phi'$), then
-    \[f'(s) = \frac{1}{2}\left(\phi'(s)+\frac{\psi(s)}{c}\right),\,g'(s)=\frac{1}{2}\left(\phi'(s)-\frac{\psi(s)}{c}\right).\]
-    Integrating,
-    \[f(s) = \frac{1}{2}\phi(s) + \frac{1}{2c}\int_0^s\psi+C_1,\,g(s) = \frac{1}{2}\phi(s)-\frac{1}{2c}\int_0^s\psi+C_2.\]
-    Then, substituing,
-    \begin{align*}
-        u(x,t) &=f(x+ct)+g(x-ct)\\&=\frac{1}{2}[\phi(x+ct)+\phi(x-ct)]+\frac{1}{2c}\left(\int_0^{x+ct}\psi-\int_0^{x-ct}\psi\right)+C_1+C_2.
-    \end{align*}
-    Since $f+g=\phi$ then $C_1+C_2=0$, therefore
-    \[u(x,t) = \frac{1}{2}[\phi(x+ct)+\phi(x-ct)]+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)ds.\]
+    Setting $t=0$ in $u = f(x+ct)+g(x-ct)$ and in $u_t$ gives $f+g=\phi$ and $c(f'-g')=\psi$. Solving with $f'+g'=\phi'$ and integrating,
+    \[f(s) = \frac{1}{2}\phi(s) + \frac{1}{2c}\int_0^s\psi+C_1,\quad g(s) = \frac{1}{2}\phi(s)-\frac{1}{2c}\int_0^s\psi+C_2,\]
+    with $C_1+C_2=0$ since $f+g=\phi$. Substituting into $u = f(x+ct)+g(x-ct)$ gives \eqref{eq:dalemberts}.
 \end{proof}
 \begin{remark}
     If $\psi\equiv0$ (a pluck), d'Alembert's formula gives $u = \frac12[\phi(x+ct)+\phi(x-ct)]$: the initial shape splits into two copies of half the height, one moving left and one moving right at speed $c$.
@@ -1502,6 +1493,7 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
     A disturbance at $x_0$ travels at speed $c$ in both directions, so at time $t$ it has reached $[x_0-ct,\,x_0+ct]$, and points further away do not feel it yet.
 \end{definition}
 \begin{proposition}[Finite speed of propagation]
+    \label{prop:finite-speed}
     Suppose $\phi$ and $\psi$ vanish outside $[-R,R]$. Then for every $t>0$, $u(x,t) = 0$ for $|x|>R+ct$.
 \end{proposition}
 \begin{proof}
@@ -1510,6 +1502,87 @@ To define the Laplacian of a distribution, we move $\Delta$ onto the test functi
 \begin{remark}
     For diffusion, the heat kernel \eqref{eq:heat-kernel} is positive everywhere for $t>0$, so heat is felt everywhere instantly: diffusion has infinite speed.
 \end{remark}
+\begin{example}[Hammer blow]
+    With $\phi\equiv0$ and $\psi = 1$ on $(-a,a)$, $0$ otherwise, d'Alembert's formula gives
+    \[u(x,t) = \frac{1}{2c}\times\text{length of }(x-ct,\,x+ct)\cap(-a,a).\]
+\end{example}
+
+\subsection{Conservation of Energy}
+Taking the density to be $\rho = 1$, such that the tension is $T = c^2$. Then the kinetic energy of the string is becomes
+\[\frac{1}{2}\int u_t^2 dx.\]
+The potential energy of the string is
+\[\frac{c^2}{2}\int u_x^2 dx,\]
+from the stretching of the string.
+\begin{definition}[Total energy]
+    The total energy of a wave is (with its density taken to be $1$)
+    \[E(t) := \frac{1}{2}\intinf(u_t^2+c^2u_x^2)dx.\]
+\end{definition}
+\begin{theorem}[Conservation of energy]
+    Let $\phi\in C^2$ and $\psi\in C^1$ vanish outside $[-R,R]$, and let $u$ be the solution \eqref{eq:dalemberts}. Then $E(t)=E(0)$ for all $t>0$, where
+    \[E(0) = \frac{1}{2}\intinf(\psi^2+c^2(\phi')^2)dx.\]
+\end{theorem}
+\begin{proof}
+    Fix $t$ and let $L:=R+ct+1$. By proposition~\ref{prop:finite-speed}, at every time $s<t+\frac{1}{c}$ the function $u(\cdot,s)$ vanishes for $|x|\geq L$, and so do $u_t$ and $u_x$. So $E(t) = \frac{1}{2}\int_{-L}^{L}(u_t^2+c^2u_x^2)dx$, and integral over a fixed bounded interval, and $u_t=u_x=0$ at $x=\pm L$. Now differentiating
+    \[E'(t) = \int_{-L}^L(u_tu_{tt}+c^2u_xu_{xt})dx \underset{u_{tt}=c^2u_{xx}}{=} c^2\int_{-L}^L\partial_x(u_tu_x)dx = c^2\left[u_tu_x\right]_{x=-L}^{x=L} = 0.\]
+    So $E$ is constant.
+\end{proof}
+\begin{remark}
+    For diffusion, \eqref{eq:energy} gives $E'(t) = -2\alpha\int_0^l u_x^2\,dx \leq 0$, so the energy decreases. For waves $E'(t) = 0$: nothing is lost, and the equation can be run backward in time.
+\end{remark}
+
+\subsection{Finite String}
+\begin{definition}[Finite string]
+    For a string on $0\le x\le l$ with fixed ends,
+    \begin{equation}
+        \label{eq:finite-string}
+        \begin{cases} u_{tt} = c^2u_{xx}, & 0<x<l,\ t>0,\\ u(0,t) = u(l,t) = 0, & t\geq0,\\ u(x,0) = \phi(x),\ u_t(x,0) = \psi(x), & 0<x<l. \end{cases}
+    \end{equation}
+\end{definition}
+\subsubsection{Separated Solutions}
+\begin{proposition}[Solution of the finite string]
+    The solution to \eqref{eq:finite-string} is
+    \begin{equation}
+        \label{eq:finite-string-sol}
+        u(x,t) = \sum_{n=1}^{\infty}\left[c_n\cos\!\left(\frac{n\pi ct}{l}\right)+d_n\sin\!\left(\frac{n\pi ct}{l}\right)\right]\sin\!\left(\frac{n\pi x}{l}\right),
+    \end{equation}
+    where
+    \begin{equation}
+        c_n = \frac{2}{l}\int_0^l\phi(x)\sin\!\left(\frac{n\pi x}{l}\right)dx, \qquad d_n = \frac{2}{n\pi c}\int_0^l\psi(x)\sin\!\left(\frac{n\pi x}{l}\right)dx.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Look for $u = X(x)T(t)$. Substituting into \eqref{eq:wave}, $\frac{T''}{c^2T} = \frac{X''}{X} = -\lambda$. As for diffusion, $X(0)=X(l)=0$ gives $\lambda_n = \left(\frac{n\pi}{l}\right)^2$ and $X_n = \sin\!\left(\frac{n\pi x}{l}\right)$. The time equation is now second order, $T''+c^2\lambda_nT = 0$, so
+    \[T_n = c_n\cos\!\left(\frac{n\pi ct}{l}\right)+d_n\sin\!\left(\frac{n\pi ct}{l}\right).\]
+    Superposing, $u(x,0) = \sum c_nX_n = \phi$ makes the $c_n$ the sine coefficients of $\phi$, and $u_t(x,0) = \sum \frac{n\pi c}{l}d_nX_n = \psi$ makes the $\frac{n\pi c}{l}d_n$ the sine coefficients of $\psi$.
+\end{proof}
+
+\subsubsection{Normal modes \& Frequencies}
+\begin{definition}[Normal mode]
+    A normal mode is a single separated solution with $\psi\equiv0$,
+    \[u_n(x,t) = \sin\!\left(\frac{n\pi x}{l}\right)\cos\!\left(\frac{n\pi ct}{l}\right) = \frac{1}{2}\sin\left(\frac{n\pi(x+ct)}{l}\right) + \frac{1}{2}\sin\left(\frac{n\pi(x-ct)}{l}\right).\]
+    Its shape $\sin\!\left(\frac{n\pi x}{l}\right)$ stays in place while its amplitude oscillates.
+\end{definition}
+\begin{definition}[Natural frequency]
+    The natural frequencies of the string are the frequencies of its normal modes,
+    \[\omega_n = \frac{n\pi c}{l}, \quad n = 1,2,\dots\]
+\end{definition}
+
+\subsubsection{Energy \& Uniqueness}
+\begin{proposition}[Energy]
+    \label{prop:finite-string-energy}
+    If $u$ solves \eqref{eq:finite-string}, then
+    \[E(t) := \frac12\int_0^l\left(u_t^2+c^2u_x^2\right)dx\]
+    is constant in time.
+\end{proposition}
+\begin{proof}
+    The same computation as in the conservation of energy, on $[0,l]$, gives $E'(t) = c^2\big[u_tu_x\big]_{x=0}^{x=l}$. Since $u(0,t)=0$ for all $t$, $u_t(0,t)=0$, and in the same way $u_t(l,t)=0$. So $E'(t)=0$.
+\end{proof}
+\begin{corollary}[Uniqueness]
+    Problem \eqref{eq:finite-string} has at most one solution $u\in C^2\left([0,l]\times[0,\infty)\right)$.
+\end{corollary}
+\begin{proof}
+    Let $u_1$ and $u_2$ be solutions and $w := u_1-u_2$. The equation and the boundary conditions are linear, so $w$ solves \eqref{eq:finite-string} with $\phi = \psi \equiv 0$. At $t=0$, $w_t=0$ and $w_x=0$ (since $w(\cdot,0)\equiv0$), so $E(0) = 0$. By Proposition~\ref{prop:finite-string-energy}, $E(t) = 0$ for all $t$. The integrand $w_t^2+c^2w_x^2$ is continuous and nonnegative with integral $0$, so it is identically $0$. So $w_t=w_x=0$ everywhere, and $w$ is constant on $[0,l]\times[0,\infty)$. Since $w(0,t)=0$, $w\equiv 0$ and $u_1=u_2$.
+\end{proof}
 
 \newpage
 \appendix
