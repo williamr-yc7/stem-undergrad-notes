@@ -853,7 +853,7 @@ A surface charge $\sigma$ makes $\vec{E}$ jump as you cross it. To fix this we u
     A capacitor is a device that stores electrical energy in an electric field. It typically consists of two conductors separated by an insulating material (dielectric).
 \end{definition}
 \begin{definition}[Capacitance]
-    The capacitance $C$ of a capacitor is the ratio of the charge $Q$ on one conductor to the potential difference $V$ between the conductors:
+    The capacitance $C$ of a capacitor is the ratio of the charge $Q$ on one conductor to the potential difference $V$, also called the ``voltage'', between the conductors:
     \begin{equation}
         C \equiv \frac{Q}{V}.
     \end{equation}
@@ -1031,8 +1031,10 @@ This current arises because charges are moving across the cross-section of the w
 \begin{proposition}[Current from moving charges]
     If the charges have number density $n$ and travel at speed $v$ through a cross-section of area $A$, then
     \begin{equation}
-        I=nqAv.
+        \label{eq:current-moving-charges}
+        I=nqAv,
     \end{equation}
+    where $A = tw$ for a rectangular cross-section of thickness $t$ and width $w$.
 \end{proposition}
 \begin{proof}
     In a time $dt$, the charges in a length $v\,dt$ of wire pass through the cross-section, so $dQ=qnvA\,dt$.
@@ -1060,6 +1062,14 @@ In a wire, we want to set up ``checkpoints'' to count the total charge going thr
     Since this is true for any volume, the integrands are equal.
 \end{proof}
 This is the local conservation of charge.
+\begin{definition}[Steady current]
+    A continuous flow of charge that never changes in time and never piles up anywhere, so
+    \[\frac{\partial\rho}{\partial t} = 0, \quad \frac{\partial\vec{J}}{\partial t} = 0.\]
+\end{definition}
+\begin{remark}
+    The charge density is time-independent even though individual carriers move, because each carrier is immediately replaced by the one right behind it, so the density at each point does not change.
+\end{remark}
+For steady currents, \eqref{eq:divergence-current-density} then gives $\vec{\nabla}\cdot\vec{J} = 0$.
 
 \subsubsection{Ohm's Law}
 \begin{definition}[Ohm's law]
@@ -1094,28 +1104,81 @@ The higher the conductivity, the quicker $\rho$ decays to zero, because the char
 \section{Magnetostatics}
 \subsection{Lorentz Force Law}
 \begin{remark}
-    Oersted discovered that following a magnetic field around a wire, the magnetic field tends to go clockwise when current points into the page and counter-clockwise when curent points out of the page.
+    Oersted discovered that the magnetic field around a wire goes clockwise when the current points into the page, and counter-clockwise when the current points out of the page.
 \end{remark}
 \begin{definition}[Right-hand rule]
-    Thumb pointing along the current and fingers curl around in the direction of the magnetic field $\vec{B}$.
+    With the thumb pointing along the current, the fingers curl around in the direction of the magnetic field $\vec{B}$.
 \end{definition}
-\begin{remark}
-    Just as $\vec{E}$-field lines originates from + charges to - charges, $\vec{B}$-field lines originate from north poles and end at south poles.
-\end{remark}
-Moving charges feels a magnetic field, and this fact is due to the
+Just as $\vec{E}$-field lines go from $+$ charges to $-$ charges, $\vec{B}$-field lines go from north poles to south poles outside a magnet.
 \begin{law}[Lorentz force law]
-    ...
+    The force on a charge $Q$ moving with velocity $\vec{v}$ in fields $\vec{E}$ and $\vec{B}$ is
     \begin{equation}
         \label{eq:lorentz-force}
-        \vec{F}=Q(\vec{E}+\vec{v}\times\vec{B})/
+        \vec{F}=Q(\vec{E}+\vec{v}\times\vec{B}).
     \end{equation}
 \end{law}
+The SI unit of the magnetic field is the tesla, $[\vec{B}] = \mathrm{T} = \mathrm{\frac{N}{A\cdot m}}$.
 \begin{remark}
-    The SI unit of a magnetic field is given in tesla $[\vec{B}] = \frac{N}{A\cdot m}$.
+    All magnetism is created and felt by moving charges. For magnets, these are microscopic, atomic-scale currents, which we will not cover.
 \end{remark}
+\begin{proposition}[Magnetic forces do no work]
+    Magnetic forces do no work.
+\end{proposition}
+\begin{proof}
+    Because of the cross product, the magnetic force is always perpendicular to the direction of motion, so $dW = \vec{F}_{\text{mag}}\cdot d\vec{l} = Q(\vec{v}\times\vec{B})\cdot\vec{v}\,dt = 0$.
+\end{proof}
+
+\subsection{Hall Effect}
+Consider a slab of conducting material of thickness $t$ and width $w$, carrying a current $I$ in an external magnetic field $\vec{B}$ perpendicular to the current.
 \begin{remark}
-    
+    By \eqref{eq:lorentz-force}, the moving charges get deflected towards the bottom of the slab. Since they cannot escape the material, they pile up on the bottom surface, leaving the top surface with the opposite charge. This creates a transverse electric field $\vec{E}$ between the top and bottom that pushes against the deflection. The charges build up until the electric and magnetic forces balance, $qE = qvB$, after which the charges flow straight through.
 \end{remark}
+Measuring the resulting voltage across the slab lets us find $B$, which is how a Hall probe works.
+\begin{proposition}[Hall probe]
+    \begin{equation}
+        B = \frac{Vnqw}{I}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    The potential difference across the slab is $V=-\int_{\text{top}}^{\text{bottom}}\vec{E}\cdot d\vec{l} = Et$. At equilibrium, $E = vB$, and by \eqref{eq:current-moving-charges}, $v = \frac{I}{nqtw}$, so
+    \[V = vBt = \frac{IB}{nqw} \implies B = \frac{Vnqw}{I}.\]
+\end{proof}
+\begin{remark}
+    The sign of the potential difference depends on whether positive or negative charges are moving through the wire.
+\end{remark}
+
+\subsection{Biot-Savart Law}
+\begin{law}[Biot-Savart law]
+    For a steady current $I$ flowing along some line, the resulting magnetic field is
+    \begin{equation}
+        \label{eq:biot-savart}
+        \vec{B}(\vec{r}) = \frac{\mu_0I}{4\pi}\int\frac{d\vec{l}'\times\hat{\scr}}{\scr^2},
+    \end{equation}
+    where $\vec{\scr}=\vec{r}-\vec{r}'$ is the separation vector from the source point $\vec{r}'$ to the field point $\vec{r}$.
+\end{law}
+\begin{proposition}[Magnetic field of a loop]
+    The magnetic field at a height $z$ on the axis of a loop of radius $R$ carrying a current $I$ is
+    \begin{equation}
+        \label{eq:loop-field}
+        B_z = \frac{\mu_0I}{2}\frac{R^2}{(R^2+z^2)^{3/2}}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Let $\vec{r}'$ be the position of a point on the loop, $\vec{r}$ the field point on the axis, $\vec{\scr}$ the separation vector between them, and $\phi'$ the angle around the loop. Mathematically:
+    \[\vec{r}'=R\cos\phi'\hat{x}+R\sin\phi'\hat{y},\quad \vec{r}=z\hat{z},\quad \vec{\scr}=\vec{r}-\vec{r}' = -R\cos\phi'\hat{x}-R\sin\phi'\hat{y}+z\hat{z},\]
+    so
+    \[\scr\equiv|\vec{\scr}|=\sqrt{R^2+z^2}, \quad d\vec{l}'=R\,d\phi'\hat{\phi}'=R\,d\phi'(-\sin\phi'\hat{x}+\cos\phi'\hat{y}).\]
+    Then
+    \[d\vec{l}'\times\hat{\scr}=\frac{d\vec{l}'\times\vec{\scr}}{\scr}=\frac{R\,d\phi'}{\sqrt{R^2+z^2}}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z}),\]
+    so by \eqref{eq:biot-savart},
+    \[\vec{B}=\frac{\mu_0IR}{4\pi(R^2+z^2)^{3/2}}\int_0^{2\pi}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z})\,d\phi'.\]
+    Since $\int_0^{2\pi}\cos\phi'\,d\phi'=\int_0^{2\pi}\sin\phi'\,d\phi'=0$, we get $B_x=B_y=0$, and the $\hat{z}$ term gives the result.
+\end{proof}
+
+\subsubsection{Helmholtz Coil}
+\begin{definition}[Helmholtz coil]
+    Two identical coaxial loops of radius $R$, carrying the same current in the same direction and separated by a distance $R$, which produce a nearly uniform field near the midpoint between them.
+\end{definition}
 
 \newpage
 \appendix
