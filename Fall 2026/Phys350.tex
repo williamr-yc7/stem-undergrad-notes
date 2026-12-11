@@ -1016,96 +1016,106 @@ There are several ways to find $\vec{E}$. Coulomb's law, Equation~\eqref{eq:E-co
 
 
 %organize below
-\section{Electric Fields in Matter}
-\subsection{Dielectrics}
-In a perfect conductor, charges can move with complete freedom in response to external $\vec{E}$-fields, while in a perfect insulator, charges are glued perfectly in place.
-\begin{definition}[Dielectrics]
-    ``Real-life'' insulators where charges can move a little, but not too much.
-\end{definition}
+\subsection{Electric Currents}
+An electric current is a net flow of charge due to the motion of charged particles.
 
-\subsubsection{Dipoles}
-When you apply an external electric field to a dipole, you get a dipole moment $\vec{p}=q\vec{d}$, where $\vec{d}$ is the distance between the charges $-q$ and $q$.
-\begin{proposition}[Torque on a dipole]
-    The torque felt by the dipole due to the external field is $\vec{N} = \vec{p}\times\vec{E}$.
-\end{proposition}
-This torque always acts to swing $\vec{p}$ into alignment with $\vec{E}$.
-\begin{proposition}[Energy of a dipole]
-    The energy of the dipole is $U = -\vec{p}\cdot\vec{E}$.
-\end{proposition}
-\begin{proof}
-    The energy is $U = -qV(\vec{r}_-)+qV(\vec{r}_+)$. Using the Taylor series of the potential, $V(\vec{r}_\pm)\approx V(\vec{r})+\frac{\vec{d}}{2}\cdot\vec{\nabla}V$, so $U = -\vec{p}\cdot\vec{E}$.
-\end{proof}
-\begin{proposition}[Force on a dipole]
-    In a uniform field, the forces on the dipole cancel out, but if the field varies, $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+\subsubsection{Current \& Current Density}
+\begin{definition}[Current]
+    The current $I$ is the charge passing through the entire cross-section of a wire per unit time,
+    \begin{equation}
+        I=\frac{dQ}{dt},
+    \end{equation}
+    measured in amperes (A).
+\end{definition}
+This current arises because charges are moving across the cross-section of the wire.
+\begin{proposition}[Current from moving charges]
+    If the charges have number density $n$ and travel at speed $v$ through a cross-section of area $A$, then
+    \begin{equation}
+        I=nqAv.
+    \end{equation}
 \end{proposition}
 \begin{proof}
-    $\vec{F} = q(\vec{E}_+-\vec{E}_-)\approx q\,\Delta\vec{E}$, where $\Delta\vec{E}=(\vec{d}\cdot\vec{\nabla})\vec{E}$, so $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+    In a time $dt$, the charges in a length $v\,dt$ of wire pass through the cross-section, so $dQ=qnvA\,dt$.
 \end{proof}
-
-\subsection{Polarization}
-A material has multiple atoms, thus multiple dipoles, so we describe its polarization with the average dipole moment per unit volume.
-\begin{definition}[Polarization]
+In a wire, we want to set up ``checkpoints'' to count the total charge going through, which is what the current density does.
+\begin{definition}[Current density]
+    The current density $\vec{J}$ is the current per unit area perpendicular to the flow,
     \begin{equation}
-        \vec{P}=\frac{1}{V}\sum_i\vec{p}_i,
+        \vec{J} = \rho\vec{v},
     \end{equation}
-    with units $[\vec{P}] = \mathrm{C/m^2}$.
+    where $\rho$ is the volume charge density, so that the current through a surface $S$ is $I = \iint_S\vec{J}\cdot d\vec{a}$.
 \end{definition}
-
-\subsubsection{Bound Charges}
-The potential of a polarized material is exactly that of a surface charge plus a volume charge.
-\begin{proposition}[Bound charge densities]
+\begin{remark}
+    The current density depends on the dimension: on a surface, we use the surface current density $\vec{K}$, the current per unit width, with units $\mathrm{A/m}$, and in 1D, it is just the current $I$.
+\end{remark}
+\begin{proposition}[Continuity equation]
     \begin{equation}
-        \sigma_b\equiv\vec{P}\cdot\hat{n}
-    \end{equation}
-    \begin{equation}
-        \rho_b=-\vec{\nabla}\cdot\vec{P}
+        \label{eq:divergence-current-density}
+        \vec{\nabla}\cdot\vec{J}=-\frac{\partial\rho}{\partial t}
     \end{equation}
 \end{proposition}
-Physically, $\sigma_b$ is the uncancelled layer at the ends of the dipole chains, and $\rho_b$ is the leftover where the dipole chains don't match up.
+\begin{proof}
+    The current of charge leaking out of a closed surface enclosing a volume is
+    \[\oiint\vec{J}\cdot d\vec{a} = I = -\iiint\frac{\partial\rho}{\partial t}\,d^3r = \iiint(\vec{\nabla}\cdot\vec{J})\,d^3r.\]
+    Since this is true for any volume, the integrands are equal.
+\end{proof}
+This is the local conservation of charge.
 
-\subsection{Electric Displacement}
-Inside a dielectric, we have $\rho = \rho_b + \rho_f$, where $\rho_f$ is the volume charge density of free charges, since in general, in addition to the bound charges, there are also free charges roaming around in the dielectric. Using Gauss's law,
-\[\eps_0\vec{\nabla}\cdot\vec{E} = \rho_b+\rho_f = -\vec{\nabla}\cdot\vec{P} + \rho_f \implies \vec{\nabla}\cdot(\eps_0\vec{E}+\vec{P}) = \rho_f.\]
-\begin{definition}[Electric displacement]
-    We define the electric displacement as
+\subsubsection{Ohm's Law}
+\begin{definition}[Ohm's law]
+    To understand how currents behave in different materials, we use Ohm's law,
     \begin{equation}
-        \vec{D}\equiv \eps_0\vec{E}+\vec{P},
+        \label{eq:ohm}
+        \vec{J}=\sigma\vec{E},
     \end{equation}
-    so that
-    \begin{equation}
-        \vec{\nabla}\cdot\vec{D} = \rho_f,\quad \oiint\vec{D}\cdot d\vec{a} = Q_{f,\text{enc}}.
-    \end{equation}
+    where $\sigma$ is the conductivity of the material.
 \end{definition}
-\begin{proposition}[Boundary conditions]
+\begin{remark}
+    This is the local version of Ohm's law, not the one for the total current through a wire, $V=IR$.
+\end{remark}
+\begin{remark}
+    Ohm's law seems to violate Newton's first law, since a constant $\vec{J}$ needs a constant push $\vec{F}=q\vec{E}\neq0$. In a metal, however, the electrons drift one way because of the field, collide with the nuclei, then get accelerated again before the next collision, so the net effect looks like friction. This is why $\vec{v}$ in $\vec{J}=\rho\vec{v}$ is called the drift velocity.
+\end{remark}
+\begin{remark}
+    We can have $\vec{J}=\sigma\vec{E}\neq0$ in a wire even though $\vec{E}=0$ in a conductor, because $\vec{E}=0$ only holds in electrostatics. In a circuit, a battery feeds electrons into one end of the wire and they come out the other end, so there is no build-up of charge to cancel the field.
+\end{remark}
+To see how fast charges settle down in a conductor to give $\rho=0$ and $\vec{E}=0$:
+\begin{proposition}[Charge relaxation]
     \begin{equation}
-        D^{\perp}_{\text{above}}-D^{\perp}_{\text{below}} = \sigma_f
-    \end{equation}
-    \begin{equation}
-        \vec{D}^{\parallel}_{\text{above}}-\vec{D}^{\parallel}_{\text{below}} = \vec{P}^{\parallel}_{\text{above}}-\vec{P}^{\parallel}_{\text{below}}
+        \rho(t) = \rho_0e^{-\sigma t/\eps_0}
     \end{equation}
 \end{proposition}
+\begin{proof}
+    Using \eqref{eq:divergence-current-density}, \eqref{eq:ohm} and \eqref{eq:gauss},
+    \[\frac{\partial\rho}{\partial t} = -\vec{\nabla}\cdot\vec{J} = -\sigma\vec{\nabla}\cdot\vec{E} = -\frac{\sigma}{\eps_0}\rho.\]
+\end{proof}
+The higher the conductivity, the quicker $\rho$ decays to zero, because the charges respond better to the field.
 
-\subsection{Linear Dielectrics}
-Once we find $\vec{D}$, we cannot get $\vec{E}$ from it directly since $\vec{P}\neq0$, but for many materials, $\vec{P}$ is simply proportional to $\vec{E}$.
-\begin{definition}[Linear dielectrics]
-    A material whose polarization is proportional to the field,
-    \begin{equation}
-        \vec{P} = \eps_0\chi_e\vec{E},
-    \end{equation}
-    where $\chi_e$ is the electric susceptibility.
+\section{Magnetostatics}
+\subsection{Lorentz Force Law}
+\begin{remark}
+    Oersted discovered that following a magnetic field around a wire, the magnetic field tends to go clockwise when current points into the page and counter-clockwise when curent points out of the page.
+\end{remark}
+\begin{definition}[Right-hand rule]
+    Thumb pointing along the current and fingers curl around in the direction of the magnetic field $\vec{B}$.
 \end{definition}
-Then $\vec{D} = \eps\vec{E}$, where $\eps\equiv\eps_0(1+\chi_e)$ is the permittivity of the material.
-\begin{definition}[Relative permittivity]
-    The relative permittivity, or dielectric constant, is
+\begin{remark}
+    Just as $\vec{E}$-field lines originates from + charges to - charges, $\vec{B}$-field lines originate from north poles and end at south poles.
+\end{remark}
+Moving charges feels a magnetic field, and this fact is due to the
+\begin{law}[Lorentz force law]
+    ...
     \begin{equation}
-        \eps_r\equiv\frac{\eps}{\eps_0}=1+\chi_e.
+        \label{eq:lorentz-force}
+        \vec{F}=Q(\vec{E}+\vec{v}\times\vec{B})/
     \end{equation}
-\end{definition}
-Unfortunately, since $\chi_e$ can differ between regions of space, even a uniform field can cause a jump in $\vec{P}$, so $\vec{\nabla}\times\vec{P}\neq0$ and thus $\vec{\nabla}\times\vec{D}\neq0$: $\vec{D}$ is not determined by the free charge alone.
-
-
-
-
+\end{law}
+\begin{remark}
+    The SI unit of a magnetic field is given in tesla $[\vec{B}] = \frac{N}{A\cdot m}$.
+\end{remark}
+\begin{remark}
+    
+\end{remark}
 
 \newpage
 \appendix
