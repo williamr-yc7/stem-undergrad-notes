@@ -1014,91 +1014,72 @@ There are several ways to find $\vec{E}$. Coulomb's law, Equation~\eqref{eq:E-co
 \end{proposition}
 
 
+%organize below
 \section{Electric Fields in Matter}
+\subsection{Dielectrics}
+In a perfect conductor, charges can move with complete freedom in response to external $\vec{E}$-fields, while in a perfect insulator, charges are glued perfectly in place.
+\begin{definition}[Dielectrics]
+    ``Real-life'' insulators where charges can move a little, but not too much.
+\end{definition}
+
+\subsubsection{Dipoles}
+When you apply an external electric field to a dipole, you get a dipole moment $\vec{p}=q\vec{d}$, where $\vec{d}$ is the distance between the charges $-q$ and $q$.
+\begin{proposition}[Torque on a dipole]
+    The torque felt by the dipole due to the external field is $\vec{N} = \vec{p}\times\vec{E}$.
+\end{proposition}
+This torque always acts to swing $\vec{p}$ into alignment with $\vec{E}$.
+\begin{proposition}[Energy of a dipole]
+    The energy of the dipole is $U = -\vec{p}\cdot\vec{E}$.
+\end{proposition}
+\begin{proof}
+    The energy is $U = -qV(\vec{r}_-)+qV(\vec{r}_+)$. Using the Taylor series of the potential, $V(\vec{r}_\pm)\approx V(\vec{r})+\frac{\vec{d}}{2}\cdot\vec{\nabla}V$, so $U = -\vec{p}\cdot\vec{E}$.
+\end{proof}
+\begin{proposition}[Force on a dipole]
+    In a uniform field, the forces on the dipole cancel out, but if the field varies, $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+\end{proposition}
+\begin{proof}
+    $\vec{F} = q(\vec{E}_+-\vec{E}_-)\approx q\,\Delta\vec{E}$, where $\Delta\vec{E}=(\vec{d}\cdot\vec{\nabla})\vec{E}$, so $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+\end{proof}
+
 \subsection{Polarization}
-\subsubsection{Dielectrics}
-\subsubsection{Induced Dipoles}
-\subsubsection{Alignment of Polar Molecules}
-\subsubsection{Polarization}
+A material has multiple atoms, thus multiple dipoles, so we describe its polarization with the average dipole moment per unit volume.
+\begin{definition}[Polarization]
+    \begin{equation}
+        \vec{P}=\frac{1}{V}\sum_i\vec{p}_i,
+    \end{equation}
+    with units $[\vec{P}] = \mathrm{C/m^2}$.
+\end{definition}
 
-\subsection{The Field of a Polarized Object}
 \subsubsection{Bound Charges}
-\subsubsection{Physical Interpretation of Bound Charges}
+The potential of a polarized material is exactly that of a surface charge plus a volume charge.
+\begin{proposition}[Bound charge densities]
+    \begin{equation}
+        \sigma_b\equiv\vec{P}\cdot\hat{n}
+    \end{equation}
+    \begin{equation}
+        \rho_b=-\vec{\nabla}\cdot\vec{P}
+    \end{equation}
+\end{proposition}
+Physically, $\sigma_b$ is the uncancelled layer at the ends of the dipole chains, and $\rho_b$ is the leftover where the dipole chains don't match up.
 
-\subsection{The Electric Displacement}
-\subsubsection{Gauss's Law in the Presence of Dielectrics}
-\subsubsection{A Deceptive Parallel}
-\subsubsection{Boundary Conditions}
-
-\subsection{Linear Dielectrics}
-\subsubsection{Susceptibility, Permittivity, Dielectric Constant}
-\subsubsection{Boundary Value Problems with Linear Dielectrics}
-\subsubsection{Energy in Dielectric Systems}
-\subsubsection{Forces on Dielectrics}
-
-
-\section{Magnetostatics}
-\subsection{The Lorentz Force Law}
-\subsubsection{Magnetic Fields}
-\subsubsection{Magnetic Forces}
-\subsubsection{Currents}
-
-\subsection{The Biot--Savart Law}
-\subsubsection{Steady Currents}
-\subsubsection{The Magnetic Field of a Steady Current}
-
-\subsection{The Divergence and Curl of $\vec{B}$}
-\subsubsection{Straight-Line Currents}
-\subsubsection{The Divergence and Curl of $\vec{B}$}
-\subsubsection{Amp\`ere's Law}
-\subsubsection{Comparison of Magnetostatics and Electrostatics}
-
-\subsection{Magnetic Vector Potential}
-\subsubsection{The Vector Potential}
-\subsubsection{Boundary Conditions}
-\subsubsection{Multipole Expansion of the Vector Potential}
+\subsection{Electric Displacement}
+Inside a dielectric, we have $\rho = \rho_b + \rho_f$, where $\rho_f$ is the volume charge density of free charges, since in general, in addition to the bound charges, there are also free charges roaming around in the dielectric. Using Gauss's law,
+\[\epsilon_0\vec{\nabla}\cdot\vec{E} = \rho_b+\rho_f = -\vec{\nabla}\cdot\vec{P} + \rho_f \implies \vec{\nabla}\cdot(\epsilon_0\vec{E}+\vec{P}) = \rho_f.\]
+\begin{definition}[Electric displacement]
+    We define the electric displacement as
+    \begin{equation}
+        \vec{D}\equiv \epsilon_0\vec{E}+\vec{P},
+    \end{equation}
+    so that
+    \begin{equation}
+        \vec{\nabla}\cdot\vec{D} = \rho_f,\quad \oiint\vec{D}\cdot d\vec{a} = Q_{f,\text{enc}}.
+    \end{equation}
+\end{definition}
 
 
-\section{Magnetic Fields in Matter}
-\subsection{Magnetization}
-\subsubsection{Diamagnets, Paramagnets, Ferromagnets}
-\subsubsection{Torques and Forces on Magnetic Dipoles}
-\subsubsection{Effect of a Magnetic Field on Atomic Orbits}
-\subsubsection{Magnetization}
-
-\subsection{The Field of a Magnetized Object}
-\subsubsection{Bound Currents}
-\subsubsection{Physical Interpretation of Bound Currents}
-\subsubsection{The Magnetic Field inside Matter}
-
-\subsection{The Auxiliary Field $\vec{H}$}
-\subsubsection{Amp\`ere's Law in Magnetized Materials}
-\subsubsection{A Deceptive Parallel}
-\subsubsection{Boundary Conditions}
-
-\subsection{Linear Media}
-\subsubsection{Magnetic Susceptibility and Permeability}
 
 
-\section{Electrodynamics}
-\subsection{Electromotive Force}
-\subsubsection{Ohm's Law}
-\subsubsection{Electromotive Force}
-\subsubsection{Motional EMF}
 
-\subsection{Electromagnetic Induction}
-\subsubsection{Faraday's Law}
-\subsubsection{The Induced Electric Field}
-\subsubsection{Inductance}
-\subsubsection{Energy in Magnetic Fields}
-
-\subsection{Maxwell's Equations}
-\subsubsection{Electrodynamics before Maxwell}
-\subsubsection{How Maxwell Fixed Amp\`ere's Law}
-\subsubsection{Maxwell's Equations}
-\subsubsection{Magnetic Charge}
-\subsubsection{Maxwell's Equations in Matter}
-\subsubsection{Boundary Conditions}
 
 \newpage
 \appendix

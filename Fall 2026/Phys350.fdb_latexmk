@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795306792.43448 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1795306797.94205 0
+["pdflatex"] 1797016820.25346 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1797016826.69711 0
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1790466715 82666 6ae954049cbd801ff08c004e318ae5a8 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1767801684 11548 9ea6db1ff0b947846d8751dabcdcf90a ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/public/esint/dpi600/esint10.pk" 1790466735 10544 df5cbf0dc8496785d2050852a0278f76 ""
@@ -246,11 +246,11 @@
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty" 1761901070 1618 30b01152766afcef2ed8f904cfdd3cc6 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Phys350.aux" 1795306797 20225 e9298a9658242a261612b3ae1e848a0e "pdflatex"
-  "Phys350.out" 1795306797 22309 3ef3434ae051e73b0642c0730c8924d8 "pdflatex"
-  "Phys350.tex" 1795306779 72306 c7665a7f49430d3352d1293f6a6bab83 ""
-  "Phys350.toc" 1795306797 11622 83c70840c161a509f8bb32ff4fa76398 "pdflatex"
-  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1795306779 72306 c7665a7f49430d3352d1293f6a6bab83 ""
+  "Phys350.aux" 1797016825 11526 5c7a4073fe08713b016f1d318653e540 "pdflatex"
+  "Phys350.out" 1797016825 10197 757b92933719a71989a4359972802e52 "pdflatex"
+  "Phys350.tex" 1797016811 72689 03c61f42320f4f0d7fe65f5d07752e4f ""
+  "Phys350.toc" 1797016825 5468 19ab41066f235e1bcce9d660141c2176 "pdflatex"
+  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1797016811 72689 03c61f42320f4f0d7fe65f5d07752e4f ""
   (generated)
   "Phys350.aux"
   "Phys350.log"
