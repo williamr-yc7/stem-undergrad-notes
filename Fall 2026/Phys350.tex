@@ -1461,6 +1461,13 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
         \vec{B} = \vnabla\times\vec{A}
     \end{equation}
 \end{definition}
+\begin{proposition}[Circulation of $\vec{A}$]
+    Over a closed loop, the circulation of $\vec{A}$ equals the magnetic flux $\Phi_B$ through the loop:
+    \begin{equation}
+        \label{eq:flux-A}
+        \oint\vec{A}\cdot d\vec{l} = \iint(\vnabla\times\vec{A})\cdot d\vec{a} = \iint\vec{B}\cdot d\vec{a} \equiv \Phi_B.
+    \end{equation}
+\end{proposition}
 
 \subsubsection{Gauge Freedom}
 \begin{proposition}[Gauge freedom]
@@ -1542,9 +1549,16 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
 
 \subsubsection{Magnetic Vector Potential for Solenoids}
 \begin{proposition}[Infinite solenoid]
-    The magnetic potential for an infinite solenoid is given by
-    \[\vec{A}=\begin{cases}\frac{\mu_0nIs}{2}\hat{\phi},\,s\leq R\\\frac{\mu_0nIR^2}{2s}\hat{\phi},\, s>R.\end{cases}\]
+    The magnetic vector potential of an infinite solenoid of radius $R$ is
+    \[\vec{A}=\begin{cases}\frac{\mu_0nIs}{2}\hat{\phi}, & s\leq R\\ \frac{\mu_0nIR^2}{2s}\hat{\phi}, & s\geq R.\end{cases}\]
 \end{proposition}
+\begin{proof}
+    By \eqref{eq:vector-potential} and Stokes' theorem \eqref{Stokes}, the circulation of $\vec{A}$ around a loop equals the flux of $\vec{B}$ through it:
+    \[\oint\vec{A}\cdot d\vec{l}=\iint(\vnabla\times\vec{A})\cdot d\vec{a}=\iint\vec{B}\cdot d\vec{a}.\]
+    $\vec{A}$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vec{B}=\mu_0nI\hat{z}$ inside and $0$ outside. For $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
+\end{proof}
+
+
 \newpage
 \appendix
 \section{Extra Material}
