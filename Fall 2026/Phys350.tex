@@ -1498,6 +1498,9 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
         \vec{A}(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vec{J}(\vec{r}')}{\scr}\,d^3r'.
     \end{equation}
 \end{proposition}
+\begin{remark}
+    Unlike Biot-Savart, \eqref{eq:magnet-potential} has no cross product, so $\vec{A}$ points along the current that produces it: $A_x$ only comes from $J_x$, $A_y$ from $J_y$, and $A_z$ from $J_z$. Symmetry then only tells us what each component depends on.
+\end{remark}
 
 \subsubsection{Vector Potential for Wires}
 \begin{proposition}[Finite wire]
@@ -1515,7 +1518,7 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
 \begin{proposition}[Infinite wire]
     For an infinite wire, up to an additive constant,
     \begin{equation}
-        \vec{A} = -\frac{\mu_0I}{2\pi}\ln(s)\,\hat{z}.
+        \vec{A} = -\frac{\mu_0I}{2\pi}\ln(s)\,\hat{z} + \text{const}.
     \end{equation}
 \end{proposition}
 \begin{proof}
@@ -1523,7 +1526,25 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
     \[\vec{A}\approx\frac{\mu_0I}{4\pi}\left[\ln(4L^2)-2\ln s\right]\hat{z}.\]
     The first term blows up as $L\to\infty$, but it is a constant, so it has zero curl and can be dropped by gauge freedom.
 \end{proof}
+\begin{proposition}[Long thick wire]
+    For a long thick wire of radius $R$ carrying a uniform current $I$ along $\hat{z}$,
+    \[\vec{A} = \begin{cases}\left(-\frac{\mu_0Is^2}{4\pi R^2}+D\right)\hat{z}, & s\leq R\\ \left(-\frac{\mu_0I}{4\pi}\left[1+2\ln\left(\frac{s}{R}\right)\right]+D\right)\hat{z}, & s\geq R.\end{cases}\]
+    Taking the curl, $\vec{B}=\vnabla\times(A_z\hat{z})=-\frac{dA_z}{ds}\hat{\phi}$, gives the magnetic field
+    \[\vec{B}=\begin{cases}\frac{\mu_0Is}{2\pi R^2}\hat{\phi}, & s\leq R\\ \frac{\mu_0I}{2\pi s}\hat{\phi}, & s\geq R.\end{cases}\]
+\end{proposition}
+\begin{proof}
+    Take $\vec{A}=A_z(s)\hat{z}$. In cylindrical coordinates, \eqref{eq:poisson-magnetostatic} becomes
+    \[\frac{1}{s}\frac{d}{ds}\left(s\frac{dA_z}{ds}\right) = -\mu_0J_z,\]
+    where $J_z=\frac{I}{\pi R^2}$ for $s\leq R$ (inside the wire) and $J_z=0$ for $s\geq R$ (outside). Integrating twice,
+    \[A_z^{\text{in}}=-\frac{\mu_0Is^2}{4\pi R^2}+c_1\ln s+D, \qquad A_z^{\text{out}}=c_2\ln s+c_3.\]
+    $A_z$ must be finite at $s=0$, so $c_1=0$. Requiring $\frac{dA_z}{ds}$ to be continuous at $s=R$ gives $c_2=-\frac{\mu_0I}{2\pi}$, and requiring $A_z$ to be continuous at $s=R$ fixes $c_3$ in terms of $D$.
+\end{proof}
 
+\subsubsection{Magnetic Vector Potential for Solenoids}
+\begin{proposition}[Infinite solenoid]
+    The magnetic potential for an infinite solenoid is given by
+    \[\vec{A}=\begin{cases}\frac{\mu_0nIs}{2}\hat{\phi},\,s\leq R\\\frac{\mu_0nIR^2}{2s}\hat{\phi},\, s>R.\end{cases}\]
+\end{proposition}
 \newpage
 \appendix
 \section{Extra Material}
