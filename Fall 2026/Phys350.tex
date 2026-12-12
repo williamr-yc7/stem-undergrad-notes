@@ -1646,6 +1646,7 @@ The first term is the monopole term. The expansion only works for localized curr
     Aside from the monopole/dipole difference, a lot of results carry over from electric dipoles: the torque is $\vec{N}=\vec{m}\times\vecB$, the potential energy is $U=-\vec{m}\cdot\vecB$, and the force is $\vec{F}=\vnabla(\vec{m}\cdot\vecB)$.
 \end{remark}
 
+
 \section{Magnetic Fields in Matter}
 \subsection{Magnetization}
 When an external magnetic field is applied to a material, it becomes magnetized: the resulting magnetic dipole moments point either along or against the external field, depending on the material.
@@ -1726,12 +1727,12 @@ Just like bound and free charges in the previous section, we can split the curre
 Rewriting \eqref{eq:diff-ampere} with \eqref{eq:J-bound},
 \[\frac{1}{\mu_0}(\vnabla\times\vecB)=\vecJ_f+\vecJ_b=\vecJ_f+\vnabla\times\vec{M} \implies \vnabla\times\left(\frac{1}{\mu_0}\vecB-\vec{M}\right)=\vecJ_f.\]
 \begin{definition}[Auxiliary field]
-    We define
+    The auxiliary field $\vec{H}$ is the field tied to the free currents, the ones we control in the lab, while $\vecB$ is the total magnetic field, which also includes the bound currents of the magnetized material. We define
     \begin{equation}
         \label{eq:H}
         \vec{H} \equiv \frac{1}{\mu_0}\vecB-\vec{M},
     \end{equation}
-    so that
+    with units $[\vec{H}]=\mathrm{A/m}$, so that
     \begin{equation}
         \vnabla\times\vec{H} = \vecJ_f,\quad\oint\vec{H}\cdot d\vec{l}=I_{f,\text{enc}}.
     \end{equation}
@@ -1760,7 +1761,18 @@ Once we find $\vec{H}$, we cannot get $\vecB$ from it directly since $\vec{M}\ne
     \end{equation}
     where $\chi_m$ is the magnetic susceptibility.
 \end{definition}
-Then, from \eqref{eq:H} and \eqref{eq:linear-media}, $\vecB=\mu_0(1+\chi_m)\vec{H}=\mu\vec{H}$, where $\mu\equiv\mu_0(1+\chi_m)$ is the permeability of the material. This lets us find $\vecB$ once we know $\vec{H}$ and $\mu$.
+\begin{definition}[Magnetic susceptibility]
+    The magnetic susceptibility $\chi_m$ is the dimensionless constant of proportionality in \eqref{eq:linear-media}, which measures how strongly a material magnetizes in response to $\vec{H}$.
+\end{definition}
+Then, from \eqref{eq:H} and \eqref{eq:linear-media}, $\vecB=\mu_0(1+\chi_m)\vec{H}$.
+\begin{definition}[Permeability]
+    The permeability of a material is
+    \begin{equation}
+        \mu\equiv\mu_0(1+\chi_m),
+    \end{equation}
+    so that $\vecB=\mu\vec{H}$.
+\end{definition}
+This lets us find $\vecB$ once we know $\vec{H}$ and $\mu$.
 \begin{remark}
     Unlike the electric susceptibility $\chi_e$, which is always positive, the magnetic susceptibility can be
     \begin{itemize}
@@ -1768,9 +1780,14 @@ Then, from \eqref{eq:H} and \eqref{eq:linear-media}, $\vecB=\mu_0(1+\chi_m)\vec{
         \item $\chi_m<0$ for diamagnetic materials.
     \end{itemize}
 \end{remark}
+\begin{example}[Paramagnetic thick wire, revisited]
+    If the wire is a linear medium, then with $\vec{H}$ from before and $\vecB=\mu\vec{H}$,
+    \[\vecB=\begin{cases}\frac{\mu Is}{2\pi R^2}\hat{\phi}, & s\leq R\\ \frac{\mu_0I}{2\pi s}\hat{\phi}, & s\geq R,\end{cases}\]
+    since outside the wire $\chi_m=0$ and $\mu=\mu_0$. Inside, $\mu=\mu_0(1+\chi_m)>\mu_0$ for a paramagnet, so the field is stronger than for an unmagnetized wire.
+\end{example}
 
 
-
+\section{Electrodyanmics}
 
 
 
