@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1797116304.48045 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1797116309.58204 0
+["pdflatex"] 1797116812.64077 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1797116816.98114 0
+  "../Images/faraday-disk-generator.png" 1797116448 23875 88d07a3bff73ffcd41942fd0ee7412a1 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797095364 82666 6ae954049cbd801ff08c004e318ae5a8 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1767801684 11548 9ea6db1ff0b947846d8751dabcdcf90a ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/public/esint/dpi600/esint10.pk" 1790466735 10544 df5cbf0dc8496785d2050852a0278f76 ""
@@ -246,11 +247,11 @@
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty" 1793366916 1618 f5cceb71fcc065545e7fa0f2a5b82a4b ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Phys350.aux" 1797116309 18306 a6ef7aa55e7291303c366340d51f48ef "pdflatex"
-  "Phys350.out" 1797116309 15322 4bd1957338eae1c39e747be1536c119a "pdflatex"
-  "Phys350.tex" 1797116299 119904 6b4ce6f651c0b5f0167747716fd549ff ""
-  "Phys350.toc" 1797116309 8365 b9b9fe3f3da02e14dc120dea3bf49bb0 "pdflatex"
-  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1797116299 119904 6b4ce6f651c0b5f0167747716fd549ff ""
+  "Phys350.aux" 1797116816 18654 eafd93d8f68c0866d3350d3c3b3b0096 "pdflatex"
+  "Phys350.out" 1797116816 15506 88c083753f35c6c6bca36399dac7fb53 "pdflatex"
+  "Phys350.tex" 1797116805 121457 debf6fd07cf4af6cd1ec3c1a2a412e79 ""
+  "Phys350.toc" 1797116816 8464 178edf748b851f3cd9d9d35a9e6c1fb7 "pdflatex"
+  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1797116805 121457 debf6fd07cf4af6cd1ec3c1a2a412e79 ""
   (generated)
   "Phys350.aux"
   "Phys350.fls"

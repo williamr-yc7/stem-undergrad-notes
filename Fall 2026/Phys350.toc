@@ -84,9 +84,10 @@
 \contentsline {section}{\numberline {8}Electrodynamics}{44}{section.8}%
 \contentsline {subsection}{\numberline {8.1}Electromotive Force}{44}{subsection.8.1}%
 \contentsline {subsubsection}{\numberline {8.1.1}Motional emf}{45}{subsubsection.8.1.1}%
-\contentsline {section}{\numberline {A}Extra Material}{46}{appendix.A}%
-\contentsline {section}{\numberline {B}Proofs}{46}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{46}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{47}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{48}{subsection.B.3}%
-\contentsline {section}{\numberline {C}Useful Links}{48}{appendix.C}%
+\contentsline {subsubsection}{\numberline {8.1.2}Faraday Disk Generator}{46}{subsubsection.8.1.2}%
+\contentsline {section}{\numberline {A}Extra Material}{47}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{47}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{47}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{48}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{49}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{49}{appendix.C}%

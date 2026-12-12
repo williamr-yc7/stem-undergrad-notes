@@ -1886,6 +1886,27 @@ Magnetic forces do no work, so who does the work behind the motional emf? The an
     The magnetic force only redirects the person's horizontal push into the vertical push along the wire, without doing any work itself.
 \end{remark}
 
+\subsubsection{Faraday Disk Generator}
+Consider a conducting disk of radius $a$ rotating with angular velocity $\omega$ in a uniform field $\vecB=B_0\hat{z}$ parallel to its axis, with a resistor $R$ connected between the axle and the rim by sliding contacts (Figure~\ref{fig:faraday-disk}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{../Images/faraday-disk-generator.png}
+    \caption{Faraday disk generator.}
+    \label{fig:faraday-disk}
+\end{figure}
+\begin{proposition}[Faraday disk emf]
+    \begin{equation}
+        \mathcal{E}=\frac{1}{2}\omega B_0a^2, \qquad I=\frac{\omega B_0a^2}{2R}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    A point of the disk at distance $s$ from the axis moves with $\vec{v}=\vec{\omega}\times\vec{s}=\omega\hat{z}\times s\hat{s}=\omega s\hat{\phi}$, so $\vec{v}\times\vecB=\omega sB_0\hat{s}$, and by the right-hand rule the charges flow from the centre to the rim. Only the path through the disk contributes, since $\vec{v}=0$ in the stationary wires, so by \eqref{eq:emf},
+    \[\mathcal{E}=\oint(\vec{v}\times\vecB)\cdot d\vec{l} = \int_0^a\omega sB_0\,ds=\frac{1}{2}\omega B_0a^2,\]
+    and $I=\frac{\mathcal{E}}{R}$.
+\end{proof}
+\begin{remark}
+    If we stop driving the rotation, at that instant there is still a radial current. Applying the right-hand rule to $\vec{F}=q(\vec{v}\times\vecB)$ with $\vec{v}$ radial, the force on the current points against the rotation. This is magnetic braking, the same physics behind an eddy-current brake.
+\end{remark}
 
 
 \newpage
