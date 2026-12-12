@@ -1649,8 +1649,39 @@ The first term is the monopole term. The expansion only works for localized curr
 \end{remark}
 
 \section{Magnetic Fields in Matter}
-\subsection{Magnetic Materials}
-
+\subsection{Magnetization}
+When an external magnetic field is applied to a material, it becomes magnetized: the resulting magnetic dipole moments point either along or against the external field, depending on the material.
+\begin{definition}[Paramagnetic materials]
+    Materials whose atoms have a permanent $\vec{m}$, often due to an odd number of electrons. The $\vec{m}$ of different atoms do not align spontaneously, since thermal agitation randomizes their directions, but they partly align along an external $\vec{B}$-field, giving a weak effect. For example, aluminium and sodium.
+\end{definition}
+The origin of paramagnetism is intuitive once we assume atoms can have $\vec{m}\neq0$: the moments simply partly align with the field.
+\begin{definition}[Diamagnetic materials]
+    Materials whose atoms have $\vec{m}=0$, often due to an even number of electrons. When an external $\vec{B}$-field is applied, the atoms acquire an $\vec{m}$ opposite to $\vec{B}$. For example, $\mathrm{H_2}$, gold, silver and copper.
+\end{definition}
+\begin{remark}
+    Diamagnetism is a weak effect present in all materials, but it can be masked by paramagnetism.
+\end{remark}
+The origin of diamagnetism is really a quantum effect, but we can get the right behaviour classically, with an electron orbiting a nucleus.
+\begin{proposition}[Classical diamagnetism]
+    For an electron in a circular orbit of radius $R$, an external field $\vec{B}=B_0\hat{z}$ changes its dipole moment by
+    \begin{equation}
+        \Delta\vec{m}=-\frac{e^2R^2}{4m_e}\vec{B}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    The orbit has period $T=\frac{2\pi R}{v}$, so $I=-\frac{e}{T}=-\frac{ev}{2\pi R}$, and since $\vec{m}=Ia\hat{n}$,
+    \[\vec{m}=-\frac{ev}{2\pi R}\pi R^2\hat{z}=-\frac{1}{2}evR\hat{z}.\]
+    Without $\vec{B}$, the electron is kept in orbit by the electric force alone, $\frac{1}{4\pi\eps_0}\frac{e^2}{R^2}=m_e\frac{v^2}{R}$. With $\vec{B}$, there is an extra magnetic contribution $-e(\vec{v}\times\vec{B})$ pointing towards the centre, so with a new speed $\bar{v}$,
+    \[\frac{1}{4\pi\eps_0}\frac{e^2}{R^2}+e\bar{v}B_0=m_e\frac{\bar{v}^2}{R}.\]
+    Subtracting the two equations, $e\bar{v}B_0=\frac{m_e}{R}(\bar{v}+v)(\bar{v}-v)$. For a small change $\Delta v=\bar{v}-v$, $\bar{v}+v\approx2v$, so $\Delta v=\frac{eRB_0}{2m_e}$, and
+    \[\Delta\vec{m}=-\frac{1}{2}e\,\Delta v\,R\hat{z}=-\frac{e^2R^2}{4m_e}\vec{B}.\]
+\end{proof}
+\begin{remark}
+    These exact numbers aren't to be taken seriously, but we qualitatively get the right behaviour: an induced magnetic moment pointing opposite to $\vec{B}$.
+\end{remark}
+\begin{definition}[Ferromagnetic materials]
+    Materials that can maintain a macroscopic magnetic dipole moment $\vec{m}$ even without an external $\vec{B}$-field, although an external field is sometimes used to give the magnet its initial $\vec{m}$.
+\end{definition}
 
 \newpage
 \appendix
