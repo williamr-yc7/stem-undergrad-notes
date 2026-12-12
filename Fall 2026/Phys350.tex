@@ -29,6 +29,9 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\scr}{\mathfrak{r}}
 \newcommand{\vnabla}{\vec{\nabla}}
+\newcommand{\vecA}{\vec{A}}
+\newcommand{\vecB}{\vec{B}}
+\newcommand{\vecJ}{\vec{J}}
 \reversemarginpar
 \hypersetup{
     colorlinks=true,
@@ -337,14 +340,14 @@ The curl of a curl identity and the divergence of a gradient identity are proved
         \item $\vnabla\cdot\vec{F} = 0$ everywhere.
         \item $\iint_S \vec{F}\cdot d\vec{a}$  is independent of surface, for any given boundary line.
         \item $\oiint_S \vec{F}\cdot d\vec{a} = 0$ for any closed surface $S$.
-        \item $\vec{F} = \vnabla\times\vec{A}$ for some vector field $\vec{A}$.
+        \item $\vec{F} = \vnabla\times\vecA$ for some vector field $\vecA$.
     \end{enumerate}
 \end{theorem}
 \begin{remark}
-    In electrostatics we will find $\vnabla\times\vec{E} = 0$, which licenses $\vec{E} = -\vnabla V$ and the electric potential. In magnetostatics we will find $\vnabla\cdot\vec{B} = 0$, which licenses $\vec{B} = \vnabla\times\vec{A}$, the vector potential.
+    In electrostatics we will find $\vnabla\times\vec{E} = 0$, which licenses $\vec{E} = -\vnabla V$ and the electric potential. In magnetostatics we will find $\vnabla\cdot\vecB = 0$, which licenses $\vecB = \vnabla\times\vecA$, the vector potential.
 \end{remark}
 \begin{theorem}[Helmholtz]
-    If $\vnabla\cdot\vec{F}$ and $\vnabla\times\vec{F}$ are specified everywhere and $\vec{F}\to 0$ at infinity, then $\vec{F}$ is uniquely determined. It can be written as $\vec{F} = \vnabla\psi + \vnabla\times\vec{A}$, an irrotational part plus a solenoidal part.
+    If $\vnabla\cdot\vec{F}$ and $\vnabla\times\vec{F}$ are specified everywhere and $\vec{F}\to 0$ at infinity, then $\vec{F}$ is uniquely determined. It can be written as $\vec{F} = \vnabla\psi + \vnabla\times\vecA$, an irrotational part plus a solenoidal part.
 \end{theorem}
 
 
@@ -1183,11 +1186,11 @@ This current arises because charges are moving across the cross-section of the w
 \end{proof}
 In a wire, we want to set up ``checkpoints'' to count the total charge going through, which is what the current density does.
 \begin{definition}[Current density]
-    The current density $\vec{J}$ is the current per unit area perpendicular to the flow,
+    The current density $\vecJ$ is the current per unit area perpendicular to the flow,
     \begin{equation}
-        \vec{J} = \rho\vec{v},
+        \vecJ = \rho\vec{v},
     \end{equation}
-    where $\rho$ is the volume charge density, so that the current through a surface $S$ is $I = \iint_S\vec{J}\cdot d\vec{a}$.
+    where $\rho$ is the volume charge density, so that the current through a surface $S$ is $I = \iint_S\vecJ\cdot d\vec{a}$.
 \end{definition}
 \begin{remark}
     The current density depends on the dimension: on a surface, we use the surface current density $\vec{K}$, the current per unit width, with units $\mathrm{A/m}$, and in 1D, it is just the current $I$.
@@ -1195,30 +1198,30 @@ In a wire, we want to set up ``checkpoints'' to count the total charge going thr
 \begin{proposition}[Continuity equation]
     \begin{equation}
         \label{eq:divergence-current-density}
-        \vnabla\cdot\vec{J}=-\frac{\partial\rho}{\partial t}
+        \vnabla\cdot\vecJ=-\frac{\partial\rho}{\partial t}
     \end{equation}
 \end{proposition}
 \begin{proof}
     The current of charge leaking out of a closed surface enclosing a volume is
-    \[\oiint\vec{J}\cdot d\vec{a} = I = -\iiint\frac{\partial\rho}{\partial t}\,d^3r = \iiint(\vnabla\cdot\vec{J})\,d^3r.\]
+    \[\oiint\vecJ\cdot d\vec{a} = I = -\iiint\frac{\partial\rho}{\partial t}\,d^3r = \iiint(\vnabla\cdot\vecJ)\,d^3r.\]
     Since this is true for any volume, the integrands are equal.
 \end{proof}
 This is the local conservation of charge.
 \begin{definition}[Steady current]
     A continuous flow of charge that never changes in time and never piles up anywhere, so
-    \[\frac{\partial\rho}{\partial t} = 0, \quad \frac{\partial\vec{J}}{\partial t} = 0.\]
+    \[\frac{\partial\rho}{\partial t} = 0, \quad \frac{\partial\vecJ}{\partial t} = 0.\]
 \end{definition}
 \begin{remark}
     The charge density is time-independent even though individual carriers move, because each carrier is immediately replaced by the one right behind it, so the density at each point does not change.
 \end{remark}
-For steady currents, \eqref{eq:divergence-current-density} then gives $\vnabla\cdot\vec{J} = 0$.
+For steady currents, \eqref{eq:divergence-current-density} then gives $\vnabla\cdot\vecJ = 0$.
 
 \subsubsection{Ohm's Law}
 \begin{definition}[Ohm's law]
     To understand how currents behave in different materials, we use Ohm's law,
     \begin{equation}
         \label{eq:ohm}
-        \vec{J}=\sigma\vec{E},
+        \vecJ=\sigma\vec{E},
     \end{equation}
     where $\sigma$ is the conductivity of the material.
 \end{definition}
@@ -1226,10 +1229,10 @@ For steady currents, \eqref{eq:divergence-current-density} then gives $\vnabla\c
     This is the local version of Ohm's law, not the one for the total current through a wire, $V=IR$.
 \end{remark}
 \begin{remark}
-    Ohm's law seems to violate Newton's first law, since a constant $\vec{J}$ needs a constant push $\vec{F}=q\vec{E}\neq0$. In a metal, however, the electrons drift one way because of the field, collide with the nuclei, then get accelerated again before the next collision, so the net effect looks like friction. This is why $\vec{v}$ in $\vec{J}=\rho\vec{v}$ is called the drift velocity.
+    Ohm's law seems to violate Newton's first law, since a constant $\vecJ$ needs a constant push $\vec{F}=q\vec{E}\neq0$. In a metal, however, the electrons drift one way because of the field, collide with the nuclei, then get accelerated again before the next collision, so the net effect looks like friction. This is why $\vec{v}$ in $\vecJ=\rho\vec{v}$ is called the drift velocity.
 \end{remark}
 \begin{remark}
-    We can have $\vec{J}=\sigma\vec{E}\neq0$ in a wire even though $\vec{E}=0$ in a conductor, because $\vec{E}=0$ only holds in electrostatics. In a circuit, a battery feeds electrons into one end of the wire and they come out the other end, so there is no build-up of charge to cancel the field.
+    We can have $\vecJ=\sigma\vec{E}\neq0$ in a wire even though $\vec{E}=0$ in a conductor, because $\vec{E}=0$ only holds in electrostatics. In a circuit, a battery feeds electrons into one end of the wire and they come out the other end, so there is no build-up of charge to cancel the field.
 \end{remark}
 To see how fast charges settle down in a conductor to give $\rho=0$ and $\vec{E}=0$:
 \begin{proposition}[Charge relaxation]
@@ -1239,7 +1242,7 @@ To see how fast charges settle down in a conductor to give $\rho=0$ and $\vec{E}
 \end{proposition}
 \begin{proof}
     Using \eqref{eq:divergence-current-density}, \eqref{eq:ohm} and \eqref{eq:gauss},
-    \[\frac{\partial\rho}{\partial t} = -\vnabla\cdot\vec{J} = -\sigma\vnabla\cdot\vec{E} = -\frac{\sigma}{\eps_0}\rho.\]
+    \[\frac{\partial\rho}{\partial t} = -\vnabla\cdot\vecJ = -\sigma\vnabla\cdot\vec{E} = -\frac{\sigma}{\eps_0}\rho.\]
 \end{proof}
 The higher the conductivity, the quicker $\rho$ decays to zero, because the charges respond better to the field.
 
@@ -1249,17 +1252,17 @@ The higher the conductivity, the quicker $\rho$ decays to zero, because the char
     Oersted discovered that the magnetic field around a wire goes clockwise when the current points into the page, and counter-clockwise when the current points out of the page.
 \end{remark}
 \begin{definition}[Right-hand rule]
-    With the thumb pointing along the current, the fingers curl around in the direction of the magnetic field $\vec{B}$.
+    With the thumb pointing along the current, the fingers curl around in the direction of the magnetic field $\vecB$.
 \end{definition}
-Just as $\vec{E}$-field lines go from $+$ charges to $-$ charges, $\vec{B}$-field lines go from north poles to south poles outside a magnet.
+Just as $\vec{E}$-field lines go from $+$ charges to $-$ charges, $\vecB$-field lines go from north poles to south poles outside a magnet.
 \begin{law}[Lorentz force law]
-    The force on a charge $Q$ moving with velocity $\vec{v}$ in fields $\vec{E}$ and $\vec{B}$ is
+    The force on a charge $Q$ moving with velocity $\vec{v}$ in fields $\vec{E}$ and $\vecB$ is
     \begin{equation}
         \label{eq:lorentz-force}
-        \vec{F}=Q(\vec{E}+\vec{v}\times\vec{B}).
+        \vec{F}=Q(\vec{E}+\vec{v}\times\vecB).
     \end{equation}
 \end{law}
-The SI unit of the magnetic field is the tesla, $[\vec{B}] = \mathrm{T} = \mathrm{\frac{N}{A\cdot m}}$.
+The SI unit of the magnetic field is the tesla, $[\vecB] = \mathrm{T} = \mathrm{\frac{N}{A\cdot m}}$.
 \begin{remark}
     All magnetism is created and felt by moving charges. For magnets, these are microscopic, atomic-scale currents, which we will not cover.
 \end{remark}
@@ -1267,11 +1270,11 @@ The SI unit of the magnetic field is the tesla, $[\vec{B}] = \mathrm{T} = \mathr
     Magnetic forces do no work.
 \end{proposition}
 \begin{proof}
-    Because of the cross product, the magnetic force is always perpendicular to the direction of motion, so $dW = \vec{F}_{\text{mag}}\cdot d\vec{l} = Q(\vec{v}\times\vec{B})\cdot\vec{v}\,dt = 0$.
+    Because of the cross product, the magnetic force is always perpendicular to the direction of motion, so $dW = \vec{F}_{\text{mag}}\cdot d\vec{l} = Q(\vec{v}\times\vecB)\cdot\vec{v}\,dt = 0$.
 \end{proof}
 
 \subsection{Hall Effect}
-Consider a slab of conducting material of thickness $t$ and width $w$, carrying a current $I$ in an external magnetic field $\vec{B}$ perpendicular to the current.
+Consider a slab of conducting material of thickness $t$ and width $w$, carrying a current $I$ in an external magnetic field $\vecB$ perpendicular to the current.
 \begin{remark}
     By \eqref{eq:lorentz-force}, the moving charges get deflected towards the bottom of the slab. Since they cannot escape the material, they pile up on the bottom surface, leaving the top surface with the opposite charge. This creates a transverse electric field $\vec{E}$ between the top and bottom that pushes against the deflection. The charges build up until the electric and magnetic forces balance, $qE = qvB$, after which the charges flow straight through.
 \end{remark}
@@ -1294,7 +1297,7 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
     For a steady current $I$ flowing along some line, the resulting magnetic field is
     \begin{equation}
         \label{eq:biot-savart}
-        \vec{B}(\vec{r}) = \frac{\mu_0I}{4\pi}\int\frac{d\vec{l}'\times\hat{\scr}}{\scr^2},
+        \vecB(\vec{r}) = \frac{\mu_0I}{4\pi}\int\frac{d\vec{l}'\times\hat{\scr}}{\scr^2},
     \end{equation}
     where $\vec{\scr}=\vec{r}-\vec{r}'$ is the separation vector from the source point $\vec{r}'$ to the field point $\vec{r}$.
 \end{law}
@@ -1314,19 +1317,19 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
     Then
     \[d\vec{l}'\times\hat{\scr}=\frac{d\vec{l}'\times\vec{\scr}}{\scr}=\frac{R\,d\phi'}{\sqrt{R^2+z^2}}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z}),\]
     so by \eqref{eq:biot-savart},
-    \[\vec{B}=\frac{\mu_0IR}{4\pi(R^2+z^2)^{3/2}}\int_0^{2\pi}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z})\,d\phi'.\]
+    \[\vecB=\frac{\mu_0IR}{4\pi(R^2+z^2)^{3/2}}\int_0^{2\pi}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z})\,d\phi'.\]
     Since $\int_0^{2\pi}\cos\phi'\,d\phi'=\int_0^{2\pi}\sin\phi'\,d\phi'=0$, we get $B_x=B_y=0$, and the $\hat{z}$ term gives the result.
 \end{proof}
 \begin{proposition}[Magnetic field of an infinite wire]
     The magnetic field at a distance $s$ from an infinite straight wire carrying a current $I$ is
     \begin{equation}
         \label{eq:wire-field}
-        \vec{B} = \frac{\mu_0I}{2\pi s}\hat{\phi}.
+        \vecB = \frac{\mu_0I}{2\pi s}\hat{\phi}.
     \end{equation}
 \end{proposition}
 \begin{proof}
     In cylindrical coordinates, with the wire along the $z$-axis, $d\vec{l}'=dz'\hat{z}$ and $\vec{\scr}=s\hat{s}-z'\hat{z}$, so $d\vec{l}'\times\vec{\scr}=s\,dz'\hat{\phi}$. By \eqref{eq:biot-savart},
-    \[\vec{B}=\frac{\mu_0I}{4\pi}\int_{-\infty}^{\infty}\frac{s\,dz'}{(s^2+z'^2)^{3/2}}\hat{\phi}=\frac{\mu_0I}{4\pi}\frac{2}{s}\hat{\phi}=\frac{\mu_0I}{2\pi s}\hat{\phi}.\]
+    \[\vecB=\frac{\mu_0I}{4\pi}\int_{-\infty}^{\infty}\frac{s\,dz'}{(s^2+z'^2)^{3/2}}\hat{\phi}=\frac{\mu_0I}{4\pi}\frac{2}{s}\hat{\phi}=\frac{\mu_0I}{2\pi s}\hat{\phi}.\]
 \end{proof}
 
 \subsubsection{Helmholtz Coil}
@@ -1346,12 +1349,12 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
 \end{remark}
 
 \subsection{Amp\`ere's Law}
-Analogous to Gauss's law in electrostatics, Amp\`ere's law is a detector for currents: since currents are the sources of the magnetic field, it looks for a net ``circulation'' of $\vec{B}$ around a loop that bounds an area.
+Analogous to Gauss's law in electrostatics, Amp\`ere's law is a detector for currents: since currents are the sources of the magnetic field, it looks for a net ``circulation'' of $\vecB$ around a loop that bounds an area.
 \begin{law}[Amp\`ere's law]
     For any closed loop,
     \begin{equation}
         \label{eq:ampere}
-        \oint\vec{B}\cdot d\vec{l}=\mu_0I_{\text{enc}},
+        \oint\vecB\cdot d\vec{l}=\mu_0I_{\text{enc}},
     \end{equation}
     where $I_{\text{enc}}$ is the current passing through the area bounded by the loop.
 \end{law}
@@ -1361,52 +1364,52 @@ Analogous to Gauss's law in electrostatics, Amp\`ere's law is a detector for cur
 \begin{proposition}[Differential form of Amp\`ere's law]
     \begin{equation}
         \label{eq:diff-ampere}
-        \vnabla\times\vec{B}=\mu_0\vec{J}
+        \vnabla\times\vecB=\mu_0\vecJ
     \end{equation}
 \end{proposition}
 \begin{proof}
-    By Stokes' theorem, $\oint\vec{B}\cdot d\vec{l}=\iint(\vnabla\times\vec{B})\cdot d\vec{a}$, and $I_{\text{enc}}=\iint\vec{J}\cdot d\vec{a}$. Since \eqref{eq:ampere} holds for any surface, the integrands are equal.
+    By Stokes' theorem, $\oint\vecB\cdot d\vec{l}=\iint(\vnabla\times\vecB)\cdot d\vec{a}$, and $I_{\text{enc}}=\iint\vecJ\cdot d\vec{a}$. Since \eqref{eq:ampere} holds for any surface, the integrands are equal.
 \end{proof}
 
-\subsubsection{$\vec{B}$-Field of a Solenoid}
-Consider an infinite solenoid with $n$ turns per unit length carrying a current $I$, and write $\vec{B} = B_s\hat{s}+B_\phi\hat{\phi}+B_z\hat{z}$. Using \eqref{eq:ampere}, we can show the following three things.
+\subsubsection{$\vecB$-Field of a Solenoid}
+Consider an infinite solenoid with $n$ turns per unit length carrying a current $I$, and write $\vecB = B_s\hat{s}+B_\phi\hat{\phi}+B_z\hat{z}$. Using \eqref{eq:ampere}, we can show the following three things.
 \begin{proposition}[No radial component]
     In a solenoid, $B_s =0$.
 \end{proposition}
 \begin{proof}
-    Suppose $B_s \neq 0$. With a bird's-eye view, we would see the current going counterclockwise and the magnetic field pointing outward. If we reverse the current, the magnetic field would point inward. But reversing the current is equivalent to looking at the coil from below rather than from above, and the $\vec{B}$-field cannot depend on whether someone is watching from below or above, so $B_s=0$.
+    Suppose $B_s \neq 0$. With a bird's-eye view, we would see the current going counterclockwise and the magnetic field pointing outward. If we reverse the current, the magnetic field would point inward. But reversing the current is equivalent to looking at the coil from below rather than from above, and the $\vecB$-field cannot depend on whether someone is watching from below or above, so $B_s=0$.
 \end{proof}
 \begin{proposition}[No azimuthal component]
     In a solenoid, $B_\phi =0$.
 \end{proposition}
 \begin{proof}
     Take a circular Amp\`erian loop of radius $s$ coaxial with the solenoid. By \eqref{eq:ampere},
-    \[\oint\vec{B}\cdot d\vec{l}=B_\phi(2\pi s)=\mu_0I_{\text{enc}}=0,\]
+    \[\oint\vecB\cdot d\vec{l}=B_\phi(2\pi s)=\mu_0I_{\text{enc}}=0,\]
     since the current circulates around the axis and never passes through the loop. So $B_\phi=0$.
 \end{proof}
 \begin{proposition}[Field outside]
-    $\vec{B}=0$ outside the solenoid.
+    $\vecB=0$ outside the solenoid.
 \end{proposition}
 \begin{proof}
     Only $B_z$ remains. Take a rectangular Amp\`erian loop entirely outside the solenoid, with sides of length $L$ parallel to the axis at distances $a$ and $b$. There is no enclosed current, so
-    \[\oint\vec{B}\cdot d\vec{l}=[B_z(a)-B_z(b)]L=0 \implies B_z(a)=B_z(b).\]
-    The field outside is therefore the same at all distances, and since it must go to zero far from the solenoid, $\vec{B}=0$ everywhere outside.
+    \[\oint\vecB\cdot d\vec{l}=[B_z(a)-B_z(b)]L=0 \implies B_z(a)=B_z(b).\]
+    The field outside is therefore the same at all distances, and since it must go to zero far from the solenoid, $\vecB=0$ everywhere outside.
 \end{proof}
 \begin{proposition}[Field inside]
-    Inside the solenoid, $\vec{B} = \mu_0nI\hat{z}$.
+    Inside the solenoid, $\vecB = \mu_0nI\hat{z}$.
 \end{proposition}
 \begin{proof}
-    Take a rectangular Amp\`erian loop with one side of length $L$ inside the solenoid and the other outside, where $\vec{B}=0$. The loop encloses $nL$ turns, so $I_{\text{enc}}=nIL$ and
-    \[\oint\vec{B}\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies B_zL = \mu_0nIL.\]
+    Take a rectangular Amp\`erian loop with one side of length $L$ inside the solenoid and the other outside, where $\vecB=0$. The loop encloses $nL$ turns, so $I_{\text{enc}}=nIL$ and
+    \[\oint\vecB\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies B_zL = \mu_0nIL.\]
 \end{proof}
 
-\subsubsection{$\vec{B}$-Field of a Toroid}
+\subsubsection{$\vecB$-Field of a Toroid}
 \begin{definition}[Toroid]
     A coil of $N$ turns wound around a doughnut-shaped form (a torus).
 \end{definition}
 From the top view, the wires form two circles: on the outer circle, the current comes out of the page, and on the inner circle, it goes into the page. We take one Amp\`erian loop between the two circles and one outside both.
 \begin{proposition}[Field outside a toroid]
-    On the outer loop, $\vec{B}=0$.
+    On the outer loop, $\vecB=0$.
 \end{proposition}
 \begin{proof}
     Just as much current flows out of the page as into the page, so $I_{\text{enc}} = NI-NI = 0$.
@@ -1414,24 +1417,24 @@ From the top view, the wires form two circles: on the outer circle, the current 
 \begin{proposition}[Field inside a toroid]
     On the inner loop,
     \begin{equation}
-        \vec{B}=\frac{\mu_0NI}{2\pi s}\hat{\phi}.
+        \vecB=\frac{\mu_0NI}{2\pi s}\hat{\phi}.
     \end{equation}
 \end{proposition}
 \begin{proof}
     The inner loop only encloses the current going into the page, so $I_{\text{enc}} = NI$, and by \eqref{eq:ampere}, $B(2\pi s)=\mu_0NI$.
 \end{proof}
 
-\subsubsection{$\vec{B}$-Field of an Infinite Current Sheet}
+\subsubsection{$\vecB$-Field of an Infinite Current Sheet}
 Consider an infinite sheet with surface current density $K$ going into the page. By the right-hand rule, the field points to the right above the sheet and to the left below it.
 \begin{proposition}[Field of an infinite current sheet]
     \begin{equation}
         \label{eq:b-field-infinite-I-sheet}
-        \vec{B}=\begin{cases}\frac{\mu_0K}{2}\hat{x}, & z>0\\ -\frac{\mu_0K}{2}\hat{x}, & z<0\end{cases}
+        \vecB=\begin{cases}\frac{\mu_0K}{2}\hat{x}, & z>0\\ -\frac{\mu_0K}{2}\hat{x}, & z<0\end{cases}
     \end{equation}
 \end{proposition}
 \begin{proof}
     Applying \eqref{eq:ampere} to a rectangular loop of length $L$ straddling the sheet,
-    \[\oint\vec{B}\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies 2BL=\mu_0KL \implies B=\frac{\mu_0K}{2}.\]
+    \[\oint\vecB\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies 2BL=\mu_0KL \implies B=\frac{\mu_0K}{2}.\]
 \end{proof}
 \begin{remark}
     The field of an infinite current sheet doesn't vary with distance, just like the $\vec{E}$-field of an infinite sheet of charge.
@@ -1441,76 +1444,73 @@ Consider an infinite sheet with surface current density $K$ going into the page.
 \end{remark}
 
 \subsection{Magnetic Vector Potential}
-Currents create swirly $\vec{B}$-fields with no divergence, so they can't produce a monopole.
+Currents create swirly $\vecB$-fields with no divergence, so they can't produce a monopole.
 \begin{proposition}[No magnetic monopoles]
     \begin{equation}
         \label{eq:div-B}
-        \vnabla\cdot\vec{B}=0
+        \vnabla\cdot\vecB=0
     \end{equation}
 \end{proposition}
 \begin{proof}
-    Generalizing \eqref{eq:biot-savart} to volume currents ($I\,d\vec{l}'\to\vec{J}\,d^3r'$),
-    \[\vec{B}(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vec{J}(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r'.\]
+    Generalizing \eqref{eq:biot-savart} to volume currents ($I\,d\vec{l}'\to\vecJ\,d^3r'$),
+    \[\vecB(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vecJ(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r'.\]
     Taking the divergence with the product rule,
-    \[\vnabla\cdot\left(\vec{J}\times\frac{\hat{\scr}}{\scr^2}\right)=\frac{\hat{\scr}}{\scr^2}\cdot(\vnabla\times\vec{J})-\vec{J}\cdot\left(\vnabla\times\frac{\hat{\scr}}{\scr^2}\right).\]
-    The first term vanishes since $\vec{J}$ depends on $\vec{r}'$, not $\vec{r}$, and the second since $\vnabla\times\frac{\hat{\scr}}{\scr^2}=0$. So $\vnabla\cdot\vec{B}=0$.
+    \[\vnabla\cdot\left(\vecJ\times\frac{\hat{\scr}}{\scr^2}\right)=\frac{\hat{\scr}}{\scr^2}\cdot(\vnabla\times\vecJ)-\vecJ\cdot\left(\vnabla\times\frac{\hat{\scr}}{\scr^2}\right).\]
+    The first term vanishes since $\vecJ$ depends on $\vec{r}'$, not $\vec{r}$, and the second since $\vnabla\times\frac{\hat{\scr}}{\scr^2}=0$. So $\vnabla\cdot\vecB=0$.
 \end{proof}
 From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-free vector field is the curl of some vector field, so we can define the following.
 \begin{definition}[Magnetic vector potential]
     \begin{equation}
         \label{eq:vector-potential}
-        \vec{B} = \vnabla\times\vec{A}
+        \vecB = \vnabla\times\vecA
     \end{equation}
 \end{definition}
-\begin{proposition}[Circulation of $\vec{A}$]
-    Over a closed loop, the circulation of $\vec{A}$ equals the magnetic flux $\Phi_B$ through the loop:
+\begin{proposition}[Circulation of $\vecA$]
+    Over a closed loop, the circulation of $\vecA$ equals the magnetic flux $\Phi_B$ through the loop:
     \begin{equation}
         \label{eq:flux-A}
-        \oint\vec{A}\cdot d\vec{l} = \iint(\vnabla\times\vec{A})\cdot d\vec{a} = \iint\vec{B}\cdot d\vec{a} \equiv \Phi_B.
+        \oint\vecA\cdot d\vec{l} = \iint(\vnabla\times\vecA)\cdot d\vec{a} = \iint\vecB\cdot d\vec{a} \equiv \Phi_B.
     \end{equation}
 \end{proposition}
-\begin{proof}
-    $\vec{A}$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vec{B}=\mu_0nI\hat{z}$ inside and $0$ outside. By \eqref{eq:flux-A}, for $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
-\end{proof}
 
 \subsubsection{Gauge Freedom}
 \begin{proposition}[Gauge freedom]
-    We are allowed to add to $\vec{A}$ any function with zero curl, which can be any complicated function of space and time, for example
-    \[\vec{A}_{\text{new}}=\vec{A}_{\text{old}}+\vnabla\lambda,\]
-    without changing $\vec{B}$.
+    We are allowed to add to $\vecA$ any function with zero curl, which can be any complicated function of space and time, for example
+    \[\vecA_{\text{new}}=\vecA_{\text{old}}+\vnabla\lambda,\]
+    without changing $\vecB$.
 \end{proposition}
 \begin{proof}
-    By \eqref{eq:vector-potential}, $\vnabla\times\vec{A}_{\text{new}}=\vnabla\times\vec{A}_{\text{old}}+\vnabla\times(\vnabla\lambda)=\vnabla\times\vec{A}_{\text{old}}$, since the curl of a gradient is always zero.
+    By \eqref{eq:vector-potential}, $\vnabla\times\vecA_{\text{new}}=\vnabla\times\vecA_{\text{old}}+\vnabla\times(\vnabla\lambda)=\vnabla\times\vecA_{\text{old}}$, since the curl of a gradient is always zero.
 \end{proof}
 \begin{remark}
-    We can always choose $\lambda$ such that $\vnabla\cdot\vec{A}_{\text{new}} = 0$. All we need is
-    \[\nabla^2\lambda = -\vnabla\cdot\vec{A}_{\text{old}},\]
+    We can always choose $\lambda$ such that $\vnabla\cdot\vecA_{\text{new}} = 0$. All we need is
+    \[\nabla^2\lambda = -\vnabla\cdot\vecA_{\text{old}},\]
     which is Poisson's equation, and it always has a solution.
 \end{remark}
 \begin{definition}[Coulomb gauge]
-    Choosing $\vec{A}$ such that $\vnabla\cdot\vec{A}=0$ is called working in the Coulomb gauge.
+    Choosing $\vecA$ such that $\vnabla\cdot\vecA=0$ is called working in the Coulomb gauge.
 \end{definition}
-\begin{proposition}[Poisson's equation for $\vec{A}$]
+\begin{proposition}[Poisson's equation for $\vecA$]
     In the Coulomb gauge,
     \begin{equation}
         \label{eq:poisson-magnetostatic}
-        \nabla^2\vec{A}=-\mu_0\vec{J}.
+        \nabla^2\vecA=-\mu_0\vecJ.
     \end{equation}
 \end{proposition}
 \begin{proof}
     Using \eqref{eq:vector-potential} in \eqref{eq:diff-ampere},
-    \[\vnabla\times\vec{B}=\vnabla\times(\vnabla\times\vec{A})=\vnabla(\vnabla\cdot\vec{A})-\nabla^2\vec{A}=\mu_0\vec{J},\]
-    and $\vnabla\cdot\vec{A}=0$ kills the first term.
+    \[\vnabla\times\vecB=\vnabla\times(\vnabla\times\vecA)=\vnabla(\vnabla\cdot\vecA)-\nabla^2\vecA=\mu_0\vecJ,\]
+    and $\vnabla\cdot\vecA=0$ kills the first term.
 \end{proof}
-\begin{proposition}[Solution for $\vec{A}$]
+\begin{proposition}[Solution for $\vecA$]
     The solution to \eqref{eq:poisson-magnetostatic} is
     \begin{equation}
         \label{eq:magnet-potential}
-        \vec{A}(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vec{J}(\vec{r}')}{\scr}\,d^3r'.
+        \vecA(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vecJ(\vec{r}')}{\scr}\,d^3r'.
     \end{equation}
 \end{proposition}
 \begin{remark}
-    Unlike Biot-Savart, \eqref{eq:magnet-potential} has no cross product, so $\vec{A}$ points along the current that produces it: $A_x$ only comes from $J_x$, $A_y$ from $J_y$, and $A_z$ from $J_z$. Symmetry then only tells us what each component depends on.
+    Unlike Biot-Savart, \eqref{eq:magnet-potential} has no cross product, so $\vecA$ points along the current that produces it: $A_x$ only comes from $J_x$, $A_y$ from $J_y$, and $A_z$ from $J_z$. Symmetry then only tells us what each component depends on.
 \end{remark}
 
 \subsubsection{Vector Potential for Wires}
@@ -1518,33 +1518,33 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
     For a wire carrying a current $I$ along the $z$-axis from $-L$ to $+L$, at a distance $s$ from its midpoint,
     \begin{equation}
         \label{eq:m-potential-finite-wire}
-        \vec{A} = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{1+(s/L)^2}+1}{\sqrt{1+(s/L)^2}-1}\right]\hat{z}.
+        \vecA = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{1+(s/L)^2}+1}{\sqrt{1+(s/L)^2}-1}\right]\hat{z}.
     \end{equation}
 \end{proposition}
 \begin{proof}
-    For a line current, $\vec{J}\,d^3r'\to I\,d\vec{l}'$, so from \eqref{eq:magnet-potential} with $d\vec{l}'=dz'\hat{z}$ and $\scr=\sqrt{s^2+z'^2}$,
-    \[\vec{A} = \frac{\mu_0I}{4\pi}\int_{-L}^{L}\frac{dz'}{\sqrt{s^2+z'^2}}\,\hat{z} = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{L^2+s^2}+L}{\sqrt{L^2+s^2}-L}\right]\hat{z},\]
+    For a line current, $\vecJ\,d^3r'\to I\,d\vec{l}'$, so from \eqref{eq:magnet-potential} with $d\vec{l}'=dz'\hat{z}$ and $\scr=\sqrt{s^2+z'^2}$,
+    \[\vecA = \frac{\mu_0I}{4\pi}\int_{-L}^{L}\frac{dz'}{\sqrt{s^2+z'^2}}\,\hat{z} = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{L^2+s^2}+L}{\sqrt{L^2+s^2}-L}\right]\hat{z},\]
     and dividing the top and bottom by $L$ gives the result.
 \end{proof}
 \begin{proposition}[Infinite wire]
-    For an infinite wire, up to an additive constant,
+    For an infinite wire,
     \begin{equation}
-        \vec{A} = -\frac{\mu_0I}{2\pi}\ln(s)\,\hat{z} + \text{const}.
+        \vecA = -\frac{\mu_0I}{2\pi}\ln(s)\,\hat{z} + \text{const}.
     \end{equation}
 \end{proposition}
 \begin{proof}
     Expanding \eqref{eq:m-potential-finite-wire} for $L\gg s$, $\sqrt{1+(s/L)^2}\approx1+\frac{s^2}{2L^2}$, so the bracket is $\approx\frac{4L^2}{s^2}$ and
-    \[\vec{A}\approx\frac{\mu_0I}{4\pi}\left[\ln(4L^2)-2\ln s\right]\hat{z}.\]
+    \[\vecA\approx\frac{\mu_0I}{4\pi}\left[\ln(4L^2)-2\ln s\right]\hat{z}.\]
     The first term blows up as $L\to\infty$, but it is a constant, so it has zero curl and can be dropped by gauge freedom.
 \end{proof}
 \begin{proposition}[Long thick wire]
     For a long thick wire of radius $R$ carrying a uniform current $I$ along $\hat{z}$,
-    \[\vec{A} = \begin{cases}\left(-\frac{\mu_0Is^2}{4\pi R^2}+D\right)\hat{z}, & s\leq R\\ \left(-\frac{\mu_0I}{4\pi}\left[1+2\ln\left(\frac{s}{R}\right)\right]+D\right)\hat{z}, & s\geq R.\end{cases}\]
-    Taking the curl, $\vec{B}=\vnabla\times(A_z\hat{z})=-\frac{dA_z}{ds}\hat{\phi}$, gives the magnetic field
-    \[\vec{B}=\begin{cases}\frac{\mu_0Is}{2\pi R^2}\hat{\phi}, & s\leq R\\ \frac{\mu_0I}{2\pi s}\hat{\phi}, & s\geq R.\end{cases}\]
+    \[\vecA = \begin{cases}\left(-\frac{\mu_0Is^2}{4\pi R^2}+D\right)\hat{z}, & s\leq R\\ \left(-\frac{\mu_0I}{4\pi}\left[1+2\ln\left(\frac{s}{R}\right)\right]+D\right)\hat{z}, & s\geq R.\end{cases}\]
+    Taking the curl, $\vecB=\vnabla\times(A_z\hat{z})=-\frac{dA_z}{ds}\hat{\phi}$, gives the magnetic field
+    \[\vecB=\begin{cases}\frac{\mu_0Is}{2\pi R^2}\hat{\phi}, & s\leq R\\ \frac{\mu_0I}{2\pi s}\hat{\phi}, & s\geq R.\end{cases}\]
 \end{proposition}
 \begin{proof}
-    Take $\vec{A}=A_z(s)\hat{z}$. In cylindrical coordinates, \eqref{eq:poisson-magnetostatic} becomes
+    Take $\vecA=A_z(s)\hat{z}$. In cylindrical coordinates, \eqref{eq:poisson-magnetostatic} becomes
     \[\frac{1}{s}\frac{d}{ds}\left(s\frac{dA_z}{ds}\right) = -\mu_0J_z,\]
     where $J_z=\frac{I}{\pi R^2}$ for $s\leq R$ (inside the wire) and $J_z=0$ for $s\geq R$ (outside). Integrating twice,
     \[A_z^{\text{in}}=-\frac{\mu_0Is^2}{4\pi R^2}+c_1\ln s+D, \qquad A_z^{\text{out}}=c_2\ln s+c_3.\]
@@ -1554,80 +1554,78 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
 \subsubsection{Magnetic Vector Potential for Solenoids}
 \begin{proposition}[Infinite solenoid]
     The magnetic vector potential of an infinite solenoid of radius $R$ is
-    \[\vec{A}=\begin{cases}\frac{\mu_0nIs}{2}\hat{\phi}, & s\leq R\\ \frac{\mu_0nIR^2}{2s}\hat{\phi}, & s\geq R.\end{cases}\]
+    \[\vecA=\begin{cases}\frac{\mu_0nIs}{2}\hat{\phi}, & s\leq R\\ \frac{\mu_0nIR^2}{2s}\hat{\phi}, & s\geq R.\end{cases}\]
 \end{proposition}
 \begin{proof}
-    By \eqref{eq:vector-potential} and Stokes' theorem \eqref{Stokes}, the circulation of $\vec{A}$ around a loop equals the flux of $\vec{B}$ through it:
-    \[\oint\vec{A}\cdot d\vec{l}=\iint(\vnabla\times\vec{A})\cdot d\vec{a}=\iint\vec{B}\cdot d\vec{a}.\]
-    $\vec{A}$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vec{B}=\mu_0nI\hat{z}$ inside and $0$ outside. For $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
+    $\vecA$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vecB=\mu_0nI\hat{z}$ inside and $0$ outside. By \eqref{eq:flux-A}, for $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
 \end{proof}
 
 \subsubsection{Boundary Conditions}
-In most regions of space, both $\vec{B}$ and $\vec{A}$ are continuous. However, just as $\vec{E}$ jumps across a sheet of charge, $\vec{B}$ jumps across a sheet of current, as seen from the sign flip in \eqref{eq:b-field-infinite-I-sheet}.
+In most regions of space, both $\vecB$ and $\vecA$ are continuous. However, just as $\vec{E}$ jumps across a sheet of charge, $\vecB$ jumps across a sheet of current, as seen from the sign flip in \eqref{eq:b-field-infinite-I-sheet}.
 \begin{proposition}[Normal component]
     \[B^{\perp}_{\text{above}}=B^{\perp}_{\text{below}}\]
 \end{proposition}
 \begin{proof}
     Take a thin pillbox straddling the sheet. By \eqref{eq:div-B} and the divergence theorem,
-    \[0=\iiint\vnabla\cdot\vec{B}\,d^3r = \oiint\vec{B}\cdot d\vec{a} = \left(B^{\perp}_{\text{above}}-B^{\perp}_{\text{below}}\right)A.\]
+    \[0=\iiint\vnabla\cdot\vecB\,d^3r = \oiint\vecB\cdot d\vec{a} = \left(B^{\perp}_{\text{above}}-B^{\perp}_{\text{below}}\right)A.\]
 \end{proof}
 \begin{proposition}[Tangential component]
     \[B^{\parallel}_{\text{above}}-B^{\parallel}_{\text{below}}=\mu_0K\]
 \end{proposition}
 \begin{proof}
     Take a thin rectangular loop of length $l$ straddling the sheet, perpendicular to the current. By \eqref{eq:ampere},
-    \[\oint\vec{B}\cdot d\vec{l} = \left(B^\parallel_{\text{above}}-B^\parallel_{\text{below}}\right)l = \mu_0I_{\text{enc}}=\mu_0Kl.\]
+    \[\oint\vecB\cdot d\vec{l} = \left(B^\parallel_{\text{above}}-B^\parallel_{\text{below}}\right)l = \mu_0I_{\text{enc}}=\mu_0Kl.\]
 \end{proof}
-\begin{theorem}[Boundary condition on $\vec{B}$]
+\begin{theorem}[Boundary condition on $\vecB$]
     With $\hat{n}$ the unit normal pointing from below to above, the two results combine into
     \begin{equation}
-        \vec{B}_{\text{above}}-\vec{B}_{\text{below}}=\mu_0\left(\vec{K}\times\hat{n}\right).
+        \vecB_{\text{above}}-\vecB_{\text{below}}=\mu_0\left(\vec{K}\times\hat{n}\right).
     \end{equation}
 \end{theorem}
-\begin{proposition}[Boundary conditions on $\vec{A}$]
+\begin{proposition}[Boundary conditions on $\vecA$]
     The vector potential is continuous even across a current sheet,
-    \[\vec{A}_{\text{above}}=\vec{A}_{\text{below}},\]
-    but since $\vec{B}=\vnabla\times\vec{A}$ is discontinuous, the normal derivative of $\vec{A}$ is not:
+    \[\vecA_{\text{above}}=\vecA_{\text{below}},\]
+    but since $\vecB=\vnabla\times\vecA$ is discontinuous, the normal derivative of $\vecA$ is not:
     \begin{equation}
-        \frac{\partial\vec{A}_{\text{above}}}{\partial n}-\frac{\partial\vec{A}_{\text{below}}}{\partial n}=-\mu_0\vec{K}.
+        \frac{\partial\vecA_{\text{above}}}{\partial n}-\frac{\partial\vecA_{\text{below}}}{\partial n}=-\mu_0\vec{K}.
     \end{equation}
 \end{proposition}
 \begin{proof}
-    In the Coulomb gauge, $\vnabla\cdot\vec{A}=0$, so the same pillbox argument gives $A^{\perp}$ continuous. By \eqref{eq:flux-A}, a thin loop straddling the sheet encloses no flux, so $A^{\parallel}$ is continuous too.
+    In the Coulomb gauge, $\vnabla\cdot\vecA=0$, so the same pillbox argument gives $A^{\perp}$ continuous. By \eqref{eq:flux-A}, a thin loop straddling the sheet encloses no flux, so $A^{\parallel}$ is continuous too.
 \end{proof}
 
 \subsection{Multipole Expansion for Magnetostatics}
 Starting from \eqref{eq:magnet-potential} and Taylor expanding the denominator far from the currents ($r\gg r'$),
 \[\frac{1}{\scr}=\frac{1}{|\vec{r}-\vec{r}'|} \approx \frac{1}{r}+\frac{\hat{r}\cdot\vec{r}'}{r^2}+\dots\]
-\begin{proposition}[Multipole expansion of $\vec{A}$]
+\begin{proposition}[Multipole expansion of $\vecA$]
     \begin{equation}
-        \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\left[\frac{1}{r}\iiint\vec{J}(\vec{r}')\,d^3r'+\frac{1}{r^2}\iiint\vec{J}(\vec{r}')(\hat{r}\cdot\vec{r}')\,d^3r'+\dots\right]
+        \vecA(\vec{r}) = \frac{\mu_0}{4\pi}\left[\frac{1}{r}\iiint\vecJ(\vec{r}')\,d^3r'+\frac{1}{r^2}\iiint\vecJ(\vec{r}')(\hat{r}\cdot\vec{r}')\,d^3r'+\dots\right]
     \end{equation}
 \end{proposition}
 The first term is the monopole term. The expansion only works for localized currents that don't escape to infinity, and for steady currents, that means there is no net flow, which is exactly what the monopole term measures.
 \begin{proposition}[No magnetic monopole term]
     For a localized steady current,
-    \[\iiint\vec{J}(\vec{r}')\,d^3r' = 0.\]
+    \[\iiint\vecJ(\vec{r}')\,d^3r' = 0.\]
 \end{proposition}
 \begin{proof}
-    By the product rule, $\vnabla'\cdot(r_i'\vec{J})=J_i+r_i'\vnabla'\cdot\vec{J}$, so
-    \[J_i=\vnabla'\cdot(r_i'\vec{J})-r_i'\vnabla'\cdot\vec{J}.\]
-    For steady currents, $\vnabla'\cdot\vec{J}=0$, so by the divergence theorem,
-    \[\iiint J_i\,d^3r' = \oiint r_i'\vec{J}\cdot d\vec{a} = 0,\]
-    since the surface can be taken outside the currents, where $\vec{J}=0$.
+    By the product rule, $\vnabla'\cdot(r_i'\vecJ)=J_i+r_i'\vnabla'\cdot\vecJ$, so
+    \[J_i=\vnabla'\cdot(r_i'\vecJ)-r_i'\vnabla'\cdot\vecJ.\]
+    For steady currents, $\vnabla'\cdot\vecJ=0$, so by the divergence theorem,
+    \[\iiint J_i\,d^3r' = \oiint r_i'\vecJ\cdot d\vec{a} = 0,\]
+    since the surface can be taken outside the currents, where $\vecJ=0$.
 \end{proof}
 \begin{definition}[Magnetic dipole moment]
     \begin{equation}
         \label{eq:magnetic-dipole-moment}
-        \vec{m}=\frac{1}{2}\iiint\vec{r}'\times\vec{J}(\vec{r}')\,d^3r'.
+        \vec{m}=\frac{1}{2}\iiint\vec{r}'\times\vecJ(\vec{r}')\,d^3r'.
     \end{equation}
-    Its direction is given by the right-hand rule, with the index finger along $\vec{r}'$, the middle finger along $\vec{J}$, and the thumb along $\vec{m}$ (for a magnet, $\vec{m}$ points from its south pole to its north pole).
+    Its direction is given by the right-hand rule, with the index finger along $\vec{r}'$, the middle finger along $\vecJ$, and the thumb along $\vec{m}$ (for a magnet, $\vec{m}$ points from its south pole to its north pole).
 \end{definition}
 \begin{proposition}[Dipole term]
     The second term of the expansion is the dipole term, which is generally nonzero. Simplifying it takes some work, but the result is
     \begin{equation}
         \label{eq:A-dipole}
-        \vec{A}_{\text{dip}}(\vec{r})=\frac{\mu_0}{4\pi}\frac{\vec{m}\times\hat{r}}{r^2}.
+        \vecA_{\text{dip}}(\vec{r})=\frac{\mu_0}{4\pi}\frac{\vec{m}\times\hat{r}}{r^2}.
     \end{equation}
 \end{proposition}
 \begin{proposition}[Dipole moment of a current loop]
@@ -1638,49 +1636,49 @@ The first term is the monopole term. The expansion only works for localized curr
     where $\vec{a}\equiv a\hat{n}$ is the vector area of the loop.
 \end{proposition}
 \begin{proof}
-    For a thin wire, $\vec{J}\,d^3r' = I\,d\vec{l}'$, so \eqref{eq:magnetic-dipole-moment} becomes
+    For a thin wire, $\vecJ\,d^3r' = I\,d\vec{l}'$, so \eqref{eq:magnetic-dipole-moment} becomes
     \[\vec{m}=\frac{I}{2}\oint_C\vec{r}'\times d\vec{l}'=I\iint d\vec{a}=I\vec{a}.\]
 \end{proof}
 \begin{remark}
-    Because magnetic monopoles don't exist and $\vec{B}$ is fundamentally caused by currents, the dominant term is the dipole term, with $A\propto\frac{1}{r^2}$ and $B\propto\frac{1}{r^3}$.
+    Because magnetic monopoles don't exist and $\vecB$ is fundamentally caused by currents, the dominant term is the dipole term, with $A\propto\frac{1}{r^2}$ and $B\propto\frac{1}{r^3}$.
 \end{remark}
 \begin{remark}
-    Aside from the monopole/dipole difference, a lot of results carry over from electric dipoles: the torque is $\vec{N}=\vec{m}\times\vec{B}$, the potential energy is $U=-\vec{m}\cdot\vec{B}$, and the force is $\vec{F}=\vnabla(\vec{m}\cdot\vec{B})$.
+    Aside from the monopole/dipole difference, a lot of results carry over from electric dipoles: the torque is $\vec{N}=\vec{m}\times\vecB$, the potential energy is $U=-\vec{m}\cdot\vecB$, and the force is $\vec{F}=\vnabla(\vec{m}\cdot\vecB)$.
 \end{remark}
 
 \section{Magnetic Fields in Matter}
 \subsection{Magnetization}
 When an external magnetic field is applied to a material, it becomes magnetized: the resulting magnetic dipole moments point either along or against the external field, depending on the material.
 \begin{definition}[Paramagnetic materials]
-    Materials whose atoms have a permanent $\vec{m}$, often due to an odd number of electrons. The $\vec{m}$ of different atoms do not align spontaneously, since thermal agitation randomizes their directions, but they partly align along an external $\vec{B}$-field, giving a weak effect. For example, aluminium and sodium.
+    Materials whose atoms have a permanent $\vec{m}$, often due to an odd number of electrons. The $\vec{m}$ of different atoms do not align spontaneously, since thermal agitation randomizes their directions, but they partly align along an external $\vecB$-field, giving a weak effect. For example, aluminium and sodium.
 \end{definition}
 The origin of paramagnetism is intuitive once we assume atoms can have $\vec{m}\neq0$: the moments simply partly align with the field.
 \begin{definition}[Diamagnetic materials]
-    Materials whose atoms have $\vec{m}=0$, often due to an even number of electrons. When an external $\vec{B}$-field is applied, the atoms acquire an $\vec{m}$ opposite to $\vec{B}$. For example, $\mathrm{H_2}$, gold, silver and copper.
+    Materials whose atoms have $\vec{m}=0$, often due to an even number of electrons. When an external $\vecB$-field is applied, the atoms acquire an $\vec{m}$ opposite to $\vecB$. For example, $\mathrm{H_2}$, gold, silver and copper.
 \end{definition}
 \begin{remark}
     Diamagnetism is a weak effect present in all materials, but it can be masked by paramagnetism.
 \end{remark}
 The origin of diamagnetism is really a quantum effect, but we can get the right behaviour classically, with an electron orbiting a nucleus.
 \begin{proposition}[Classical diamagnetism]
-    For an electron in a circular orbit of radius $R$, an external field $\vec{B}=B_0\hat{z}$ changes its dipole moment by
+    For an electron in a circular orbit of radius $R$, an external field $\vecB=B_0\hat{z}$ changes its dipole moment by
     \begin{equation}
-        \Delta\vec{m}=-\frac{e^2R^2}{4m_e}\vec{B}.
+        \Delta\vec{m}=-\frac{e^2R^2}{4m_e}\vecB.
     \end{equation}
 \end{proposition}
 \begin{proof}
     The orbit has period $T=\frac{2\pi R}{v}$, so $I=-\frac{e}{T}=-\frac{ev}{2\pi R}$, and since $\vec{m}=Ia\hat{n}$,
     \[\vec{m}=-\frac{ev}{2\pi R}\pi R^2\hat{z}=-\frac{1}{2}evR\hat{z}.\]
-    Without $\vec{B}$, the electron is kept in orbit by the electric force alone, $\frac{1}{4\pi\eps_0}\frac{e^2}{R^2}=m_e\frac{v^2}{R}$. With $\vec{B}$, there is an extra magnetic contribution $-e(\vec{v}\times\vec{B})$ pointing towards the centre, so with a new speed $\bar{v}$,
+    Without $\vecB$, the electron is kept in orbit by the electric force alone, $\frac{1}{4\pi\eps_0}\frac{e^2}{R^2}=m_e\frac{v^2}{R}$. With $\vecB$, there is an extra magnetic contribution $-e(\vec{v}\times\vecB)$ pointing towards the centre, so with a new speed $\bar{v}$,
     \[\frac{1}{4\pi\eps_0}\frac{e^2}{R^2}+e\bar{v}B_0=m_e\frac{\bar{v}^2}{R}.\]
     Subtracting the two equations, $e\bar{v}B_0=\frac{m_e}{R}(\bar{v}+v)(\bar{v}-v)$. For a small change $\Delta v=\bar{v}-v$, $\bar{v}+v\approx2v$, so $\Delta v=\frac{eRB_0}{2m_e}$, and
-    \[\Delta\vec{m}=-\frac{1}{2}e\,\Delta v\,R\hat{z}=-\frac{e^2R^2}{4m_e}\vec{B}.\]
+    \[\Delta\vec{m}=-\frac{1}{2}e\,\Delta v\,R\hat{z}=-\frac{e^2R^2}{4m_e}\vecB.\]
 \end{proof}
 \begin{remark}
-    These exact numbers aren't to be taken seriously, but we qualitatively get the right behaviour: an induced magnetic moment pointing opposite to $\vec{B}$.
+    These exact numbers aren't to be taken seriously, but we qualitatively get the right behaviour: an induced magnetic moment pointing opposite to $\vecB$.
 \end{remark}
 \begin{definition}[Ferromagnetic materials]
-    Materials that can maintain a macroscopic magnetic dipole moment $\vec{m}$ even without an external $\vec{B}$-field, although an external field is sometimes used to give the magnet its initial $\vec{m}$.
+    Materials that can maintain a macroscopic magnetic dipole moment $\vec{m}$ even without an external $\vecB$-field, although an external field is sometimes used to give the magnet its initial $\vec{m}$.
 \end{definition}
 
 \begin{definition}[Magnetization]
@@ -1695,19 +1693,19 @@ The origin of diamagnetism is really a quantum effect, but we can get the right 
 \begin{proposition}[Vector potential of a magnetized object]
     \begin{equation}
         \label{eq:A-magnetization}
-        \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\vec{M}(\vec{r}')\times\vnabla'\left(\frac{1}{\scr}\right)d^3r'.
+        \vecA(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\vec{M}(\vec{r}')\times\vnabla'\left(\frac{1}{\scr}\right)d^3r'.
     \end{equation}
 \end{proposition}
 \begin{proof}
     Each volume element $d^3r'$ carries a dipole moment $\vec{M}\,d^3r'$, so by \eqref{eq:A-dipole},
-    \[\vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vec{M}(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r',\]
+    \[\vecA(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vec{M}(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r',\]
     and $\vnabla'\left(\frac{1}{\scr}\right)=\frac{\hat{\scr}}{\scr^2}$ gives the result.
 \end{proof}
 \begin{proposition}[Bound currents]
     A magnetized object produces the same potential as a bound volume current and a bound surface current,
     \begin{equation}
         \label{eq:J-bound}
-        \vec{J}_b=\vnabla\times\vec{M},
+        \vecJ_b=\vnabla\times\vec{M},
     \end{equation}
     \begin{equation}
         \label{eq:K-bound}
@@ -1716,11 +1714,34 @@ The origin of diamagnetism is really a quantum effect, but we can get the right 
 \end{proposition}
 \begin{proof}
     Integrating \eqref{eq:A-magnetization} by parts, using $\vec{M}\times\vnabla'\left(\frac{1}{\scr}\right)=\frac{1}{\scr}\vnabla'\times\vec{M}-\vnabla'\times\left(\frac{\vec{M}}{\scr}\right)$,
-    \[\vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vnabla'\times\vec{M}}{\scr}\,d^3r' + \frac{\mu_0}{4\pi}\oiint\frac{\vec{M}\times d\vec{a}'}{\scr}.\]
-    The first term looks like \eqref{eq:magnet-potential} with $\vec{J}_b=\vnabla\times\vec{M}$, and the second like the potential of a surface current $\vec{K}_b=\vec{M}\times\hat{n}$ on the surface of the object.
+    \[\vecA(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vnabla'\times\vec{M}}{\scr}\,d^3r' + \frac{\mu_0}{4\pi}\oiint\frac{\vec{M}\times d\vec{a}'}{\scr}.\]
+    The first term looks like \eqref{eq:magnet-potential} with $\vecJ_b=\vnabla\times\vec{M}$, and the second like the potential of a surface current $\vec{K}_b=\vec{M}\times\hat{n}$ on the surface of the object.
 \end{proof}
 
-
+\subsection{The Auxiliary Field \texorpdfstring{$\vec{H}$}{H}}
+Just like bound and free charges in the previous section, we can split the current into bound and free parts,
+\begin{equation}
+    \vecJ=\vecJ_b+\vecJ_f.
+\end{equation}
+Rewriting \eqref{eq:diff-ampere} with \eqref{eq:J-bound},
+\[\frac{1}{\mu_0}(\vnabla\times\vecB)=\vecJ_f+\vecJ_b=\vecJ_f+\vnabla\times\vec{M} \implies \vnabla\times\left(\frac{1}{\mu_0}\vecB-\vec{M}\right)=\vecJ_f.\]
+\begin{definition}[Auxiliary field]
+    We define
+    \begin{equation}
+        \label{eq:H}
+        \vec{H} \equiv \frac{1}{\mu_0}\vecB-\vec{M},
+    \end{equation}
+    so that
+    \begin{equation}
+        \vnabla\times\vec{H} = \vecJ_f,\quad\oint\vec{H}\cdot d\vec{l}=I_{f,\text{enc}}.
+    \end{equation}
+\end{definition}
+\begin{remark}
+    These are versions of Amp\`ere's law that only involve free currents, which are the ones we control.
+\end{remark}
+\begin{remark}
+    Just as $\vec{D}$ does not satisfy $\vnabla\times\vec{D}=0$, $\vec{H}$ does not satisfy $\vnabla\cdot\vec{H}=0$, since $\vnabla\cdot\vec{H}=-\vnabla\cdot\vec{M}$. So $\vec{H}$ is not determined by the free current alone, and there is no Biot-Savart law for $\vec{H}$.
+\end{remark}
 
 
 
@@ -1773,7 +1794,7 @@ The origin of diamagnetism is really a quantum effect, but we can get the right 
 \begin{proof}
     Start from the energy of a continuous distribution $W = \frac{1}{2}\iiint\rho V\,d\tau$ and replace $\rho$ with Poisson's equation~\eqref{eq:poisson}:
     \[W = -\frac{\eps_0}{2}\iiint V\nabla^2 V\,d\tau.\]
-    Rewrite $V\nabla^2 V$ with the product rule $\vnabla\cdot(f\vec{A}) = \vnabla f\cdot\vec{A} + f\,\vnabla\cdot\vec{A}$, taking $f = V$ and $\vec{A} = \vnabla V$:
+    Rewrite $V\nabla^2 V$ with the product rule $\vnabla\cdot(f\vecA) = \vnabla f\cdot\vecA + f\,\vnabla\cdot\vecA$, taking $f = V$ and $\vecA = \vnabla V$:
     \[\vnabla\cdot(V\vnabla V) = |\vnabla V|^2 + V\nabla^2 V \quad\Longrightarrow\quad V\nabla^2 V = \vnabla\cdot(V\vnabla V) - |\vnabla V|^2.\]
     Substituting, the minus sign in front flips both terms:
     \[W = \frac{\eps_0}{2}\iiint|\vnabla V|^2\,d\tau - \frac{\eps_0}{2}\iiint\vnabla\cdot(V\vnabla V)\,d\tau.\]
