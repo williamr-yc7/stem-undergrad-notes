@@ -1226,6 +1226,81 @@ Analogous to Gauss's law in electrostatics, Amp\`ere's law is a detector for cur
     By Stokes' theorem, $\oint\vec{B}\cdot d\vec{l}=\iint(\vec{\nabla}\times\vec{B})\cdot d\vec{a}$, and $I_{\text{enc}}=\iint\vec{J}\cdot d\vec{a}$. Since \eqref{eq:ampere} holds for any surface, the integrands are equal.
 \end{proof}
 
+\subsubsection{$\vec{B}$-Field of a Solenoid}
+Consider an infinite solenoid with $n$ turns per unit length carrying a current $I$, and write $\vec{B} = B_s\hat{s}+B_\phi\hat{\phi}+B_z\hat{z}$. Using \eqref{eq:ampere}, we can show the following three things.
+\begin{proposition}[No radial component]
+    In a solenoid, $B_s =0$.
+\end{proposition}
+\begin{proof}
+    Suppose $B_s \neq 0$. With a bird's-eye view, we would see the current going counterclockwise and the magnetic field pointing outward. If we reverse the current, the magnetic field would point inward. But reversing the current is equivalent to looking at the coil from below rather than from above, and the $\vec{B}$-field cannot depend on whether someone is watching from below or above, so $B_s=0$.
+\end{proof}
+\begin{proposition}[No azimuthal component]
+    In a solenoid, $B_\phi =0$.
+\end{proposition}
+\begin{proof}
+    Take a circular Amp\`erian loop of radius $s$ coaxial with the solenoid. By \eqref{eq:ampere},
+    \[\oint\vec{B}\cdot d\vec{l}=B_\phi(2\pi s)=\mu_0I_{\text{enc}}=0,\]
+    since the current circulates around the axis and never passes through the loop. So $B_\phi=0$.
+\end{proof}
+\begin{proposition}[Field outside]
+    $\vec{B}=0$ outside the solenoid.
+\end{proposition}
+\begin{proof}
+    Only $B_z$ remains. Take a rectangular Amp\`erian loop entirely outside the solenoid, with sides of length $L$ parallel to the axis at distances $a$ and $b$. There is no enclosed current, so
+    \[\oint\vec{B}\cdot d\vec{l}=[B_z(a)-B_z(b)]L=0 \implies B_z(a)=B_z(b).\]
+    The field outside is therefore the same at all distances, and since it must go to zero far from the solenoid, $\vec{B}=0$ everywhere outside.
+\end{proof}
+\begin{proposition}[Field inside]
+    Inside the solenoid, $\vec{B} = \mu_0nI\hat{z}$.
+\end{proposition}
+\begin{proof}
+    Take a rectangular Amp\`erian loop with one side of length $L$ inside the solenoid and the other outside, where $\vec{B}=0$. The loop encloses $nL$ turns, so $I_{\text{enc}}=nIL$ and
+    \[\oint\vec{B}\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies B_zL = \mu_0nIL.\]
+\end{proof}
+
+\subsubsection{$\vec{B}$-Field of a Toroid}
+\begin{definition}[Toroid]
+    A coil of $N$ turns wound around a doughnut-shaped form (a torus).
+\end{definition}
+From the top view, the wires form two circles: on the outer circle, the current comes out of the page, and on the inner circle, it goes into the page. We take one Amp\`erian loop between the two circles and one outside both.
+\begin{proposition}[Field outside a toroid]
+    On the outer loop, $\vec{B}=0$.
+\end{proposition}
+\begin{proof}
+    Just as much current flows out of the page as into the page, so $I_{\text{enc}} = NI-NI = 0$.
+\end{proof}
+\begin{proposition}[Field inside a toroid]
+    On the inner loop,
+    \begin{equation}
+        \vec{B}=\frac{\mu_0NI}{2\pi s}\hat{\phi}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    The inner loop only encloses the current going into the page, so $I_{\text{enc}} = NI$, and by \eqref{eq:ampere}, $B(2\pi s)=\mu_0NI$.
+\end{proof}
+
+\subsubsection{$\vec{B}$-Field of an Infinite Current Sheet}
+Consider an infinite sheet with surface current density $K$ going into the page. By the right-hand rule, the field points to the right above the sheet and to the left below it.
+\begin{proposition}[Field of an infinite current sheet]
+    \begin{equation}
+        \vec{B}=\begin{cases}\frac{\mu_0K}{2}\hat{x}, & z>0\\ -\frac{\mu_0K}{2}\hat{x}, & z<0\end{cases}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Applying \eqref{eq:ampere} to a rectangular loop of length $L$ straddling the sheet,
+    \[\oint\vec{B}\cdot d\vec{l} = \mu_0I_{\text{enc}} \implies 2BL=\mu_0KL \implies B=\frac{\mu_0K}{2}.\]
+\end{proof}
+\begin{remark}
+    The field of an infinite current sheet doesn't vary with distance, just like the $\vec{E}$-field of an infinite sheet of charge.
+\end{remark}
+\begin{remark}
+    The magnetic field jumps by $\mu_0K$ across the sheet, since it switches direction when it crosses a sheet of current.
+\end{remark}
+
+
+
+
+
 \newpage
 \appendix
 \section{Extra Material}
