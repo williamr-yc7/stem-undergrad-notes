@@ -75,6 +75,8 @@
 \contentsline {subsubsection}{\numberline {6.5.3}Magnetic Vector Potential for Solenoids}{37}{subsubsection.6.5.3}%
 \contentsline {subsubsection}{\numberline {6.5.4}Boundary Conditions}{37}{subsubsection.6.5.4}%
 \contentsline {subsection}{\numberline {6.6}Multipole Expansion for Magnetostatics}{38}{subsection.6.6}%
+\contentsline {section}{\numberline {7}Magnetic Fields in Matter}{39}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Magnetic Materials}{39}{subsection.7.1}%
 \contentsline {section}{\numberline {A}Extra Material}{40}{appendix.A}%
 \contentsline {section}{\numberline {B}Proofs}{40}{appendix.B}%
 \contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{40}{subsection.B.1}%

@@ -1619,8 +1619,9 @@ The first term is the monopole term. The expansion only works for localized curr
 \begin{definition}[Magnetic dipole moment]
     \begin{equation}
         \label{eq:magnetic-dipole-moment}
-        \vec{m}=\frac{1}{2}\iiint\vec{r}'\times\vec{J}(\vec{r}')\,d^3r'
+        \vec{m}=\frac{1}{2}\iiint\vec{r}'\times\vec{J}(\vec{r}')\,d^3r'.
     \end{equation}
+    Its direction is given by the right-hand rule, with the index finger along $\vec{r}'$, the middle finger along $\vec{J}$, and the thumb along $\vec{m}$ (for a magnet, $\vec{m}$ points from its south pole to its north pole).
 \end{definition}
 \begin{proposition}[Dipole term]
     The second term of the expansion is the dipole term, which is generally nonzero. Simplifying it takes some work, but the result is
@@ -1640,6 +1641,16 @@ The first term is the monopole term. The expansion only works for localized curr
     For a thin wire, $\vec{J}\,d^3r' = I\,d\vec{l}'$, so \eqref{eq:magnetic-dipole-moment} becomes
     \[\vec{m}=\frac{I}{2}\oint_C\vec{r}'\times d\vec{l}'=I\iint d\vec{a}=I\vec{a}.\]
 \end{proof}
+\begin{remark}
+    Because magnetic monopoles don't exist and $\vec{B}$ is fundamentally caused by currents, the dominant term is the dipole term, with $A\propto\frac{1}{r^2}$ and $B\propto\frac{1}{r^3}$.
+\end{remark}
+\begin{remark}
+    Aside from the monopole/dipole difference, a lot of results carry over from electric dipoles: the torque is $\vec{N}=\vec{m}\times\vec{B}$, the potential energy is $U=-\vec{m}\cdot\vec{B}$, and the force is $\vec{F}=\vnabla(\vec{m}\cdot\vec{B})$.
+\end{remark}
+
+\section{Magnetic Fields in Matter}
+\subsection{Magnetic Materials}
+
 
 \newpage
 \appendix
