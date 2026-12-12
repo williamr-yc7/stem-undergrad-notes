@@ -26,7 +26,8 @@
 \newtheorem*{example}{Example}
 \newtheorem{remark}{Remark}
 \newtheorem{proposition}{Proposition}
-\newcommand{\eps}{\eps}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\scr}{\mathfrak{r}}
 \reversemarginpar
 \hypersetup{
     colorlinks=true,
@@ -1312,6 +1313,7 @@ Currents create swirly $\vec{B}$-fields with no divergence, so they can't produc
     \[\vec{\nabla}\cdot\left(\vec{J}\times\frac{\hat{\scr}}{\scr^2}\right)=\frac{\hat{\scr}}{\scr^2}\cdot(\vec{\nabla}\times\vec{J})-\vec{J}\cdot\left(\vec{\nabla}\times\frac{\hat{\scr}}{\scr^2}\right).\]
     The first term vanishes since $\vec{J}$ depends on $\vec{r}'$, not $\vec{r}$, and the second since $\vec{\nabla}\times\frac{\hat{\scr}}{\scr^2}=0$. So $\vec{\nabla}\cdot\vec{B}=0$.
 \end{proof}
+From the constraint $\vec{\nabla}\cdot\vec{B}=0$
 
 
 \newpage
