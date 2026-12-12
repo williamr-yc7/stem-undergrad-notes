@@ -1742,8 +1742,32 @@ Rewriting \eqref{eq:diff-ampere} with \eqref{eq:J-bound},
 \begin{remark}
     Just as $\vec{D}$ does not satisfy $\vnabla\times\vec{D}=0$, $\vec{H}$ does not satisfy $\vnabla\cdot\vec{H}=0$, since $\vnabla\cdot\vec{H}=-\vnabla\cdot\vec{M}$. So $\vec{H}$ is not determined by the free current alone, and there is no Biot-Savart law for $\vec{H}$.
 \end{remark}
+\begin{example}[Paramagnetic thick wire]
+    A long thick wire of radius $R$, made of a paramagnetic material, carries a uniform free current $I$. Using $\oint\vec{H}\cdot d\vec{l}=I_{f,\text{enc}}$, for $s\leq R$,
+    \[I_{f,\text{enc}}=\frac{I\pi s^2}{\pi R^2}\implies H(2\pi s)=\frac{Is^2}{R^2}\implies\vec{H}=\frac{Is}{2\pi R^2}\hat{\phi},\]
+    and for $s\geq R$,
+    \[I_{f,\text{enc}} = I \implies \vec{H}=\frac{I}{2\pi s}\hat{\phi}.\]
+    Outside the wire, $\vec{M}=0$, so by \eqref{eq:H}, $\vecB=\mu_0\vec{H}=\frac{\mu_0I}{2\pi s}\hat{\phi}$, the same as for an unmagnetized wire. Inside, we cannot find $\vecB$ quantitatively without knowing $\vec{M}$, but since $\vecB=\mu_0(\vec{H}+\vec{M})$ and $\vec{M}$ points along $\vecB$ in a paramagnet, the field inside is strengthened.
+\end{example}
 
-
+\subsection{Linear Media}
+Once we find $\vec{H}$, we cannot get $\vecB$ from it directly since $\vec{M}\neq0$, but for many materials, $\vec{M}$ is simply proportional to $\vec{H}$.
+\begin{definition}[Linear media]
+    A material whose magnetization is proportional to $\vec{H}$,
+    \begin{equation}
+        \label{eq:linear-media}
+        \vec{M}=\chi_m\vec{H},
+    \end{equation}
+    where $\chi_m$ is the magnetic susceptibility.
+\end{definition}
+Then, from \eqref{eq:H} and \eqref{eq:linear-media}, $\vecB=\mu_0(1+\chi_m)\vec{H}=\mu\vec{H}$, where $\mu\equiv\mu_0(1+\chi_m)$ is the permeability of the material. This lets us find $\vecB$ once we know $\vec{H}$ and $\mu$.
+\begin{remark}
+    Unlike the electric susceptibility $\chi_e$, which is always positive, the magnetic susceptibility can be
+    \begin{itemize}
+        \item $\chi_m>0$ for paramagnetic materials,
+        \item $\chi_m<0$ for diamagnetic materials.
+    \end{itemize}
+\end{remark}
 
 
 
