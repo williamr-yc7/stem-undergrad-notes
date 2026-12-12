@@ -71,9 +71,10 @@
 \contentsline {subsubsection}{\numberline {6.4.3}$\vec {B}$-Field of an Infinite Current Sheet}{34}{subsubsection.6.4.3}%
 \contentsline {subsection}{\numberline {6.5}Magnetic Vector Potential}{34}{subsection.6.5}%
 \contentsline {subsubsection}{\numberline {6.5.1}Gauge Freedom}{35}{subsubsection.6.5.1}%
-\contentsline {section}{\numberline {A}Extra Material}{36}{appendix.A}%
-\contentsline {section}{\numberline {B}Proofs}{36}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{36}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{37}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{38}{subsection.B.3}%
-\contentsline {section}{\numberline {C}Useful Links}{38}{appendix.C}%
+\contentsline {subsubsection}{\numberline {6.5.2}Vector Potential for Wires}{35}{subsubsection.6.5.2}%
+\contentsline {section}{\numberline {A}Extra Material}{37}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{37}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{37}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{38}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{39}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{39}{appendix.C}%

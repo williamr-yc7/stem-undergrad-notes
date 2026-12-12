@@ -1482,6 +1482,7 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
 \begin{proposition}[Poisson's equation for $\vec{A}$]
     In the Coulomb gauge,
     \begin{equation}
+        \label{eq:poisson-magnetostatic}
         \nabla^2\vec{A}=-\mu_0\vec{J}.
     \end{equation}
 \end{proposition}
@@ -1489,6 +1490,38 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
     Using \eqref{eq:vector-potential} in \eqref{eq:diff-ampere},
     \[\vnabla\times\vec{B}=\vnabla\times(\vnabla\times\vec{A})=\vnabla(\vnabla\cdot\vec{A})-\nabla^2\vec{A}=\mu_0\vec{J},\]
     and $\vnabla\cdot\vec{A}=0$ kills the first term.
+\end{proof}
+\begin{proposition}[Solution for $\vec{A}$]
+    The solution to \eqref{eq:poisson-magnetostatic} is
+    \begin{equation}
+        \label{eq:magnet-potential}
+        \vec{A}(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vec{J}(\vec{r}')}{\scr}\,d^3r'.
+    \end{equation}
+\end{proposition}
+
+\subsubsection{Vector Potential for Wires}
+\begin{proposition}[Finite wire]
+    For a wire carrying a current $I$ along the $z$-axis from $-L$ to $+L$, at a distance $s$ from its midpoint,
+    \begin{equation}
+        \label{eq:m-potential-finite-wire}
+        \vec{A} = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{1+(s/L)^2}+1}{\sqrt{1+(s/L)^2}-1}\right]\hat{z}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    For a line current, $\vec{J}\,d^3r'\to I\,d\vec{l}'$, so from \eqref{eq:magnet-potential} with $d\vec{l}'=dz'\hat{z}$ and $\scr=\sqrt{s^2+z'^2}$,
+    \[\vec{A} = \frac{\mu_0I}{4\pi}\int_{-L}^{L}\frac{dz'}{\sqrt{s^2+z'^2}}\,\hat{z} = \frac{\mu_0I}{4\pi}\ln\left[\frac{\sqrt{L^2+s^2}+L}{\sqrt{L^2+s^2}-L}\right]\hat{z},\]
+    and dividing the top and bottom by $L$ gives the result.
+\end{proof}
+\begin{proposition}[Infinite wire]
+    For an infinite wire, up to an additive constant,
+    \begin{equation}
+        \vec{A} = -\frac{\mu_0I}{2\pi}\ln(s)\,\hat{z}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Expanding \eqref{eq:m-potential-finite-wire} for $L\gg s$, $\sqrt{1+(s/L)^2}\approx1+\frac{s^2}{2L^2}$, so the bracket is $\approx\frac{4L^2}{s^2}$ and
+    \[\vec{A}\approx\frac{\mu_0I}{4\pi}\left[\ln(4L^2)-2\ln s\right]\hat{z}.\]
+    The first term blows up as $L\to\infty$, but it is a constant, so it has zero curl and can be dropped by gauge freedom.
 \end{proof}
 
 \newpage
