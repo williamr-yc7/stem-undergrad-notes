@@ -1425,6 +1425,7 @@ From the top view, the wires form two circles: on the outer circle, the current 
 Consider an infinite sheet with surface current density $K$ going into the page. By the right-hand rule, the field points to the right above the sheet and to the left below it.
 \begin{proposition}[Field of an infinite current sheet]
     \begin{equation}
+        \label{eq:b-field-infinite-I-sheet}
         \vec{B}=\begin{cases}\frac{\mu_0K}{2}\hat{x}, & z>0\\ -\frac{\mu_0K}{2}\hat{x}, & z<0\end{cases}
     \end{equation}
 \end{proposition}
@@ -1468,6 +1469,9 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
         \oint\vec{A}\cdot d\vec{l} = \iint(\vnabla\times\vec{A})\cdot d\vec{a} = \iint\vec{B}\cdot d\vec{a} \equiv \Phi_B.
     \end{equation}
 \end{proposition}
+\begin{proof}
+    $\vec{A}$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vec{B}=\mu_0nI\hat{z}$ inside and $0$ outside. By \eqref{eq:flux-A}, for $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
+\end{proof}
 
 \subsubsection{Gauge Freedom}
 \begin{proposition}[Gauge freedom]
@@ -1557,6 +1561,42 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
     \[\oint\vec{A}\cdot d\vec{l}=\iint(\vnabla\times\vec{A})\cdot d\vec{a}=\iint\vec{B}\cdot d\vec{a}.\]
     $\vec{A}$ points along $\hat{\phi}$, like the current. Take a circular loop of radius $s$ coaxial with the solenoid, where $\vec{B}=\mu_0nI\hat{z}$ inside and $0$ outside. For $s\leq R$, $A(2\pi s)=\mu_0nI\pi s^2$, and for $s\geq R$, only the inside contributes, so $A(2\pi s)=\mu_0nI\pi R^2$.
 \end{proof}
+
+\subsubsection{Boundary Conditions}
+In most regions of space, both $\vec{B}$ and $\vec{A}$ are continuous. However, just as $\vec{E}$ jumps across a sheet of charge, $\vec{B}$ jumps across a sheet of current, as seen from the sign flip in \eqref{eq:b-field-infinite-I-sheet}.
+\begin{proposition}[Normal component]
+    \[B^{\perp}_{\text{above}}=B^{\perp}_{\text{below}}\]
+\end{proposition}
+\begin{proof}
+    Take a thin pillbox straddling the sheet. By \eqref{eq:div-B} and the divergence theorem,
+    \[0=\iiint\vnabla\cdot\vec{B}\,d^3r = \oiint\vec{B}\cdot d\vec{a} = \left(B^{\perp}_{\text{above}}-B^{\perp}_{\text{below}}\right)A.\]
+\end{proof}
+\begin{proposition}[Tangential component]
+    \[B^{\parallel}_{\text{above}}-B^{\parallel}_{\text{below}}=\mu_0K\]
+\end{proposition}
+\begin{proof}
+    Take a thin rectangular loop of length $l$ straddling the sheet, perpendicular to the current. By \eqref{eq:ampere},
+    \[\oint\vec{B}\cdot d\vec{l} = \left(B^\parallel_{\text{above}}-B^\parallel_{\text{below}}\right)l = \mu_0I_{\text{enc}}=\mu_0Kl.\]
+\end{proof}
+\begin{theorem}[Boundary condition on $\vec{B}$]
+    With $\hat{n}$ the unit normal pointing from below to above, the two results combine into
+    \begin{equation}
+        \vec{B}_{\text{above}}-\vec{B}_{\text{below}}=\mu_0\left(\vec{K}\times\hat{n}\right).
+    \end{equation}
+\end{theorem}
+\begin{proposition}[Boundary conditions on $\vec{A}$]
+    The vector potential is continuous even across a current sheet,
+    \[\vec{A}_{\text{above}}=\vec{A}_{\text{below}},\]
+    but since $\vec{B}=\vnabla\times\vec{A}$ is discontinuous, the normal derivative of $\vec{A}$ is not:
+    \begin{equation}
+        \frac{\partial\vec{A}_{\text{above}}}{\partial n}-\frac{\partial\vec{A}_{\text{below}}}{\partial n}=-\mu_0\vec{K}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    In the Coulomb gauge, $\vnabla\cdot\vec{A}=0$, so the same pillbox argument gives $A^{\perp}$ continuous. By \eqref{eq:flux-A}, a thin loop straddling the sheet encloses no flux, so $A^{\parallel}$ is continuous too.
+\end{proof}
+
+\subsection{Multipole Expansion for Magnetostatics}
 
 
 \newpage

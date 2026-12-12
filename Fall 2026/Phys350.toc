@@ -73,9 +73,11 @@
 \contentsline {subsubsection}{\numberline {6.5.1}Gauge Freedom}{35}{subsubsection.6.5.1}%
 \contentsline {subsubsection}{\numberline {6.5.2}Vector Potential for Wires}{36}{subsubsection.6.5.2}%
 \contentsline {subsubsection}{\numberline {6.5.3}Magnetic Vector Potential for Solenoids}{37}{subsubsection.6.5.3}%
-\contentsline {section}{\numberline {A}Extra Material}{38}{appendix.A}%
-\contentsline {section}{\numberline {B}Proofs}{38}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{38}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{39}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{40}{subsection.B.3}%
-\contentsline {section}{\numberline {C}Useful Links}{40}{appendix.C}%
+\contentsline {subsubsection}{\numberline {6.5.4}Boundary Conditions}{37}{subsubsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.6}Multipole Expansion for Magnetostatics}{38}{subsection.6.6}%
+\contentsline {section}{\numberline {A}Extra Material}{39}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{39}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{39}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{40}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{41}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{41}{appendix.C}%
