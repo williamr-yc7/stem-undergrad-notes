@@ -1203,14 +1203,29 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
     An infinite solenoid has a perfectly uniform field inside and zero field outside.
 \end{remark}
 
-\subsection{Ampere's Law}
-\begin{law}
-    Analogous to Gauss' Law for electrostatics, in magnetostatic we have Ampere's law which is like a detector for currents, by looking for places where there is a net ``circulation'' of magnetic field around some loop that bounds an area, because currents are the sources of the magnetic field. And the law states
+\subsection{Amp\`ere's Law}
+Analogous to Gauss's law in electrostatics, Amp\`ere's law is a detector for currents: since currents are the sources of the magnetic field, it looks for a net ``circulation'' of $\vec{B}$ around a loop that bounds an area.
+\begin{law}[Amp\`ere's law]
+    For any closed loop,
     \begin{equation}
         \label{eq:ampere}
-        \oint\vec{B}\cdot d\vec{l}=\mu_0I_{enc}.
+        \oint\vec{B}\cdot d\vec{l}=\mu_0I_{\text{enc}},
     \end{equation}
+    where $I_{\text{enc}}$ is the current passing through the area bounded by the loop.
 \end{law}
+\begin{remark}
+    If the loop is traversed in the opposite direction, both sides of \eqref{eq:ampere} pick up a minus sign. $I_{\text{enc}}$ is positive if it pokes through the loop in the right-hand sense (fingers curling along the direction of $d\vec{l}$, thumb along the current), and negative otherwise.
+\end{remark}
+\begin{proposition}[Differential form of Amp\`ere's law]
+    \begin{equation}
+        \label{eq:diff-ampere}
+        \vec{\nabla}\times\vec{B}=\mu_0\vec{J}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    By Stokes' theorem, $\oint\vec{B}\cdot d\vec{l}=\iint(\vec{\nabla}\times\vec{B})\cdot d\vec{a}$, and $I_{\text{enc}}=\iint\vec{J}\cdot d\vec{a}$. Since \eqref{eq:ampere} holds for any surface, the integrands are equal.
+\end{proof}
+
 \newpage
 \appendix
 \section{Extra Material}
