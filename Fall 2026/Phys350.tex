@@ -1297,8 +1297,21 @@ Consider an infinite sheet with surface current density $K$ going into the page.
     The magnetic field jumps by $\mu_0K$ across the sheet, since it switches direction when it crosses a sheet of current.
 \end{remark}
 
-
-
+\subsection{Magnetic Vector Potential}
+Currents create swirly $\vec{B}$-fields with no divergence, so they can't produce a monopole.
+\begin{proposition}[No magnetic monopoles]
+    \begin{equation}
+        \label{eq:div-B}
+        \vec{\nabla}\cdot\vec{B}=0
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Generalizing \eqref{eq:biot-savart} to volume currents ($I\,d\vec{l}'\to\vec{J}\,d^3r'$),
+    \[\vec{B}(\vec{r})=\frac{\mu_0}{4\pi}\iiint\frac{\vec{J}(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r'.\]
+    Taking the divergence with the product rule,
+    \[\vec{\nabla}\cdot\left(\vec{J}\times\frac{\hat{\scr}}{\scr^2}\right)=\frac{\hat{\scr}}{\scr^2}\cdot(\vec{\nabla}\times\vec{J})-\vec{J}\cdot\left(\vec{\nabla}\times\frac{\hat{\scr}}{\scr^2}\right).\]
+    The first term vanishes since $\vec{J}$ depends on $\vec{r}'$, not $\vec{r}$, and the second since $\vec{\nabla}\times\frac{\hat{\scr}}{\scr^2}=0$. So $\vec{\nabla}\cdot\vec{B}=0$.
+\end{proof}
 
 
 \newpage
