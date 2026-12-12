@@ -77,9 +77,10 @@
 \contentsline {subsection}{\numberline {6.6}Multipole Expansion for Magnetostatics}{38}{subsection.6.6}%
 \contentsline {section}{\numberline {7}Magnetic Fields in Matter}{39}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Magnetization}{39}{subsection.7.1}%
-\contentsline {section}{\numberline {A}Extra Material}{41}{appendix.A}%
-\contentsline {section}{\numberline {B}Proofs}{41}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{41}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{42}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{43}{subsection.B.3}%
-\contentsline {section}{\numberline {C}Useful Links}{43}{appendix.C}%
+\contentsline {subsection}{\numberline {7.2}Magnetization of Materials}{41}{subsection.7.2}%
+\contentsline {section}{\numberline {A}Extra Material}{42}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{42}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{42}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{43}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{44}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{44}{appendix.C}%

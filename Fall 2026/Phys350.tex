@@ -1683,6 +1683,57 @@ The origin of diamagnetism is really a quantum effect, but we can get the right 
     Materials that can maintain a macroscopic magnetic dipole moment $\vec{m}$ even without an external $\vec{B}$-field, although an external field is sometimes used to give the magnet its initial $\vec{m}$.
 \end{definition}
 
+\begin{definition}[Magnetization]
+    For a material with many induced dipoles, the magnetization is the magnetic dipole moment per unit volume,
+    \begin{equation}
+        \vec{M}=\frac{1}{V}\sum_i\vec{m}_i,
+    \end{equation}
+    with units $[\vec{M}]=\mathrm{A/m}$.
+\end{definition}
+
+\subsection{Bound Currents}
+\begin{proposition}[Vector potential of a magnetized object]
+    \begin{equation}
+        \label{eq:A-magnetization}
+        \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\vec{M}(\vec{r}')\times\vnabla'\left(\frac{1}{\scr}\right)d^3r'.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Each volume element $d^3r'$ carries a dipole moment $\vec{M}\,d^3r'$, so by \eqref{eq:A-dipole},
+    \[\vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vec{M}(\vec{r}')\times\hat{\scr}}{\scr^2}\,d^3r',\]
+    and $\vnabla'\left(\frac{1}{\scr}\right)=\frac{\hat{\scr}}{\scr^2}$ gives the result.
+\end{proof}
+\begin{proposition}[Bound currents]
+    A magnetized object produces the same potential as a bound volume current and a bound surface current,
+    \begin{equation}
+        \label{eq:J-bound}
+        \vec{J}_b=\vnabla\times\vec{M},
+    \end{equation}
+    \begin{equation}
+        \label{eq:K-bound}
+        \vec{K}_b = \vec{M}\times\hat{n}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Integrating \eqref{eq:A-magnetization} by parts, using $\vec{M}\times\vnabla'\left(\frac{1}{\scr}\right)=\frac{1}{\scr}\vnabla'\times\vec{M}-\vnabla'\times\left(\frac{\vec{M}}{\scr}\right)$,
+    \[\vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\iiint\frac{\vnabla'\times\vec{M}}{\scr}\,d^3r' + \frac{\mu_0}{4\pi}\oiint\frac{\vec{M}\times d\vec{a}'}{\scr}.\]
+    The first term looks like \eqref{eq:magnet-potential} with $\vec{J}_b=\vnabla\times\vec{M}$, and the second like the potential of a surface current $\vec{K}_b=\vec{M}\times\hat{n}$ on the surface of the object.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \newpage
 \appendix
 \section{Extra Material}
@@ -1693,7 +1744,6 @@ The origin of diamagnetism is really a quantum effect, but we can get the right 
 
 
 \section{Proofs}
-
 \subsection{Second Derivatives Identities Proofs}
 \label{proof:sdip}
 \begin{proof}
