@@ -1157,6 +1157,7 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
     where $\vec{\scr}=\vec{r}-\vec{r}'$ is the separation vector from the source point $\vec{r}'$ to the field point $\vec{r}$.
 \end{law}
 \begin{proposition}[Magnetic field of a loop]
+    \label{prop:magnetic-field-loop}
     The magnetic field at a height $z$ on the axis of a loop of radius $R$ carrying a current $I$ is
     \begin{equation}
         \label{eq:loop-field}
@@ -1174,12 +1175,42 @@ Measuring the resulting voltage across the slab lets us find $B$, which is how a
     \[\vec{B}=\frac{\mu_0IR}{4\pi(R^2+z^2)^{3/2}}\int_0^{2\pi}(z\cos\phi'\hat{x}+z\sin\phi'\hat{y}+R\hat{z})\,d\phi'.\]
     Since $\int_0^{2\pi}\cos\phi'\,d\phi'=\int_0^{2\pi}\sin\phi'\,d\phi'=0$, we get $B_x=B_y=0$, and the $\hat{z}$ term gives the result.
 \end{proof}
+\begin{proposition}[Magnetic field of an infinite wire]
+    The magnetic field at a distance $s$ from an infinite straight wire carrying a current $I$ is
+    \begin{equation}
+        \label{eq:wire-field}
+        \vec{B} = \frac{\mu_0I}{2\pi s}\hat{\phi}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    In cylindrical coordinates, with the wire along the $z$-axis, $d\vec{l}'=dz'\hat{z}$ and $\vec{\scr}=s\hat{s}-z'\hat{z}$, so $d\vec{l}'\times\vec{\scr}=s\,dz'\hat{\phi}$. By \eqref{eq:biot-savart},
+    \[\vec{B}=\frac{\mu_0I}{4\pi}\int_{-\infty}^{\infty}\frac{s\,dz'}{(s^2+z'^2)^{3/2}}\hat{\phi}=\frac{\mu_0I}{4\pi}\frac{2}{s}\hat{\phi}=\frac{\mu_0I}{2\pi s}\hat{\phi}.\]
+\end{proof}
 
 \subsubsection{Helmholtz Coil}
 \begin{definition}[Helmholtz coil]
     Two identical coaxial loops of radius $R$, carrying the same current in the same direction and separated by a distance $R$, which produce a nearly uniform field near the midpoint between them.
 \end{definition}
+\begin{remark}
+    Depending on the separation $d$ between the loops, $B(z)$ has a local maximum at $z=0$ for small $d$ and a local minimum at $z=0$ for large $d$. This suggests there exists a $d$ where $\frac{d^2B}{dz^2}\big|_{z=0}=0$. Since $B(z)$ is even, its odd derivatives vanish at $z=0$, so Taylor expanding $B(z)$, the field only deviates from flat at fourth order. This happens at $d=R$, where the separation equals the radius of the loops.
+\end{remark}
 
+\subsubsection{Solenoids}
+\begin{definition}[Solenoid]
+    Many loops tightly packed together along a common axis.
+\end{definition}
+\begin{remark}
+    An infinite solenoid has a perfectly uniform field inside and zero field outside.
+\end{remark}
+
+\subsection{Ampere's Law}
+\begin{law}
+    Analogous to Gauss' Law for electrostatics, in magnetostatic we have Ampere's law which is like a detector for currents, by looking for places where there is a net ``circulation'' of magnetic field around some loop that bounds an area, because currents are the sources of the magnetic field. And the law states
+    \begin{equation}
+        \label{eq:ampere}
+        \oint\vec{B}\cdot d\vec{l}=\mu_0I_{enc}.
+    \end{equation}
+\end{law}
 \newpage
 \appendix
 \section{Extra Material}
