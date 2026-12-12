@@ -1017,6 +1017,145 @@ There are several ways to find $\vec{E}$. Coulomb's law, Equation~\eqref{eq:E-co
 
 
 %organize below
+\section{Electric Fields in Matter}
+\subsection{Dielectrics}
+In a perfect conductor, charges can move with complete freedom in response to external $\vec{E}$-fields, while in a perfect insulator, charges are glued perfectly in place.
+\begin{definition}[Dielectrics]
+    ``Real-life'' insulators where charges can move a little, but not too much.
+\end{definition}
+
+\subsubsection{Dipoles}
+When you apply an external electric field to a dipole, you get a dipole moment $\vec{p}=q\vec{d}$, where $\vec{d}$ is the distance between the charges $-q$ and $q$.
+\begin{proposition}[Torque on a dipole]
+    The torque felt by the dipole due to the external field is $\vec{N} = \vec{p}\times\vec{E}$.
+\end{proposition}
+This torque always acts to swing $\vec{p}$ into alignment with $\vec{E}$.
+\begin{proposition}[Energy of a dipole]
+    The energy of the dipole is $U = -\vec{p}\cdot\vec{E}$.
+\end{proposition}
+\begin{proof}
+    The energy is $U = -qV(\vec{r}_-)+qV(\vec{r}_+)$. Using the Taylor series of the potential, $V(\vec{r}_\pm)\approx V(\vec{r})+\frac{\vec{d}}{2}\cdot\vec{\nabla}V$, so $U = -\vec{p}\cdot\vec{E}$.
+\end{proof}
+\begin{proposition}[Force on a dipole]
+    In a uniform field, the forces on the dipole cancel out, but if the field varies, $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+\end{proposition}
+\begin{proof}
+    $\vec{F} = q(\vec{E}_+-\vec{E}_-)\approx q\,\Delta\vec{E}$, where $\Delta\vec{E}=(\vec{d}\cdot\vec{\nabla})\vec{E}$, so $\vec{F}=(\vec{p}\cdot\vec{\nabla})\vec{E}$.
+\end{proof}
+
+\subsection{Polarization}
+A material has multiple atoms, thus multiple dipoles, so we describe its polarization with the average dipole moment per unit volume.
+\begin{definition}[Polarization]
+    \begin{equation}
+        \vec{P}=\frac{1}{V}\sum_i\vec{p}_i,
+    \end{equation}
+    with units $[\vec{P}] = \mathrm{C/m^2}$.
+\end{definition}
+
+\subsubsection{Bound Charges}
+The potential of a polarized material is exactly that of a surface charge plus a volume charge.
+\begin{proposition}[Bound charge densities]
+    \begin{equation}
+        \sigma_b\equiv\vec{P}\cdot\hat{n}
+    \end{equation}
+    \begin{equation}
+        \label{eq:rho-bound}
+        \rho_b=-\vec{\nabla}\cdot\vec{P}
+    \end{equation}
+\end{proposition}
+Physically, $\sigma_b$ is the uncancelled layer at the ends of the dipole chains, and $\rho_b$ is the leftover where the dipole chains don't match up.
+
+\subsection{Electric Displacement}
+Inside a dielectric, we have $\rho = \rho_b + \rho_f$, where $\rho_f$ is the volume charge density of free charges, since in general, in addition to the bound charges, there are also free charges roaming around in the dielectric. Using Gauss's law \eqref{eq:gauss} and \eqref{eq:rho-bound},
+\[\eps_0\vec{\nabla}\cdot\vec{E} = \rho_b+\rho_f = -\vec{\nabla}\cdot\vec{P} + \rho_f \implies \vec{\nabla}\cdot(\eps_0\vec{E}+\vec{P}) = \rho_f.\]
+\begin{definition}[Electric displacement]
+    We define the electric displacement as
+    \begin{equation}
+        \label{eq:displacement}
+        \vec{D}\equiv \eps_0\vec{E}+\vec{P},
+    \end{equation}
+    so that
+    \begin{equation}
+        \vec{\nabla}\cdot\vec{D} = \rho_f,\quad \oiint\vec{D}\cdot d\vec{a} = Q_{f,\text{enc}}.
+    \end{equation}
+\end{definition}
+\begin{proposition}[Boundary conditions]
+    \begin{equation}
+        D^{\perp}_{\text{above}}-D^{\perp}_{\text{below}} = \sigma_f
+    \end{equation}
+    \begin{equation}
+        \vec{D}^{\parallel}_{\text{above}}-\vec{D}^{\parallel}_{\text{below}} = \vec{P}^{\parallel}_{\text{above}}-\vec{P}^{\parallel}_{\text{below}}
+    \end{equation}
+\end{proposition}
+
+\subsection{Linear Dielectrics}
+Once we find $\vec{D}$, we cannot get $\vec{E}$ from it directly since $\vec{P}\neq0$, but for many materials, $\vec{P}$ is simply proportional to $\vec{E}$.
+\begin{definition}[Linear dielectrics]
+    A material whose polarization is proportional to the field,
+    \begin{equation}
+        \label{eq:linear-dielectric}
+        \vec{P} = \eps_0\chi_e\vec{E},
+    \end{equation}
+    where $\chi_e$ is the electric susceptibility.
+\end{definition}
+Then, from \eqref{eq:displacement} and \eqref{eq:linear-dielectric}, $\vec{D} = \eps\vec{E}$, where $\eps\equiv\eps_0(1+\chi_e)$ is the permittivity of the material.
+\begin{definition}[Relative permittivity]
+    The relative permittivity, or dielectric constant, is
+    \begin{equation}
+        \eps_r\equiv\frac{\eps}{\eps_0}=1+\chi_e.
+    \end{equation}
+\end{definition}
+\begin{remark}
+    Since $\chi_e$ can differ between regions of space, even a uniform field can cause a jump in $\vec{P}$, so $\vec{\nabla}\times\vec{P}\neq0$ and thus $\vec{\nabla}\times\vec{D}\neq0$: $\vec{D}$ is not determined by the free charge alone.
+\end{remark}
+
+\subsection{Capacitors}
+\subsubsection{Capacitance \& Energy}
+\begin{definition}[Capacitance]
+    Capacitance is the constant of proportionality between charge and voltage,
+    \begin{equation}
+        C\equiv \frac{Q}{V},
+    \end{equation}
+    measured in farads (F).
+\end{definition}
+\begin{proposition}[Parallel plate capacitor]
+    \begin{equation}
+        \label{eq:parallel-plate}
+        C=\frac{\eps_0 A}{d}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Using Gauss's law, $E=\frac{Q}{A\eps_0}$. Computing the potential difference, or ``voltage'',
+    \[V=-\int_{\text{bottom}}^{\text{top}}\vec{E}\cdot d\vec{l}=\frac{Qd}{A\eps_0},\]
+    so $C = \frac{Q}{V} = \frac{\eps_0 A}{d}$.
+\end{proof}
+Capacitors are energy storage devices: once charged, a capacitor can be connected to another component and discharge through it.
+\begin{proposition}[Energy stored]
+    The energy stored in a capacitor is
+    \begin{equation}
+        \label{eq:capacitor-energy}
+        U = \frac{Q^2}{2C}.
+    \end{equation}
+\end{proposition}
+
+\subsubsection{Force on a Dielectric Slab}
+Consider finite plates with a dielectric slab partially inserted between them. The dielectric feels a force due to the fringing electric fields.
+\begin{proposition}[Force on a dielectric slab]
+    \begin{equation}
+        F = -\frac{\eps_0\chi_ew}{2d}V^2
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Using \eqref{eq:capacitor-energy}, the force is
+    \[F = -\frac{dU}{dx} = \frac{V^2}{2}\frac{dC}{dx}.\]
+    If the dielectric doesn't fully fill the space between the plates, using \eqref{eq:parallel-plate} for each part, the capacitance is
+    \[C=\frac{\eps_0wx}{d}+\frac{\eps w(l-x)}{d},\]
+    where the first term is the vacuum part and the second is the dielectric part, filling a stretch of length $l-x$. Therefore $\frac{dC}{dx} = -\frac{\eps_0\chi_ew}{d}$, which gives the result.
+\end{proof}
+\begin{remark}
+    Since $F<0$, the force acts to decrease $x$, so the slab is pulled into the capacitor.
+\end{remark}
+
 \subsection{Electric Currents}
 An electric current is a net flow of charge due to the motion of charged particles.
 
