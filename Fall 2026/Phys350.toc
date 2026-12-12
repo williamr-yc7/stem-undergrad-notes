@@ -1,0 +1,90 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {2}Vector Analysis}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Vector Algebra}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Differential Calculus}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Integral Calculus}{2}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}The Fundamental Theorems}{3}{subsubsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.4}Spherical Coordinates}{4}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Index Notation}{5}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Second Derivatives Identities}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}The Dirac Delta Function}{6}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}The Theory of Vector Fields}{7}{subsection.2.8}%
+\contentsline {section}{\numberline {3}Electrostatics}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Electric Field}{8}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Continuous Charge Distributions}{9}{subsubsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.2}Divergence and Curl of Electrostatic Fields}{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Gauss's Law}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Applications of Gauss's Law}{10}{subsubsection.3.2.2}%
+\contentsline {paragraph}{Spherical Symmetry.}{10}{section*.2}%
+\contentsline {paragraph}{Cylindrical Symmetry.}{11}{section*.3}%
+\contentsline {paragraph}{Planar Symmetry.}{11}{section*.4}%
+\contentsline {subsubsection}{\numberline {3.2.3}The Curl of $\vec {E}$}{12}{subsubsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.3}Electric Potential}{13}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Poisson's Equation and Laplace's Equation}{14}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}The Potential of a Localized Charge Distribution}{14}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Boundary Conditions}{15}{subsubsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.4}Work and Energy in Electrostatics}{16}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}The Energy of a Point Charge Distribution}{16}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}The Energy of a Continuous Charge Distribution}{16}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Comments on Electrostatic Energy}{16}{subsubsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.5}Conductors}{17}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Induced Charges}{18}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Surface Charge}{19}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Capacitors}{19}{subsubsection.3.5.3}%
+\contentsline {section}{\numberline {4}Potentials}{20}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Laplace's Equation}{20}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Laplace's Equation in 1-D, 2-D and 3-D}{20}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Uniqueness Theorem}{21}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Conductors and the Second Uniqueness Theorem}{21}{subsubsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.2}Method of Images}{22}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Induced Charge Surface}{22}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Force and Energy}{22}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Separation of Variables}{23}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Cartesian Coordinates}{23}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Spherical Coordinates}{23}{subsubsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.4}Multipole Expansion}{23}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Approximate Potentials at Large Distances}{23}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}The Monopole and Dipole Terms}{24}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Origin of Coordinates in Multipole Expansions}{24}{subsubsection.4.4.3}%
+\contentsline {section}{\numberline {5}Electric Fields in Matter}{24}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Dielectrics}{24}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Dipoles}{24}{subsubsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.2}Polarization}{25}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Bound Charges}{25}{subsubsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.3}Electric Displacement}{25}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Linear Dielectrics}{26}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Capacitors}{26}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Capacitance \& Energy}{26}{subsubsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.2}Force on a Dielectric Slab}{27}{subsubsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.6}Electric Currents}{27}{subsection.5.6}%
+\contentsline {subsubsection}{\numberline {5.6.1}Current \& Current Density}{27}{subsubsection.5.6.1}%
+\contentsline {subsubsection}{\numberline {5.6.2}Ohm's Law}{28}{subsubsection.5.6.2}%
+\contentsline {section}{\numberline {6}Magnetostatics}{29}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Lorentz Force Law}{29}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Hall Effect}{30}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Biot-Savart Law}{30}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Helmholtz Coil}{31}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Solenoids}{32}{subsubsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.4}Amp\`ere's Law}{32}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}$\vec {B}$-Field of a Solenoid}{32}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}$\vec {B}$-Field of a Toroid}{33}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}$\vec {B}$-Field of an Infinite Current Sheet}{34}{subsubsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.5}Magnetic Vector Potential}{34}{subsection.6.5}%
+\contentsline {subsubsection}{\numberline {6.5.1}Gauge Freedom}{35}{subsubsection.6.5.1}%
+\contentsline {subsubsection}{\numberline {6.5.2}Vector Potential for Wires}{36}{subsubsection.6.5.2}%
+\contentsline {subsubsection}{\numberline {6.5.3}Magnetic Vector Potential for Solenoids}{37}{subsubsection.6.5.3}%
+\contentsline {subsubsection}{\numberline {6.5.4}Boundary Conditions}{37}{subsubsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.6}Multipole Expansion for Magnetostatics}{38}{subsection.6.6}%
+\contentsline {section}{\numberline {7}Magnetic Fields in Matter}{39}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Magnetization}{39}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Bound Currents}{41}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}The Auxiliary Field $\vec {H}$}{41}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Linear Media}{42}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Boundary Conditions}{43}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Electrodyanmics}{43}{section.8}%
+\contentsline {section}{\numberline {A}Extra Material}{44}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{44}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{44}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{45}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{46}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{46}{appendix.C}%

@@ -1563,14 +1563,20 @@ From \eqref{eq:div-B} and Theorem~\ref{thm:solenoidal-fields}, any divergence-fr
 \subsubsection{Boundary Conditions}
 In most regions of space, both $\vecB$ and $\vecA$ are continuous. However, just as $\vec{E}$ jumps across a sheet of charge, $\vecB$ jumps across a sheet of current, as seen from the sign flip in \eqref{eq:b-field-infinite-I-sheet}.
 \begin{proposition}[Normal component]
-    \[B^{\perp}_{\text{above}}=B^{\perp}_{\text{below}}\]
+    \begin{equation}
+        \label{eq:normal-b-field}
+        B^{\perp}_{\text{above}}=B^{\perp}_{\text{below}}
+    \end{equation}
 \end{proposition}
 \begin{proof}
     Take a thin pillbox straddling the sheet. By \eqref{eq:div-B} and the divergence theorem,
     \[0=\iiint\vnabla\cdot\vecB\,d^3r = \oiint\vecB\cdot d\vec{a} = \left(B^{\perp}_{\text{above}}-B^{\perp}_{\text{below}}\right)A.\]
 \end{proof}
 \begin{proposition}[Tangential component]
-    \[B^{\parallel}_{\text{above}}-B^{\parallel}_{\text{below}}=\mu_0K\]
+    \begin{equation}
+        \label{eq:tangential-b-field}
+        B^{\parallel}_{\text{above}}-B^{\parallel}_{\text{below}}=\mu_0K
+    \end{equation}
 \end{proposition}
 \begin{proof}
     Take a thin rectangular loop of length $l$ straddling the sheet, perpendicular to the current. By \eqref{eq:ampere},
@@ -1785,6 +1791,30 @@ This lets us find $\vecB$ once we know $\vec{H}$ and $\mu$.
     \[\vecB=\begin{cases}\frac{\mu Is}{2\pi R^2}\hat{\phi}, & s\leq R\\ \frac{\mu_0I}{2\pi s}\hat{\phi}, & s\geq R,\end{cases}\]
     since outside the wire $\chi_m=0$ and $\mu=\mu_0$. Inside, $\mu=\mu_0(1+\chi_m)>\mu_0$ for a paramagnet, so the field is stronger than for an unmagnetized wire.
 \end{example}
+
+\subsection{Boundary Conditions}
+Since the free currents are the ones we control, and with linear media we get $\vecB$ from $\vec{H}$ directly, it is convenient to phrase the boundary conditions in terms of $\vec{H}$ instead.
+\begin{proposition}[Normal component of $\vec{H}$]
+    \begin{equation}
+        H^{\perp}_{\text{above}}-H^{\perp}_{\text{below}} = -\left(M^{\perp}_{\text{above}}-M^{\perp}_{\text{below}}\right)
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Taking the divergence of \eqref{eq:H} and using \eqref{eq:div-B},
+    \[\vnabla\cdot\vec{H}=\frac{1}{\mu_0}\vnabla\cdot\vecB-\vnabla\cdot\vec{M} = -\vnabla\cdot\vec{M}.\]
+    Integrating over a thin pillbox of cap area $A$ straddling the surface and using the divergence theorem,
+    \[\oiint\vec{H}\cdot d\vec{a}=-\oiint\vec{M}\cdot d\vec{a} \implies \left(H^{\perp}_{\text{above}}-H^{\perp}_{\text{below}}\right)A=-\left(M^{\perp}_{\text{above}}-M^{\perp}_{\text{below}}\right)A.\]
+\end{proof}
+\begin{proposition}[Tangential component of $\vec{H}$]
+    \begin{equation}
+        \vec{H}^{\parallel}_{\text{above}}-\vec{H}^{\parallel}_{\text{below}} = \vec{K}_f\times\hat{n}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Take a thin rectangular loop of length $l$ straddling the surface, perpendicular to the free surface current. By $\oint\vec{H}\cdot d\vec{l}=I_{f,\text{enc}}$,
+    \[\left(H^{\parallel}_{\text{above}}-H^{\parallel}_{\text{below}}\right)l = K_fl,\]
+    and the direction follows as for $\vecB$, with $\mu_0\vec{K}$ replaced by $\vec{K}_f$.
+\end{proof}
 
 
 \section{Electrodyanmics}
