@@ -1597,7 +1597,49 @@ In most regions of space, both $\vec{B}$ and $\vec{A}$ are continuous. However, 
 \end{proof}
 
 \subsection{Multipole Expansion for Magnetostatics}
-
+Starting from \eqref{eq:magnet-potential} and Taylor expanding the denominator far from the currents ($r\gg r'$),
+\[\frac{1}{\scr}=\frac{1}{|\vec{r}-\vec{r}'|} \approx \frac{1}{r}+\frac{\hat{r}\cdot\vec{r}'}{r^2}+\dots\]
+\begin{proposition}[Multipole expansion of $\vec{A}$]
+    \begin{equation}
+        \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\left[\frac{1}{r}\iiint\vec{J}(\vec{r}')\,d^3r'+\frac{1}{r^2}\iiint\vec{J}(\vec{r}')(\hat{r}\cdot\vec{r}')\,d^3r'+\dots\right]
+    \end{equation}
+\end{proposition}
+The first term is the monopole term. The expansion only works for localized currents that don't escape to infinity, and for steady currents, that means there is no net flow, which is exactly what the monopole term measures.
+\begin{proposition}[No magnetic monopole term]
+    For a localized steady current,
+    \[\iiint\vec{J}(\vec{r}')\,d^3r' = 0.\]
+\end{proposition}
+\begin{proof}
+    By the product rule, $\vnabla'\cdot(r_i'\vec{J})=J_i+r_i'\vnabla'\cdot\vec{J}$, so
+    \[J_i=\vnabla'\cdot(r_i'\vec{J})-r_i'\vnabla'\cdot\vec{J}.\]
+    For steady currents, $\vnabla'\cdot\vec{J}=0$, so by the divergence theorem,
+    \[\iiint J_i\,d^3r' = \oiint r_i'\vec{J}\cdot d\vec{a} = 0,\]
+    since the surface can be taken outside the currents, where $\vec{J}=0$.
+\end{proof}
+\begin{definition}[Magnetic dipole moment]
+    \begin{equation}
+        \label{eq:magnetic-dipole-moment}
+        \vec{m}=\frac{1}{2}\iiint\vec{r}'\times\vec{J}(\vec{r}')\,d^3r'
+    \end{equation}
+\end{definition}
+\begin{proposition}[Dipole term]
+    The second term of the expansion is the dipole term, which is generally nonzero. Simplifying it takes some work, but the result is
+    \begin{equation}
+        \label{eq:A-dipole}
+        \vec{A}_{\text{dip}}(\vec{r})=\frac{\mu_0}{4\pi}\frac{\vec{m}\times\hat{r}}{r^2}.
+    \end{equation}
+\end{proposition}
+\begin{proposition}[Dipole moment of a current loop]
+    For a loop of wire carrying a current $I$,
+    \begin{equation}
+        \vec{m}=I\vec{a},
+    \end{equation}
+    where $\vec{a}\equiv a\hat{n}$ is the vector area of the loop.
+\end{proposition}
+\begin{proof}
+    For a thin wire, $\vec{J}\,d^3r' = I\,d\vec{l}'$, so \eqref{eq:magnetic-dipole-moment} becomes
+    \[\vec{m}=\frac{I}{2}\oint_C\vec{r}'\times d\vec{l}'=I\iint d\vec{a}=I\vec{a}.\]
+\end{proof}
 
 \newpage
 \appendix
