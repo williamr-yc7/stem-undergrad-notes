@@ -77,7 +77,7 @@
 \contentsline {subsection}{\numberline {6.6}Multipole Expansion for Magnetostatics}{38}{subsection.6.6}%
 \contentsline {section}{\numberline {7}Magnetic Fields in Matter}{39}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Magnetization}{39}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Magnetization of Materials}{41}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.2}Bound Currents}{41}{subsection.7.2}%
 \contentsline {section}{\numberline {A}Extra Material}{42}{appendix.A}%
 \contentsline {section}{\numberline {B}Proofs}{42}{appendix.B}%
 \contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{42}{subsection.B.1}%
