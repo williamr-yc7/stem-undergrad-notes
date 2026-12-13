@@ -1,6 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1797118412.19088 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1797118417.09874 0
+["pdflatex"] 1797133641.14265 "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" "Phys350.pdf" "Phys350" 1797133655.83818 0
   "../Images/faraday-disk-generator.png" 1797116448 23875 88d07a3bff73ffcd41942fd0ee7412a1 ""
+  "../Images/flux-rule-emf.png" 1797128849 31530 0b1aa811c905927f093de64c05c1e756 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797095364 82666 6ae954049cbd801ff08c004e318ae5a8 ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk" 1767801684 11548 9ea6db1ff0b947846d8751dabcdcf90a ""
   "C:/Users/erenr/AppData/Local/MiKTeX/fonts/pk/ljfour/public/esint/dpi600/esint10.pk" 1790466735 10544 df5cbf0dc8496785d2050852a0278f76 ""
@@ -247,11 +248,11 @@
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty" 1793366916 1618 f5cceb71fcc065545e7fa0f2a5b82a4b ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/erenr/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Phys350.aux" 1797118416 18772 51aacfbb536f87dced62c1dd128f312b "pdflatex"
-  "Phys350.out" 1797118416 15617 5c571fe4882da6936fd52066fd9d0fbb "pdflatex"
-  "Phys350.tex" 1797118410 122186 0bfa93c2d3b857bedf736ae0d14ff6bb ""
-  "Phys350.toc" 1797118416 8541 3fc39dcb16e0a310db84d7c839dd0517 "pdflatex"
-  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1797118410 122186 0bfa93c2d3b857bedf736ae0d14ff6bb ""
+  "Phys350.aux" 1797133654 20537 3fc31d1b2f582cfc2086963b5c02962f "pdflatex"
+  "Phys350.out" 1797133654 16682 f14937af76db3d77ba80e28975ae9328 "pdflatex"
+  "Phys350.tex" 1797133637 140954 e9eda1162c6204fd9db568b1302584af ""
+  "Phys350.toc" 1797133654 9161 cd587bfe81a518454df0ae0dfd5aeb2a "pdflatex"
+  "c:/Users/erenr/Documents/McGill/Latex Notes/Fall 2026/Phys350.tex" 1797133637 140954 e9eda1162c6204fd9db568b1302584af ""
   (generated)
   "Phys350.aux"
   "Phys350.fls"

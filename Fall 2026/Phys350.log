@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.12)  12 DEC 2026 18:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.12)  12 DEC 2026 22:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -792,41 +792,62 @@ Overfull \hbox (1.17244pt too wide) in paragraph at lines 1689--1690
  []
 
 [40] [41] [42] [43] [44]
-<../Images/faraday-disk-generator.png, id=1101, 305.64188pt x 161.60374pt>
+<../Images/faraday-disk-generator.png, id=1136, 305.64188pt x 161.60374pt>
 File: ../Images/faraday-disk-generator.png Graphic file (type png)
 <use ../Images/faraday-disk-generator.png>
 Package pdftex.def Info: ../Images/faraday-disk-generator.png  used on input line 1893.
 (pdftex.def)             Requested size: 172.5pt x 91.20518pt.
- [45] [46
+ [45]
+<../Images/flux-rule-emf.png, id=1150, 375.4025pt x 185.69376pt>
+File: ../Images/flux-rule-emf.png Graphic file (type png)
+<use ../Images/flux-rule-emf.png>
+Package pdftex.def Info: ../Images/flux-rule-emf.png  used on input line 1915.
+(pdftex.def)             Requested size: 172.5pt x 85.32948pt.
+ [46
 pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1919     \end{equation}
-                          <../Images/faraday-disk-generator.png>] [47]
-Overfull \hbox (0.13968pt too wide) detected at line 1944
+l.1919 \begin{proposition}[Flux rule]
+                                      <../Images/faraday-disk-generator.png>] [47
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1958     \[
+             \Phi_B = Bb^2\cos\theta,\]
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1958     \[
+             \Phi_B = Bb^2\cos\theta,\] <../Images/flux-rule-emf.png>] [48] [49] [50] [51] [52] [53]
+Overfull \hbox (6.33112pt too wide) in paragraph at lines 2182--2183
+[][]\OT1/cmr/bx/n/10 Remark 78. []\OT1/cmr/m/it/10 Tak-ing the di-ver-gence of the Amp^^Rere-Maxwell law and us-ing Gauss's
+ []
+
+[54]
+Overfull \hbox (0.13968pt too wide) detected at line 2209
 \OML/cmm/m/it/10 G[] \OT1/cmr/m/n/10 = [] \OML/cmm/m/it/10 @[]@[]F[] \OMS/cmsy/m/n/10 ^^@ [] \OML/cmm/m/it/10 @[]@[]F[] [] @[] [] @[]F[] \OMS/cmsy/m/n/10 ^^@ [] \OML/cmm/m/it/10 @[]@[]F[] \OT1/cmr/m/n/10 = [][] \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 r[][]\OT1/cmr/m/n/10 )[]\OML/cmm/m/it/10 :
  []
 
-[48] [49] [50] (Phys350.aux)
+[55] [56] [57] (Phys350.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
 Package rerunfilecheck Info: File `Phys350.out' has not changed.
-(rerunfilecheck)             Checksum: 5C571FE4882DA6936FD52066FD9D0FBB;15617.
+(rerunfilecheck)             Checksum: F14937AF76DB3D77BA80E28975AE9328;16682.
  ) 
 Here is how much of TeX's memory you used:
- 50531 strings out of 467231
- 1311512 string characters out of 5400834
- 2066358 words of memory out of 5000000
- 78990 multiletter control sequences out of 15000+600000
+ 50616 strings out of 467231
+ 1312715 string characters out of 5400834
+ 2066710 words of memory out of 5000000
+ 79013 multiletter control sequences out of 15000+600000
  640324 words of font info for 90 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  107i,11n,118p,797b,964s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\erenr\AppData\Local\MiKTeX\fonts/pk/ljfour/public/esint/dpi600\esint10.pk> <C:\Users\erenr\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx9.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti7.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/erenr/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Phys350.pdf (54 pages, 686683 bytes).
+Output written on Phys350.pdf (61 pages, 760209 bytes).
 PDF statistics:
- 1385 PDF objects out of 1440 (max. 8388607)
- 497 named destinations out of 1000 (max. 500000)
- 746 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1538 PDF objects out of 1728 (max. 8388607)
+ 559 named destinations out of 1000 (max. 500000)
+ 807 words of extra memory for PDF output out of 10000 (max. 10000000)
 

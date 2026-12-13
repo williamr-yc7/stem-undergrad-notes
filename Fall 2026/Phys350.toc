@@ -86,9 +86,16 @@
 \contentsline {subsubsection}{\numberline {8.1.1}Motional emf}{45}{subsubsection.8.1.1}%
 \contentsline {subsubsection}{\numberline {8.1.2}Faraday Disk Generator}{46}{subsubsection.8.1.2}%
 \contentsline {subsection}{\numberline {8.2}Lenz's Law}{46}{subsection.8.2}%
-\contentsline {section}{\numberline {A}Extra Material}{48}{appendix.A}%
-\contentsline {section}{\numberline {B}Proofs}{48}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{48}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{49}{subsection.B.2}%
-\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{50}{subsection.B.3}%
-\contentsline {section}{\numberline {C}Useful Links}{50}{appendix.C}%
+\contentsline {subsection}{\numberline {8.3}Faraday's Law}{49}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}Induced Electric Field}{49}{subsubsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.4}Inductance}{50}{subsection.8.4}%
+\contentsline {subsubsection}{\numberline {8.4.1}Mutual Inductance}{50}{subsubsection.8.4.1}%
+\contentsline {subsubsection}{\numberline {8.4.2}Self-Inductance}{52}{subsubsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.5}Energy in Magnetic Fields}{52}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Maxwell's Equations}{54}{subsection.8.6}%
+\contentsline {section}{\numberline {A}Extra Material}{55}{appendix.A}%
+\contentsline {section}{\numberline {B}Proofs}{55}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}Second Derivatives Identities Proofs}{55}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Energy Stored in the Field}{56}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Uniqueness Theorem}{57}{subsection.B.3}%
+\contentsline {section}{\numberline {C}Useful Links}{57}{appendix.C}%

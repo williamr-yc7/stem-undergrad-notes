@@ -1909,16 +1909,281 @@ Consider a conducting disk of radius $a$ rotating with angular velocity $\omega$
 \end{remark}
 
 \subsection{Lenz's Law}
-Considering a rectangular loop of height L is being dragged to the right with speed v; its right hand leg has entered a region of uniform magnetic field B pointing out of the page, and x is how far in it has got. with the motional emf we get $\varepsilon = \oint\vec{f}_s\cdot d\vec{l}=vBL$. But with the amgnetic flux, chossing into the page s our nhat direction (so $d\vec{a}=\hat{n}da$):
-\[\Phi_B = \int\vecB\cdot d\vec{a}=-BLx.\]
-Taking the rate of change we get $\frac{d\Phi_B}{dt}=-BLv$. This is bascally the emf thus
-\begin{proposition}[]
-    The flux rule
+Consider a rectangular loop of height $L$ being dragged to the right with speed $v$, with its right leg inside a region of uniform magnetic field $\vecB$ pointing out of the page, a distance $x$ in (Figure~\ref{fig:flux-rule}).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{../Images/flux-rule-emf.png}
+    \caption{Loop entering a region of uniform magnetic field.}
+    \label{fig:flux-rule}
+\end{figure}
+\begin{proposition}[Flux rule]
     \begin{equation}
-        \varepsilon = -\frac{d\Phi_B}{dt}
+        \label{eq:flux-rule}
+        \mathcal{E} = -\frac{d\Phi_B}{dt}
     \end{equation}
 \end{proposition}
-By the way it doesnt matter
+\begin{proof}
+    Choose $\hat{n}$ into the page, so $d\vec{l}$ goes clockwise. By the right-hand rule, $\vec{f}_s=\vec{v}\times\vecB$ points down on the right leg, where $d\vec{l}$ also points down. The other legs give $\vec{f}_s\cdot d\vec{l}=0$ or lie outside the field, so by \eqref{eq:emf},
+    \[\mathcal{E} = \oint\vec{f}_s\cdot d\vec{l}=vBL.\]
+    With $d\vec{a}=\hat{n}\,da$ into the page and $\vecB$ out of it, the flux is
+    \[\Phi_B = \iint\vecB\cdot d\vec{a}=-BLx \implies \frac{d\Phi_B}{dt}=-BLv,\]
+    so $\mathcal{E}=-\frac{d\Phi_B}{dt}$.
+\end{proof}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{lcc}
+        \toprule
+         & $\hat{n}$ into page & $\hat{n}$ out of page \\
+        \midrule
+        Positive circulation & clockwise & counterclockwise \\
+        $\Phi_B$ & $-BLx$ & $+BLx$ \\
+        $\frac{d\Phi_B}{dt}$ & $-BLv$ & $+BLv$ \\
+        $\mathcal{E}=\oint\vec{f}_s\cdot d\vec{l}$ & $+vBL$ & $-vBL$ \\
+        $\mathcal{E}=-\frac{d\Phi_B}{dt}$? & yes & yes \\
+        \midrule
+        Induced current & clockwise & clockwise \\
+        \bottomrule
+    \end{tabular}
+    \caption{Both choices of $\hat{n}$ give the same induced current.}
+\end{table}
+\begin{law}[Lenz's law]
+    The induced current flows in the direction such that its own magnetic field opposes the change in flux.
+\end{law}
+\begin{remark}
+    Lenz's law never tells you how big the effect is, only which way it points. The size always comes from $\varepsilon = -\frac{d\Phi_B}{dt}$.
+\end{remark}
+\begin{example}[Plate falling in an MRI]
+    A metal plate stands in front of the bore of an MRI machine, where $\vecB$ is horizontal. It falls very slowly. To see why, model the plate as a square loop of side $b$, resistance $R$ and moment of inertia $J$, hinged along its bottom edge, at an angle $\theta$ from the vertical, with $\hat{n}$ perpendicular to the plate. Then
+    \[\Phi_B = Bb^2\cos\theta,\]
+    so by \eqref{eq:flux-rule},
+    \[I=\frac{\mathcal{E}}{R}=-\frac{1}{R}\frac{d\Phi_B}{dt}=\frac{Bb^2}{R}\dot{\theta}\sin\theta.\]
+    By Lenz's law, the outward flux is decreasing, so the current flows counterclockwise (front view). The force on the top edge is $F=IbB$, giving a torque about the hinge that opposes the fall,
+    \[\tau_B=\frac{B^2b^4\dot{\theta}\sin^2\theta}{R},\]
+    while gravity gives $\tau_w=mg\frac{b}{2}\sin\theta$. By Newton's second law in angular form, $\tau=J\ddot{\theta}$,
+    \[\frac{mgb}{2}\sin\theta - \frac{B^2b^4\dot{\theta}\sin^2\theta}{R}=J\ddot{\theta}.\]
+    The plate falls at a roughly constant rate, so $\ddot{\theta}\approx0$ and
+    \[\dot{\theta}\sin\theta=\frac{mgR}{2B^2b^3}.\]
+    Separating and integrating $\theta$ from $0$ to $\frac{\pi}{2}$ and $t$ from $0$ to $T$, the time to fall is
+    \[T=\frac{2B^2b^3}{mgR}.\]
+    Since $T\propto B^2$, the strong field of an MRI makes the fall very slow.
+\end{example}
+\begin{remark}
+    The minus sign in \eqref{eq:flux-rule} is what makes energy conservation work. The induced current dissipates energy in the resistance, so something must supply it: because the induced current opposes the change, whatever drives the change (the person pulling the loop, or gravity on the plate) has to do work against it. With the opposite sign, the current would help the change grow on its own, creating energy from nothing.
+\end{remark}
+\begin{proposition}[Power balance]
+    For a loop of resistance $R$ with one side of length $h$ inside a uniform field $\vecB$, moving at constant speed $v$, the power you supply equals the power dissipated in the resistor,
+    \[P_{\text{you}}=P_{\text{resistor}}=\frac{B^2h^2v^2}{R}.\]
+\end{proposition}
+\begin{proof}
+    The emf is $\mathcal{E}=Bhv$, so $I=\frac{Bhv}{R}$. The side inside the field is a current-carrying wire, so it feels $\vec{F}=I\vec{l}\times\vecB$, of size $F=IBh=\frac{B^2h^2v}{R}$, against the motion. Keeping the speed constant takes a pull of the same size, so $P_{\text{you}}=Fv=\frac{B^2h^2v^2}{R}$, while $P_{\text{resistor}}=I^2R=\frac{B^2h^2v^2}{R}$.
+\end{proof}
+
+\subsection{Faraday's Law}
+\begin{law}[Faraday's law]
+    Anything that changes the magnetic flux through a loop induces a current in it: a changing magnetic field induces an electric field,
+    \begin{equation}
+        \label{eq:faraday}
+        \oint\vec{E}\cdot d\vec{l}=-\frac{d\Phi_B}{dt}.
+    \end{equation}
+\end{law}
+\begin{remark}
+    There are three ways to change the flux through a loop: move the loop, move the magnet, or change the field with everything at rest. In the last case nothing moves, so no magnetic force acts on the charges: the emf must come from an electric field, induced by the changing $\vecB$.
+\end{remark}
+\begin{proposition}[Differential form of Faraday's law]
+    \begin{equation}
+        \label{eq:diff-faraday}
+        \vnabla\times\vec{E}=-\frac{\partial\vecB}{\partial t}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    For a stationary loop, $\frac{d\Phi_B}{dt}=\iint\frac{\partial\vecB}{\partial t}\cdot d\vec{a}$, and by Stokes' theorem \eqref{Stokes}, $\oint\vec{E}\cdot d\vec{l}=\iint(\vnabla\times\vec{E})\cdot d\vec{a}$. Since \eqref{eq:faraday} holds for any surface, the integrands are equal.
+\end{proof}
+\begin{remark}
+    So $\vec{E}$ can have a curl. Electrostatics, $\vnabla\times\vec{E}=0$, is just the special case $\frac{\partial\vecB}{\partial t}=0$.
+\end{remark}
+Since $\vnabla\times\vec{E}\neq0$, the potential $V$ alone no longer gives $\vec{E}$, but the fix is small.
+\begin{proposition}[Electric field from the potentials]
+    \begin{equation}
+        \vec{E}=-\vnabla V-\frac{\partial\vecA}{\partial t}
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    $\vecB=\vnabla\times\vecA$ still holds, since it only needs \eqref{eq:div-B}. Then \eqref{eq:diff-faraday} gives
+    \[\vnabla\times\vec{E}=-\frac{\partial}{\partial t}\left(\vnabla\times\vecA\right)\implies\vnabla\times\left(\vec{E}+\frac{\partial\vecA}{\partial t}\right)=0,\]
+    so by Theorem~\ref{irrotational}, $\vec{E}+\frac{\partial\vecA}{\partial t}=-\vnabla V$ for some scalar field $V$.
+\end{proof}
+Setting $\frac{\partial\vecA}{\partial t}=0$ recovers electrostatics.
+
+\subsubsection{Induced Electric Field}
+\eqref{eq:faraday} has the same shape as Amp\`ere's law \eqref{eq:ampere}, so the same symmetry tricks work.
+\begin{remark}
+    To find an induced $\vec{E}$, use the Amp\`ere's law tricks with
+    \[\vecB\to\vec{E},\qquad\mu_0I_{\text{enc}}\to-\frac{d\Phi_B}{dt}.\]
+\end{remark}
+\begin{example}[Induced field of a solenoid]
+    A long solenoid of radius $a$ with $n$ turns per unit length carries a slowly varying current $I(t)$, so $\vecB=\mu_0nI\hat{z}$ inside. By symmetry, $\vec{E}=E(s)\hat{\phi}$, and a circle of radius $s$ gives $E(2\pi s)=-\frac{d\Phi_B}{dt}$, so
+    \[\vec{E}=\begin{cases}-\frac{\mu_0ns}{2}\frac{dI}{dt}\hat{\phi}, & s\leq a\\ -\frac{\mu_0na^2}{2s}\frac{dI}{dt}\hat{\phi}, & s\geq a.\end{cases}\]
+    The field lines are circles around the axis: they are closed loops, unlike the field lines of charges. For $\frac{dI}{dt}>0$, $\vec{E}$ circulates against the current, as Lenz's law requires.
+\end{example}
+\begin{example}[Wire with a slowly varying current]
+    An infinite straight wire carries a slowly varying current $I(t)$, so the induced $\vec{E}$ points along the wire, $\vec{E}=E(s,t)\hat{z}$. Take a rectangular Amp\`erian loop of length $l$ in the plane containing the wire, with its two long sides at distances $s_0$ and $s$. By \eqref{eq:wire-field}, the flux through it is
+    \[\Phi_B=\int_{s_0}^{s}\frac{\mu_0I}{2\pi s'}\,l\,ds'=\frac{\mu_0Il}{2\pi}\ln\left(\frac{s}{s_0}\right),\]
+    and only the long sides contribute to $\oint\vec{E}\cdot d\vec{l}=\left[E(s_0)-E(s)\right]l$. By \eqref{eq:faraday},
+    \[\vec{E}(s,t)=\frac{\mu_0}{2\pi}\frac{dI}{dt}\ln\left(\frac{s}{s_0}\right)\hat{z}+\vec{E}(s_0).\]
+\end{example}
+\begin{remark}
+    The constant $\vec{E}(s_0)$ cannot be fixed: \eqref{eq:faraday} only constrains circulations, and a uniform $E_0\hat{z}$ has zero curl and zero divergence. Since the result grows like $\ln s$, we cannot demand $\vec{E}\to0$ at infinity either. It cancels around any closed loop, so every emf is unambiguous: a rectangular loop of length $l$ with sides at $a$ and $b$ from the wire has
+    \[\mathcal{E}=-\frac{\mu_0l}{2\pi}\ln\left(\frac{b}{a}\right)\frac{dI}{dt}.\]
+\end{remark}
+\begin{remark}[Quasistatic approximation]
+    These examples use magnetostatic fields, which assumes $I(t)$ changes slowly. If it changes over a time $T$, the results only hold for distances much smaller than $cT$.
+\end{remark}
+
+\subsection{Inductance}
+\subsubsection{Mutual Inductance}
+A changing current in one loop changes the flux through a nearby loop, inducing an emf in it. By Biot-Savart, $\vecB_1\propto I_1$, so the flux through loop 2 is proportional to $I_1$.
+\begin{definition}[Mutual inductance]
+    The mutual inductance $M_{21}$ of two loops is defined by
+    \begin{equation}
+        \label{eq:mutual-inductance}
+        \Phi_2=M_{21}I_1,
+    \end{equation}
+    where $\Phi_2$ is the flux through loop 2 due to a current $I_1$ in loop 1. It is measured in henries, $\mathrm{H}=\mathrm{V\cdot s/A}$.
+\end{definition}
+\begin{proposition}[Neumann formula]
+    \begin{equation}
+        M_{21}=\frac{\mu_0}{4\pi}\oint\!\!\oint\frac{d\vec{l}_1\cdot d\vec{l}_2}{\scr},
+    \end{equation}
+    where $\scr$ is the distance between $d\vec{l}_1$ on loop 1 and $d\vec{l}_2$ on loop 2.
+\end{proposition}
+\begin{proof}
+    By \eqref{eq:flux-A}, $\Phi_2=\oint\vecA_1\cdot d\vec{l}_2$, and by \eqref{eq:magnet-potential} for a line current, $\vecA_1=\frac{\mu_0I_1}{4\pi}\oint\frac{d\vec{l}_1}{\scr}$, so
+    \[\Phi_2=\frac{\mu_0I_1}{4\pi}\oint\!\!\oint\frac{d\vec{l}_1\cdot d\vec{l}_2}{\scr}.\]
+\end{proof}
+\begin{remark}
+    The Neumann formula shows that $M$ depends only on the geometry of the loops, and since the double integral is symmetric under $1\leftrightarrow2$, $M_{21}=M_{12}\equiv M$, even if the loops have different shapes.
+\end{remark}
+\begin{proposition}[Mutual induction]
+    By \eqref{eq:flux-rule} and \eqref{eq:mutual-inductance}, a changing current in loop 1 induces in loop 2
+    \begin{equation}
+        \mathcal{E}_2=-M\frac{dI_1}{dt}.
+    \end{equation}
+\end{proposition}
+\begin{example}[Coaxial solenoids]
+    A solenoid of $N_1$ turns, length $l_1$ and cross-section $S$ has a second coil of $N_2$ turns wrapped around it. With $B_1=\mu_0\frac{N_1}{l_1}I_1$ inside, the flux is counted once per turn of coil 2, $\Phi_2=N_2B_1S$, so
+    \[M=\frac{\mu_0SN_1N_2}{l_1}.\]
+\end{example}
+Since $M\propto N_2$, winding the secondary many times gives a large emf: this is a transformer. It only works with AC, since a steady current gives no change of flux.
+\begin{proposition}[Ideal transformer]
+    For two coils of $N_1$ and $N_2$ turns threaded by the same flux,
+    \begin{equation}
+        \frac{\mathcal{E}_2}{\mathcal{E}_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    Each turn sees the same flux $\Phi$, so $\mathcal{E}_1=-N_1\frac{d\Phi}{dt}$ and $\mathcal{E}_2=-N_2\frac{d\Phi}{dt}$. An ideal transformer stores and dissipates no energy on average, so $\mathcal{E}_1I_1=\mathcal{E}_2I_2$.
+\end{proof}
+\begin{remark}
+    A transformer trades voltage for current at fixed power, and Lenz's law is the mechanism: loading the secondary makes a current whose flux opposes the core flux, which lowers the primary's back emf, so the primary draws more current. Stepping up the voltage for long-distance lines keeps the current, and so the $I^2R$ loss, small.
+\end{remark}
+\begin{remark}[Iron core]
+    The coils are wound on an iron core with $\mu\gg\mu_0$, which raises $M$ by $\frac{\mu}{\mu_0}$, and the boundary conditions on $\vecB$ and $\vec{H}$ bend the field lines along the core so little flux leaks out. The core is laminated into thin insulated plates because the changing $\vecB$ induces eddy currents in it, which waste energy as heat and, by Lenz's law, oppose the flux. The loss scales as $d^2$, with $d$ the plate thickness.
+\end{remark}
+
+\subsubsection{Self-Inductance}
+Induction does not care where the flux comes from: a changing current also changes the flux through its own loop.
+\begin{definition}[Self-inductance]
+    The self-inductance $L$ of a loop is defined by
+    \begin{equation}
+        \Phi=LI,
+    \end{equation}
+    so that the induced emf is
+    \begin{equation}
+        \label{eq:back-emf}
+        \mathcal{E}=-L\frac{dI}{dt}.
+    \end{equation}
+\end{definition}
+\begin{remark}
+    By Lenz's law, this back emf opposes any change in the current. Like $M$, $L$ depends only on the geometry, not on the current, and since both $\vecB$ and the number of turns it threads grow with $N$, $L\propto N^2$.
+\end{remark}
+\begin{definition}[Coupling coefficient]
+    For two coils, the coupling coefficient
+    \begin{equation}
+        k\equiv\frac{M}{\sqrt{L_1L_2}},\qquad0\leq k\leq1,
+    \end{equation}
+    measures how much of the flux of one coil reaches the other, with $k=1$ when none leaks out (about $0.99$ for a transformer).
+\end{definition}
+\begin{example}[Toroid]
+    A toroid of $N$ turns with a rectangular cross-section (inner radius $a$, outer radius $b$, height $h$) has $B=\frac{\mu_0NI}{2\pi s}$ inside the windings. The flux through one turn is
+    \[\Phi_1=\int_a^b\frac{\mu_0NI}{2\pi s}h\,ds=\frac{\mu_0NIh}{2\pi}\ln\left(\frac{b}{a}\right),\]
+    and the flux is counted once per turn, so
+    \[L=\frac{N\Phi_1}{I}=\frac{\mu_0N^2h}{2\pi}\ln\left(\frac{b}{a}\right).\]
+\end{example}
+\begin{example}[RL circuit]
+    A battery of emf $\mathcal{E}_0$ is connected at $t=0$ to a resistor $R$ and an inductor $L$ in series. By \eqref{eq:back-emf}, $\mathcal{E}_0-L\frac{dI}{dt}=IR$, so
+    \[I(t)=\frac{\mathcal{E}_0}{R}\left(1-e^{-t/\tau}\right),\qquad\tau=\frac{L}{R}.\]
+    The back emf slows the rise of the current, which reaches its final value $\frac{\mathcal{E}_0}{R}$ after a few $\tau$.
+\end{example}
+
+\subsection{Energy in Magnetic Fields}
+Building up a current means working against the back emf, so it takes energy.
+\begin{proposition}[Energy of an inductor]
+    \begin{equation}
+        \label{eq:inductor-energy}
+        W=\frac{1}{2}LI^2
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    To push the current against \eqref{eq:back-emf}, we must supply a voltage $V=L\frac{dI}{dt}$, so the power is $\frac{dW}{dt}=VI=LI\frac{dI}{dt}$. Integrating from $0$ to $I$ gives the result.
+\end{proof}
+\begin{remark}
+    None of this work is dissipated: it is stored in the magnetic field and returned when the current decreases, since the back emf then changes sign and drives the current. An inductor is to current what a mass is to velocity: $\frac{1}{2}LI^2\leftrightarrow\frac{1}{2}mv^2$ and $V=L\frac{dI}{dt}\leftrightarrow F=m\frac{dv}{dt}$. This is why breaking an inductive circuit quickly gives a huge $L\frac{dI}{dt}$ and a spark.
+\end{remark}
+\begin{proposition}[Magnetic energy density]
+    \begin{equation}
+        W=\frac{1}{2\mu_0}\iiint_{\text{all space}}B^2\,d\tau
+    \end{equation}
+\end{proposition}
+\begin{proof}
+    By \eqref{eq:flux-A}, $LI=\Phi=\oint\vecA\cdot d\vec{l}$, so $W=\frac{1}{2}I\oint\vecA\cdot d\vec{l}$, which generalizes to $W=\frac{1}{2}\iiint\vecA\cdot\vecJ\,d\tau$. Using \eqref{eq:diff-ampere} and $\vecA\cdot(\vnabla\times\vecB)=\vecB\cdot(\vnabla\times\vecA)-\vnabla\cdot(\vecA\times\vecB)$,
+    \[W=\frac{1}{2\mu_0}\left[\iiint B^2\,d\tau-\oiint(\vecA\times\vecB)\cdot d\vec{a}\right],\]
+    and over all space the surface term vanishes.
+\end{proof}
+So the field carries an energy density $\frac{B^2}{2\mu_0}$, and with Theorem~\ref{E-stored-in-field}, the total energy stored in an electromagnetic field is
+\begin{equation}
+    W=\iiint\left(\frac{\eps_0}{2}E^2+\frac{1}{2\mu_0}B^2\right)d\tau.
+\end{equation}
+\begin{example}[Coaxial cable]
+    A coaxial cable has an inner conductor of radius $a$ and a thin outer shell of radius $b$, with a current $I$ going up the surface of the inner conductor and back down the shell. By Amp\`ere's law, $\vecB=\frac{\mu_0I}{2\pi s}\hat{\phi}$ for $a<s<b$ and zero elsewhere. The flux through a strip of length $l$ between the conductors is $\Phi=\frac{\mu_0Il}{2\pi}\ln\left(\frac{b}{a}\right)$, so
+    \[L=\frac{\mu_0l}{2\pi}\ln\left(\frac{b}{a}\right).\]
+    Checking with the energy, using thin cylindrical shells $d\tau=2\pi sl\,ds$,
+    \[W=\frac{1}{2\mu_0}\int_a^b\left(\frac{\mu_0I}{2\pi s}\right)^22\pi sl\,ds=\frac{\mu_0I^2l}{4\pi}\ln\left(\frac{b}{a}\right)=\frac{1}{2}LI^2.\]
+\end{example}
+
+\subsection{Maxwell's Equations}
+Amp\`ere's law fails for a charging capacitor: for the same loop around the wire, a surface pierced by the wire gives $I_{\text{enc}}=I$, while one passing between the plates gives $I_{\text{enc}}=0$. Taking its divergence would also force $\vnabla\cdot\vecJ=0$, which is false wherever charge piles up.
+\begin{law}[Amp\`ere-Maxwell law]
+    \begin{equation}
+        \vnabla\times\vecB=\mu_0\vecJ+\mu_0\eps_0\frac{\partial\vec{E}}{\partial t}
+    \end{equation}
+\end{law}
+\begin{remark}
+    Between the plates, $\eps_0\iint\frac{\partial\vec{E}}{\partial t}\cdot d\vec{a}=\eps_0\frac{d}{dt}\left(\frac{Q}{\eps_0A}\right)A=\frac{dQ}{dt}=I$, so both surfaces now give $\mu_0I$. The new term, $\eps_0\frac{\partial\vec{E}}{\partial t}$, is called the displacement current, although nothing flows: a changing $\vec{E}$ induces a $\vecB$, just as a changing $\vecB$ induces an $\vec{E}$.
+\end{remark}
+\begin{theorem}[Maxwell's equations]
+    \begin{align}
+        \vnabla\cdot\vec{E}&=\frac{\rho}{\eps_0}, & \vnabla\times\vec{E}&=-\frac{\partial\vecB}{\partial t},\\
+        \vnabla\cdot\vecB&=0, & \vnabla\times\vecB&=\mu_0\vecJ+\mu_0\eps_0\frac{\partial\vec{E}}{\partial t},
+    \end{align}
+    which, with the Lorentz force law \eqref{eq:lorentz-force}, contain all of classical electromagnetism.
+\end{theorem}
+\begin{remark}
+    Taking the divergence of the Amp\`ere-Maxwell law and using Gauss's law gives the continuity equation \eqref{eq:divergence-current-density}, so charge conservation is built in. In vacuum, taking the curl of Faraday's law gives the wave equation $\nabla^2\vec{E}=\mu_0\eps_0\frac{\partial^2\vec{E}}{\partial t^2}$, with speed $\frac{1}{\sqrt{\mu_0\eps_0}}=3\times10^8\,\mathrm{m/s}=c$: light is an electromagnetic wave.
+\end{remark}
+\begin{remark}
+    A $\vecB$ can be produced by currents or by a changing $\vec{E}$, but an $\vec{E}$ with a curl only by a changing $\vecB$. This asymmetry comes from the absence of magnetic monopoles.
+\end{remark}
 
 
 \newpage
